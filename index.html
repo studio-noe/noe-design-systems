@@ -17,11 +17,14 @@
   .count{margin:0;font-size:14px;color:var(--mute);text-align:right;line-height:1.5;white-space:nowrap}
   .count b{display:block;font-family:system-ui,-apple-system,sans-serif;font-size:44px;line-height:1;color:var(--ink);font-weight:800;letter-spacing:-.03em}
   ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-  li a{display:flex;flex-direction:column;gap:14px;height:100%;padding:22px 22px 18px;border-radius:18px;background:var(--panel);color:inherit;text-decoration:none;border:1px solid var(--line);transition:border-color .15s,transform .15s}
+  li a{display:flex;flex-direction:column;gap:12px;height:100%;padding:0 22px 18px;border-radius:18px;background:var(--panel);color:inherit;text-decoration:none;border:1px solid var(--line);overflow:hidden;transition:border-color .15s,transform .15s}
+  .thumb{display:block;margin:0 -22px 6px;aspect-ratio:16/10;background:#e9e6df;border-bottom:1px solid var(--line);overflow:hidden}
+  .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .4s cubic-bezier(.2,.8,.3,1)}
+  li a:hover .thumb img{transform:scale(1.03)}
   li a:hover{border-color:var(--ink);transform:translateY(-2px)}
   li a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-  .sw{display:flex;gap:5px}
-  .sw i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .sw{display:flex;gap:4px}
+  .sw i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
   h2{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:800}
   .tag{margin:-8px 0 0;font-size:16px;line-height:1.5;font-weight:600}
   .desc{margin:0;font-size:14px;line-height:1.65;color:var(--mute);flex:1}
@@ -36,7 +39,7 @@
     .count b{font-size:32px}
     ul{grid-template-columns:minmax(0,1fr)}
   }
-  @media (prefers-reduced-motion:reduce){li a{transition:none}li a:hover{transform:none}}
+  @media (prefers-reduced-motion:reduce){li a,.thumb img{transition:none}li a:hover,li a:hover .thumb img{transform:none}}
 </style>
 </head>
 <body>
@@ -52,52 +55,66 @@
 
   <ul id="list">
     <li><a href="gsrc-recap/">
-      <div class="sw"><i style="background:#fff4e2"></i><i style="background:#ffc02e"></i><i style="background:#8f5cf7"></i><i style="background:#ff5257"></i><i style="background:#4a9bff"></i><i style="background:#2bd49b"></i><i style="background:#ff8ab4"></i></div>
+      <span class="thumb"><img src="thumbs/gsrc-recap.jpg" alt="크림색 티켓에 GSRC 로고와 2026 숫자 칩, 명예의 전당 제목" loading="lazy" width="960" height="600"></span>
       <h2>GSRC Recap</h2>
       <p class="tag">한 장이 티켓 한 장인 연말 결산 덱</p>
       <p class="desc">러닝 크루의 한 해를 숫자로 넘겨 보는 슬라이드. 일곱 색 티켓이 장마다 바뀌고, 숫자는 한 글자씩 굴러가다 멈춘다.</p>
+      <div class="sw"><i style="background:#fff4e2"></i><i style="background:#ffc02e"></i><i style="background:#8f5cf7"></i><i style="background:#ff5257"></i><i style="background:#4a9bff"></i><i style="background:#2bd49b"></i><i style="background:#ff8ab4"></i></div>
+
       <div class="meta"><span>gsrc-recap / 2026</span><span>컴포넌트 17</span></div>
     </a></li>
     <li><a href="gsrc-race-dday/">
-      <div class="sw"><i style="background:#16161a"></i><i style="background:#ff6169"></i><i style="background:#f0983c"></i><i style="background:#25a98d"></i><i style="background:#8b83c9"></i><i style="background:#2f5bff"></i><i style="background:#8a3ffb"></i></div>
+      <span class="thumb"><img src="thumbs/gsrc-race-dday.jpg" alt="어두운 무대 위 유리 고리와 큰 D–5 숫자" loading="lazy" width="960" height="600"></span>
       <h2>GSRC Race Countdown</h2>
       <p class="tag">어둠 속 숫자 하나, 다가올수록 밝아지는 빛</p>
       <p class="desc">다음 대회까지 남은 날을 세는 밤의 포스터. 대회가 가까워질수록 무대 뒤의 빛이 다섯 단계로 짙어진다.</p>
+      <div class="sw"><i style="background:#16161a"></i><i style="background:#ff6169"></i><i style="background:#f0983c"></i><i style="background:#25a98d"></i><i style="background:#8b83c9"></i><i style="background:#2f5bff"></i><i style="background:#8a3ffb"></i></div>
+
       <div class="meta"><span>gsrc-race-dday / 2027</span><span>컴포넌트 10</span></div>
     </a></li>
     <li><a href="gsrc-guestbook/">
-      <div class="sw"><i style="background:#FFD600"></i><i style="background:#0f0f02"></i><i style="background:#ffffff"></i><i style="background:#e9e8e0"></i><i style="background:#77776f"></i><i style="background:#d6382a"></i></div>
+      <span class="thumb"><img src="thumbs/gsrc-guestbook.jpg" alt="흰 바탕 게시판에 노랑과 검정 물결 테두리 쪽지들" loading="lazy" width="960" height="600"></span>
       <h2>GSRC Guestbook</h2>
       <p class="tag">흰 종이에 붙인 노란 쪽지</p>
       <p class="desc">송년회 하루를 위한 방명록. 폰으로 한마디를 쓰고 색과 글씨를 골라 붙이면, 행사장 큰 화면에 물결 테두리 쪽지로 하나씩 붙는다.</p>
+      <div class="sw"><i style="background:#FFD600"></i><i style="background:#0f0f02"></i><i style="background:#ffffff"></i><i style="background:#e9e8e0"></i><i style="background:#77776f"></i><i style="background:#d6382a"></i></div>
+
       <div class="meta"><span>gsrc-guestbook / 2026.12</span><span>컴포넌트 10</span></div>
     </a></li>
     <li><a href="ep-archive-crt/">
-      <div class="sw"><i style="background:#000000"></i><i style="background:#0a0f0c"></i><i style="background:#ece9dd"></i><i style="background:#8d8378"></i><i style="background:#8F0000"></i><i style="background:#FF0000"></i><i style="background:#FF5252"></i></div>
+      <span class="thumb"><img src="thumbs/ep-archive-crt.jpg" alt="흑백 지도 위 글리치 제목 EUNPYEONG MOUNTAIN ARCHIVE" loading="lazy" width="960" height="600"></span>
       <h2>EP Archive CRT</h2>
       <p class="tag">브라운관 한 대에 담은 21km의 몸</p>
       <p class="desc">은평둘레길을 달리며 찍은 249컷을 넘겨 보는 기록 화면. 심박이 높았던 컷일수록 화면이 더 찢어지고, 그 위로 GPS 트랙과 고도 능선이 지나간다.</p>
+      <div class="sw"><i style="background:#000000"></i><i style="background:#0a0f0c"></i><i style="background:#ece9dd"></i><i style="background:#8d8378"></i><i style="background:#8F0000"></i><i style="background:#FF0000"></i><i style="background:#FF5252"></i></div>
+
       <div class="meta"><span>ep_mt_archive / archive</span><span>컴포넌트 8</span></div>
     </a></li>
     <li><a href="ep-archive-print/">
-      <div class="sw"><i style="background:#FF0000"></i><i style="background:#FFFFFF"></i><i style="background:#141414"></i><i style="background:#767676"></i><i style="background:#CD4E37"></i></div>
+      <span class="thumb"><img src="thumbs/ep-archive-print.jpg" alt="분홍 지도 위 빨강 외곽선 대형 글자" loading="lazy" width="960" height="600"></span>
       <h2>EP Archive Print</h2>
       <p class="tag">흰 종이에 빨강 1도로 찍은 판</p>
       <p class="desc">인쇄 기록집의 QR이 데려가는 웹판. 거대한 외곽선 글자와 아주 작은 모노 글자, 1px 빨강 괘선이 화면을 나눈다. 인쇄물이 마무리되면 다시 뽑는다.</p>
+      <div class="sw"><i style="background:#FF0000"></i><i style="background:#FFFFFF"></i><i style="background:#141414"></i><i style="background:#767676"></i><i style="background:#CD4E37"></i></div>
+
       <div class="meta"><span>ep_mt_archive / 메인</span><span>컴포넌트 8</span></div>
     </a></li>
     <li><a href="broadsheet/">
-      <div class="sw"><i style="background:#000000"></i><i style="background:#ffffff"></i><i style="background:#ffc800"></i><i style="background:#ffeaa8"></i><i style="background:#767676"></i><i style="background:#dcdcdc"></i></div>
+      <span class="thumb"><img src="thumbs/broadsheet.jpg" alt="흑백 신문 조판에 노란 형광 JTR 40J와 G-LAB 제목" loading="lazy" width="960" height="600"></span>
       <h2>Broadsheet</h2>
       <p class="tag">선으로 짠 신문 조판, 형광펜은 노랑 하나</p>
       <p class="desc">JTR 40J 코스 안내와 G-LAB 훈련표가 같이 쓰는 언어. 카드도 그림자도 둥근 모서리도 없이, 선과 흑백만으로 빽빽한 숫자를 세운다.</p>
+      <div class="sw"><i style="background:#000000"></i><i style="background:#ffffff"></i><i style="background:#ffc800"></i><i style="background:#ffeaa8"></i><i style="background:#767676"></i><i style="background:#dcdcdc"></i></div>
+
       <div class="meta"><span>jtr-40j / g-lab</span><span>컴포넌트 19</span></div>
     </a></li>
     <li><a href="ccc/">
-      <div class="sw"><i style="background:#E8E7E4"></i><i style="background:#131313"></i><i style="background:#E0231A"></i><i style="background:#8A8987"></i></div>
+      <span class="thumb"><img src="thumbs/ccc.jpg" alt="종이색 바탕의 먹 글씨 제목과 빨간 패널, 굵은 선의 숫자 띠" loading="lazy" width="960" height="600"></span>
       <h2>CCC</h2>
       <p class="tag">종이 한 장에 인쇄한 밋업 진행표</p>
       <p class="desc">참여자에게는 안내문, 진행자에게는 큐시트가 되는 한 장짜리 페이지. 종이색과 먹, 빨강 하나, 직각과 굵은 선으로만 짰다.</p>
+      <div class="sw"><i style="background:#E8E7E4"></i><i style="background:#131313"></i><i style="background:#E0231A"></i><i style="background:#8A8987"></i></div>
+
       <div class="meta"><span>ccc-03 / 2026.09</span><span>섹션 6 / 컴포넌트 18</span></div>
     </a></li>
   </ul>
