@@ -94,6 +94,7 @@ GSRC 러닝 크루의 연말 리캡 디자인. 2026 리캡 사이트(studio-noe.
 2. 장 하나는 `<section class="slide on h2">` 안에 Ticket 구조. 색 클래스 하나가 전부를 정한다.
 3. 컴포넌트는 CSS 만으로 된다. 클래스 이름이 원본과 같아서 원본 코드(`card()`, `say()`, `head()`, `tally()`, `chips()`)를 옮겨 붙이면 그대로 돈다. 각 컴포넌트 README 에 마크업이 있다.
 4. 애니메이션은 `.slide.on` 이 붙는 순간 시작한다. 목록 줄은 `.in`, 최고 기록은 `.hero.in`.
+5. JS 로 도는 움직임은 `motion.js` 하나다. 배경 도형(`GSRC.background`), 도형 모프(`GSRC.morphPath`), 숫자 릴(`GSRC.reel`), 금박 폭죽(`GSRC.burst`), 누른 자리 이모지(`GSRC.pop`), 마지막 장 포인터 따라가기(`GSRC.parallax`). 값은 원본 그대로다.
 
 ## 미리보기 안의 값
 
@@ -101,5 +102,5 @@ GSRC 러닝 크루의 연말 리캡 디자인. 2026 리캡 사이트(studio-noe.
 
 ## 가져오지 않은 것
 
-- 원본의 JavaScript 는 옮기지 않았다: 장 넘김과 해시(`go`, `load`), 숫자 릴(`reelize`), 도형 모프(`MORPH`), 꽃가루(`burst`), 화면 캡처 공유(modern-screenshot). 원본 `2026/index.html` 에 있다.
+- 덱을 돌리는 JavaScript 는 옮기지 않았다: 장 넘김과 해시(`go`, `load`, `next`, `prev`), 덱 데이터, 화면 캡처 공유(modern-screenshot). 원본 `2026/index.html` 에 있다. 조작 방식은 인덱스 페이지의 움직임 섹션에 정리했다.
 - 폰트는 원본이 jsDelivr(`projectnoonnu/2408-3@1.0`)에서 부르던 네 굵기 파일을 그대로 넣었다. 800 굵기는 원본도 불러오지 않는다(900 으로 대체된다).

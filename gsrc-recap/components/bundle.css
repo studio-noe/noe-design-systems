@@ -264,7 +264,43 @@
 /* ── 마지막 장 ── */
 .finale .ticket{overflow:hidden}
 .finale .sticker{display:none}
-.finale .face{justify-content:center;align-items:center;text-align:center;padding-bottom:clamp(40px,7vmin,80px)}
+.finale .face{justify-content:center;align-items:center;text-align:center;padding-bottom:clamp(40px,7vmin,80px);cursor:pointer}
+/* 도형 여섯 개(.fz)와 이모지 열두 개(.fe). motion.js 가 채운다.
+   도형은 포인터를 따라 깊이(--k)만큼 움직이고, 각자 돌며, 모프한다 */
+.finale{--px:0;--py:0}
+.fz,.fe{position:absolute;inset:0;pointer-events:none}
+.fs{position:absolute;overflow:visible;
+  transform:translate(calc(var(--px) * var(--k) * 1px), calc(var(--py) * var(--k) * 1px));
+  transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.fs path{transform-origin:50px 50px;animation:spin var(--t,30s) linear infinite}
+.f1{--k:-26;--t:40s;width:clamp(170px,34vmin,380px);height:clamp(170px,34vmin,380px);left:-6%;top:-12%;fill:var(--md-primary-container);opacity:.9}
+.f2{--k:34;--t:26s;width:clamp(110px,20vmin,220px);height:clamp(110px,20vmin,220px);right:4%;top:6%;fill:var(--md-tertiary-container)}
+.f3{--k:-18;--t:34s;width:clamp(150px,28vmin,320px);height:clamp(150px,28vmin,320px);right:-8%;bottom:-6%;fill:var(--md-secondary-container);opacity:.9}
+.f4{--k:22;--t:48s;width:clamp(70px,12vmin,140px);height:clamp(70px,12vmin,140px);left:10%;bottom:16%;fill:var(--md-tertiary)}
+.f5{--k:-40;--t:22s;width:clamp(60px,10vmin,120px);height:clamp(60px,10vmin,120px);left:42%;top:-4%;fill:color-mix(in srgb, var(--md-on-primary) 22%, transparent)}
+.f6{--k:30;--t:38s;width:clamp(80px,14vmin,160px);height:clamp(80px,14vmin,160px);right:24%;bottom:8%;fill:color-mix(in srgb, var(--md-primary-container) 55%, transparent)}
+.f6 path,.f2 path{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slide.on .fs{animation:grow .8s cubic-bezier(.2,.9,.3,1.06) backwards;animation-delay:calc(.05s * var(--k) / 10 + .3s)}
+.fe span{position:absolute;line-height:1;font-size:clamp(26px,5.2vmin,58px);filter:drop-shadow(var(--shadow-emoji));
+  animation:bob var(--d,3.4s) ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.37s)}
+.slide.on .fe span{animation:pop3 .6s cubic-bezier(.2,1.5,.4,1) backwards, bob 3.4s ease-in-out infinite alternate;
+  animation-delay:calc(.5s + var(--i) * 70ms), calc(var(--i) * -.37s)}
+@keyframes bob{from{transform:translateY(-8px) rotate(-8deg)}to{transform:translateY(10px) rotate(9deg)}}
+.fe span:nth-child(1){left:7%;top:12%}   .fe span:nth-child(2){left:22%;top:70%}
+.fe span:nth-child(3){left:84%;top:18%}  .fe span:nth-child(4){left:70%;top:66%}
+.fe span:nth-child(5){left:15%;top:42%}  .fe span:nth-child(6){left:88%;top:48%}
+.fe span:nth-child(7){left:34%;top:9%}   .fe span:nth-child(8){left:58%;top:78%}
+.fe span:nth-child(9){left:64%;top:7%}   .fe span:nth-child(10){left:4%;top:78%}
+.fe span:nth-child(11){left:46%;top:84%} .fe span:nth-child(12){left:92%;top:80%}
+/* 누른 자리에서 솟는 이모지(GSRC.pop) */
+.popm{position:fixed;z-index:45;pointer-events:none;line-height:1;font-size:clamp(30px,6vmin,56px);
+  transform:translate(-50%,-50%);animation:popm 1.1s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes popm{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+  20%{opacity:1;transform:translate(-50%,-90%) scale(1.25) rotate(var(--r))}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-260%) scale(.9) rotate(calc(var(--r) * 2))}}
+/* 금박 폭죽 캔버스(GSRC.burst). 화면 전체를 덮고 누르기는 통과시킨다 */
+.boom{position:fixed;inset:0;z-index:40;width:100%;height:100%;pointer-events:none}
 .fin-c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
 .fin-c .pill{align-self:center}
 .fin-k{margin:0;font-weight:700;color:var(--soft);font-size:clamp(14px,2.4vmin,26px)}

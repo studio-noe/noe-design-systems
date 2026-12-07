@@ -6,7 +6,18 @@
 <body class="gsrc">
 <section class="slide on h1" style="background:var(--card);color:var(--on);padding:26px 30px;border-radius:32px;height:400px;display:flex;flex-direction:column">
   <div class="hd"><h2>일정을 가장 많이 연 사람</h2><p>일정을 개설한 횟수와 가장 자주 개설한 일정입니다.</p><span class="cnt" style="margin-right:0">66명 중</span></div>
-  <div class="body"><div class="rows cnt wide" style="--dg:3"><div class="row in " style="--n:5;--h:44px"><div class="rk">47<i>회</i></div><div class="nm">이경민<small>모닝런 41회</small></div><div class="tm"></div></div><div class="row in " style="--n:5;--h:44px"><div class="rk">73<i>회</i></div><div class="nm">이재형<small>남산남북측런 25회</small></div><div class="tm"></div></div><div class="row in " style="--n:5;--h:44px"><div class="rk">74<i>회</i></div><div class="nm">정현호<small>커피모닝런 14회</small></div><div class="tm"></div></div><div class="row in " style="--n:5;--h:44px"><div class="rk">97<i>회</i></div><div class="nm">윤홍찬<small>스피드훈련 19회</small></div><div class="tm"></div></div><div class="row in one" style="--n:5;--h:58px"><div class="rk">102<i>회</i></div><div class="nm">김영식<small>미라클모닝런 89회</small></div><div class="tm"></div></div></div></div>
+  <div class="body"><div class="rows cnt wide" style="--dg:3"><div class="row rv" style="--n:5;--h:44px"><div class="rk">47<i>회</i></div><div class="nm">이경민<small>모닝런 41회</small></div><div class="tm"></div></div><div class="row rv" style="--n:5;--h:44px"><div class="rk">73<i>회</i></div><div class="nm">이재형<small>남산남북측런 25회</small></div><div class="tm"></div></div><div class="row rv" style="--n:5;--h:44px"><div class="rk">74<i>회</i></div><div class="nm">정현호<small>커피모닝런 14회</small></div><div class="tm"></div></div><div class="row rv" style="--n:5;--h:44px"><div class="rk">97<i>회</i></div><div class="nm">윤홍찬<small>스피드훈련 19회</small></div><div class="tm"></div></div><div class="row rv one" style="--n:5;--h:58px"><div class="rk">102<i>회</i></div><div class="nm">김영식<small>미라클모닝런 89회</small></div><div class="tm"></div></div></div></div>
 </section>
+<script src="../../motion.js"></script>
+<script>
+/* 원본은 누를 때마다 아래 줄부터 한 줄씩 .in 을 붙인다. 미리보기는 0.4초 간격으로 저절로 붙인다.
+   1위 줄이 혼자면(.one) 올라오고 0.25초 뒤 폭죽이 터진다 */
+const G = GSRC, rows = [...document.querySelectorAll('.row.rv')].reverse();
+G.reel(document.body);
+rows.forEach((r, i) => setTimeout(() => {
+  r.classList.add('in'); G.reel(r);
+  if (r.classList.contains('one')) setTimeout(() => G.burst(), 250);
+}, 500 + i * 400));
+</script>
 </body>
 </html>

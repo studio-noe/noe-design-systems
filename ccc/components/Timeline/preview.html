@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=M+PLUS+U:wght@700;800&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+</head>
+<body class="ccc">
+<div class="wrap" style="padding-top:1.75rem;padding-bottom:1.75rem">
+<div class="setter" style="margin-top:0">
+  <label for="start">시작 시각</label>
+  <input type="time" id="start" value="20:00">
+</div>
+
+<h2>타임라인 <span>05 세션 / 120분</span></h2>
+
+<section class="block row" data-at="0">
+  <div class="col-time"><span class="lbl idx">01</span><span class="elapsed">00:00</span><span class="clock">20:00</span><span class="dur">5분</span></div>
+  <div class="col-body">
+    <h3>인사 / 오늘 순서</h3>
+    <ul class="todo">
+      <li><label><input type="checkbox"><span class="t">라운지 입장</span></label></li>
+      <li><label><input type="checkbox"><span class="t">CCC 소개, 오늘 순서</span></label></li>
+      <li><label><input type="checkbox"><span class="t">이 페이지 화면공유</span></label></li>
+    </ul>
+    <div class="cue">
+      <span class="lbl">진행자 대본 / 오프닝 / 1분</span>
+      <p>반갑습니다. CCC 진행하는 Noe예요.</p>
+      <p>오늘은 실습 없이, 서로 클로드를 어떻게 쓰고 있는지 이야기 나누는 자리예요. 자기소개는 짧게 하고, 사전질문에서 겹친 고민들을 주제로 묶어서 이야기하는 데 시간을 쓸 거예요.</p>
+      <p>사전질문에 써주신 건 미리 다 읽었어요. 지금 화면에 띄워둘 테니 같이 보면서 갈게요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block row" data-at="5">
+  <div class="col-time"><span class="lbl idx">02</span><span class="elapsed">00:05</span><span class="clock">20:05</span><span class="dur">20분</span></div>
+  <div class="col-body">
+    <h3>자기소개</h3>
+    <ul class="todo">
+      <li><label><input type="checkbox"><span class="t">한 분당 1분. 진행자가 사전답변 30초 요약, 본인은 한마디</span></label></li>
+      <li><label><input type="checkbox"><span class="t">닉네임 / 하는 일 / 자동화하고 싶은 일</span></label></li>
+      <li><label><input type="checkbox"><span class="t">나머지는 사전답변에 있으니 넘어가도 괜찮아요</span></label></li>
+    </ul>
+    <p>사전질문에 써주신 건 미리 다 읽었어요. <strong>자동화하고 싶은 일</strong> 위주로 말씀해주세요.</p>
+    <div class="cue">
+      <span class="lbl">진행자 대본 / 호명</span>
+      <p class="stage">(순서는 등록순 말고 비슷한 고민끼리 이어서. 사전답변 화면 띄워두고)</p>
+      <p>○○님은 회계 하시고, 엑셀 정합성 검토가 지겹다고 쓰셨어요. 한마디 보태주세요.</p>
+      <p class="stage">(한 분 끝나면 바로)</p>
+      <p>비슷한 거 쓰신 △△님, 이어서요.</p>
+      <p class="stage">(사전답변 안 쓴 분만 2분)</p>
+    </div>
+  </div>
+</section>
+<p class="miss">미리보기 값 : CCC-03 실제 값</p>
+</div>
+</body>
+</html>
