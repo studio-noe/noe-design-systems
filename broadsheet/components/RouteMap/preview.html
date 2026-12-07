@@ -1,0 +1,25 @@
+<!-- @dsCard group="Data" height=640 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>RouteMap</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<style>body{margin:0}.pv{padding:22px 0 30px}.jtr section{margin:0}.pins{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}</style></head>
+<body class="jtr">
+<div class="pv"><div class="wrap" style="padding-bottom:0">
+  <section>
+    <div class="shead"><h2>코스 순서</h2><span>Route</span></div>
+    <div class="lmap" id="map"></div>
+    <div class="mapnote"><span>실제 GPX 트랙 / OpenStreetMap 배경</span></div>
+    <a class="map" href="#">구글 지도에서 코스 보기 &rarr;</a>
+    <div class="pins"><span class="pinlab s">START</span><span class="pinlab p">A2</span><span class="pinlab">안산 234m</span></div>
+  </section>
+</div></div>
+<script src="../../motion.js"></script>
+<script>
+/* 경로는 원본 ROUTES.R 그대로(assets/Data/route-jtr40j.json). Leaflet이 늦게 오므로 load 뒤에 그린다 */
+addEventListener('load', () => fetch('../../assets/Data/route-jtr40j.json').then(r => r.json())
+  .then(r => BS.routeMap(document.getElementById('map'), r)));
+</script>
+</body>
+</html>

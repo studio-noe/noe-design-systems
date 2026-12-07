@@ -1,0 +1,25 @@
+<!-- @dsCard group="Write" height=680 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;600&family=Orbit&family=Black+Han+Sans&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>PostFlow</title>
+<style>
+/* 붙이기 흐름 : 왼쪽은 손님의 폰(글쓰기), 오른쪽은 행사장 큰 화면(게시판).
+   폰에서 붙이면 큰 화면에 NEW 스포트라이트가 뜨고, 폰은 바로 게시판으로 넘어간다. 두 화면을 나란히 놓는 틀은 원본에 없다 */
+body{margin:0;height:100vh;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;padding:20px;background:#f4f4ef;font-family:var(--font-sans);box-sizing:border-box}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+figcaption{font-size:12px;font-weight:500;color:var(--ink2);letter-spacing:-.02em}
+.phone,.screen{flex:1;min-height:0;border:1px solid var(--ink);background:#fff;overflow:hidden}
+.phone{border-radius:26px}
+.screen{border-radius:6px}
+iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:700px){ body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;min-height:100vh} .phone{height:620px;flex:none} .screen{height:300px;flex:none} }
+</style></head>
+<body>
+<figure><figcaption>폰 : 글쓰기</figcaption><div class="phone"><iframe id="ph" src="../WritePage/preview.html" title="글쓰기"></iframe></div></figure>
+<figure><figcaption>큰 화면 : 게시판 (붙이면 여기 NEW가 뜬다)</figcaption><div class="screen"><iframe id="sc" src="../Wall/preview.html?bare&amp;n=9" title="게시판"></iframe></div></figure>
+<script>
+// 폰이 보낸 새 글을 큰 화면으로 넘긴다. 원본에서는 Supabase 실시간 구독이 이 일을 한다
+addEventListener('message',e=>{ if(e.data&&e.data.gb==='post'&&e.source===document.getElementById('ph').contentWindow) document.getElementById('sc').contentWindow.postMessage(e.data,'*'); });
+</script>
+</body>
+</html>

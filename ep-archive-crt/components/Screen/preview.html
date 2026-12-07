@@ -1,0 +1,93 @@
+<!-- @dsCard group="Screen" height=640 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK&family=Press+Start+2P&family=DM+Mono:wght@400;500&family=Gasoek+One&family=Gothic+A1:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Screen</title>
+<!-- 원본과 같은 카카오 키. 도메인 제한이라 studio-noe.github.io에서만 주소가 뜨고, 로컬에서는 주소 자리에 줄표가 남는다 -->
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=fb7d672e6b7e192410934cc088dcd5b7&libraries=services&autoload=false"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+</head>
+<body class="ep-crt">
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <video id="vid" muted loop playsinline preload="auto"></video>
+  <canvas id="fx"></canvas>
+  <div class="crt"></div><div class="bezel"></div>
+  <div class="btmdim"></div>
+  <div class="hud" id="hud">
+    <div class="pan tl">
+      <h1>ep_mt_archive</h1>
+      <div class="cut">CH-<span id="chno">01</span> / <span id="pn">IMG</span></div>
+      <div class="addrv" id="addr">&mdash;</div>
+    </div>
+    <div class="pan tr">
+      <div class="sm" id="sdate">2026.10.25</div>
+      <div class="big" id="stime">08:23:28</div>
+    </div>
+    <div class="pan br">
+      <div class="ph">02 기록</div>
+      <div class="stats">
+        <div class="st"><span class="lbl">거리</span><span class="num" id="mkm">0.0<span class="u">km</span></span></div>
+        <div class="st hr"><span class="lbl">심박</span><span class="num" id="mhr">&mdash;<span class="u">bpm</span></span></div>
+        <div class="st ele"><span class="lbl">고도</span><span class="num" id="mele">&mdash;<span class="u">m</span></span></div>
+        <div class="st seq"><span class="lbl">미디어</span><span class="num" id="mtype">&mdash;</span></div>
+      </div>
+    </div>
+    <div class="pan bl" id="hand">
+      <div class="ph">03 손 추적</div>
+      <div class="hgrid">
+        <div id="hbox"><video id="hprev" muted playsinline></video><canvas id="hcv"></canvas><div id="osd"><span><b>PAUSE</b></span></div><div class="ln"><i class="r"></i><i class="w"></i><i class="g"></i></div></div>
+        <div>
+          <div id="hstatus">카메라 대기</div>
+          <div id="gauge"><div id="gmeter"><div id="gfill"></div></div><div id="gsegs"></div><div id="glab">0 / 1</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mapwrap">
+    <svg id="mmap" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="coord">
+      <div class="row"><span class="k">LAT</span><span class="v" id="lat">37.59186</span></div>
+      <div class="row"><span class="k">LON</span><span class="v" id="lon">126.91363</span></div>
+    </div>
+  </div>
+  <div class="bh">04 고도 프로파일</div>
+  <svg id="rdg" viewBox="0 0 1000 100" preserveAspectRatio="none"></svg>
+  <div class="rmarker" id="rmarker"></div>
+  <div class="foot"><span>0.0 km</span><span id="seqlab"></span><span>21.25 km</span></div>
+  <div class="hint" id="hint"></div>
+</div>
+<div class="intro" id="intro">
+  <video class="ibg" id="ibg" muted loop playsinline autoplay preload="auto" src="../../assets/media/flyover.mp4"></video>
+  <div class="idim"></div>
+  <div class="t"><span class="l">Eunpyeong</span><br><span class="l">Mountain</span><br><em class="l">Archive</em></div>
+  <div class="s">Mountain through <br> a trail runner's eyes</div>
+  <div class="m">은평둘레길 / 21.25KM / 사진 147 / 영상 72</div>
+  <button class="go" id="go">Dive in &rarr;</button>
+  <div class="priv">손을 펴고 바닥을 긁듯 번갈아 저으면 기록이 넘어갑니다<br>카메라 영상은 기기 안에서만 처리하고 어디에도 보내지 않습니다<br>거부해도 드래그로 볼 수 있습니다</div>
+</div>
+<script src="../../assets/data.js"></script>
+<script src="../../motion.js"></script>
+<script>
+/* 원본과 같은 순서 : app.js, hand.js, paik.js.
+   미디어는 assets/media에 있는 여덟 컷만 로컬에서 읽고, 나머지 241컷은 배포본(studio-noe.github.io/ep_mt_archive/web/)에서 읽는다.
+   ?start를 붙이면 인트로를 건너뛰고 바로 돌린다(문서 첫 화면용) */
+const LOCAL = new Set(['IMG_8828', 'IMG_8888', 'IMG_8979', 'IMG_9064', 'IMG_9113', 'IMG_8830', 'TC_00011', 'IMG_9103']);
+const media = p => (LOCAL.has(p.n) ? '../../assets/media/' : 'https://studio-noe.github.io/ep_mt_archive/web/') + p.n + (p.t === 'v' ? '.mp4' : '.jpg');
+const api = EPCRT.mount({ D: window.D, media, fly: '../../assets/media/flyover.mp4', fallback: '../../assets/fallback.jpg' });
+EPCRT.hand(api);
+EPCRT.paik(api);
+/* 저전력 모드에서 iOS가 autoplay를 막으면 첫 터치, 스크롤, 키 입력 때 다시 튼다 (원본 인트로 인라인 스크립트) */
+(function () { const v = document.getElementById('ibg'); if (!v) return;
+  const ev = ['touchstart', 'pointerdown', 'keydown', 'wheel', 'scroll'];
+  const kick = () => { v.muted = true; const p = v.play(); if (p) p.then(off, () => {}); };
+  const off = () => ev.forEach(e => removeEventListener(e, kick, true));
+  ev.forEach(e => addEventListener(e, kick, { capture: true, passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && v.paused) kick(); });
+  kick(); })();
+if (/[?&]start\b/.test(location.search)) api.start();
+</script>
+</body>
+</html>

@@ -1,0 +1,720 @@
+/* Broadsheet : 컴포넌트 스타일
+   원본 둘을 각자 그대로 옮겼다. 같은 클래스라도 두 페이지에서 값이 다르기 때문이다.
+   - .jtr  : studio-noe/jtr-40j-course index.html (a69317d) 의 <style> 12~157줄
+   - .glab : studio-noe/g-lab-v2 index.html (3e903fd) 의 <style> 30~597줄
+   바뀐 것 : 모든 선택자 앞에 .jtr 또는 .glab 를 붙였다. body 와 html 은 그 클래스 자체가 되고,
+   body.locked 는 .glab.locked 가 됐다. :root 는 빼고 tokens.css 에서 읽는다. 순서와 값은 그대로다.
+   쓰는 페이지의 body 에 class="jtr" 또는 class="glab" 를 준다.
+   원본 그대로 둔 것 : .glab 의 tr.half 는 정의되지 않은 --line 을 읽어서 선이 그려지지 않는다.
+   .jtr 의 .rmap 계열과 .meta 는 원본 마크업에서 쓰이지 않는다. */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
+@import url("https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@700&display=swap");
+
+/* ==================== JTR 40J ==================== */
+
+.jtr,.jtr *{box-sizing:border-box}
+.jtr{-webkit-text-size-adjust:100%}
+.jtr{margin:0;background:var(--paper);color:var(--ink);
+ font-family:"Pretendard Variable",Pretendard,"Helvetica Neue",Arial,sans-serif;
+ font-size:15px;line-height:1.5;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
+.jtr .wrap{max-width:1240px;margin:0 auto;padding:0 28px 96px}
+.jtr .mast{padding:40px 0 0}
+.jtr .eyebrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;font-size:11px;
+ letter-spacing:.16em;text-transform:uppercase;padding-bottom:10px;border-bottom:2px solid #000}
+.jtr .eyebrow .l{justify-self:start;font-variant-numeric:tabular-nums;color:var(--dim)}
+.jtr .eyebrow .c{justify-self:center;font-weight:600;text-align:center}
+.jtr .eyebrow .r{justify-self:end;text-transform:none;letter-spacing:.02em;color:var(--dim);
+ display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.jtr .eyebrow .by{display:inline-flex;align-items:center;gap:6px;color:#000;font-weight:600;
+ text-decoration:none;border-bottom:2px solid var(--acc);padding-bottom:2px}
+.jtr .eyebrow .by:hover{background:var(--acc)}
+.jtr .eyebrow .by svg{width:14px;height:14px;display:block}
+.jtr .eyebrow b{font-weight:600}
+.jtr h1{margin:22px 0 0;font-size:clamp(48px,10vw,120px);line-height:.86;letter-spacing:-.045em;font-weight:800}
+.jtr h1 em{font-style:normal;background:var(--acc);padding:0 .06em}
+.jtr .sub{margin:16px 0 0;font-size:clamp(15px,2vw,19px);font-weight:500;letter-spacing:-.01em;max-width:56ch}
+/* tabs */
+.jtr .tabs{display:flex;gap:0;margin:38px 0 0;border-bottom:2px solid #000}
+.jtr .tabs button{appearance:none;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-3px;
+ font:inherit;font-weight:700;font-size:14px;letter-spacing:-.01em;padding:12px 20px 10px;cursor:pointer;color:var(--dim)}
+.jtr .tabs button:first-child{padding-left:0}
+.jtr .tabs button[aria-selected="true"]{color:#000;border-bottom-color:var(--acc)}
+.jtr .tabs button:focus-visible{outline:2px solid #000;outline-offset:2px}
+.jtr [role=tabpanel][hidden]{display:none}
+/* facts */
+.jtr .facts{display:grid;grid-template-columns:repeat(4,var(--g));margin:34px 0 0;border-top:1px solid #000;border-bottom:1px solid #000}
+.jtr .facts.three{grid-template-columns:repeat(3,var(--g))}
+.jtr .fact{padding:18px 18px 18px 0;border-right:1px solid var(--hair)}
+.jtr .fact:last-child{border-right:0}
+.jtr .fact dt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.jtr .fact dd{margin:6px 0 0;font-size:clamp(24px,4vw,38px);font-weight:700;letter-spacing:-.035em;line-height:1}
+.jtr .fact dd s{text-decoration:none;font-size:.45em;font-weight:500;letter-spacing:0;margin-left:.15em}
+.jtr section{margin:58px 0 0}
+.jtr .shead{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid #000;padding-bottom:8px;margin-bottom:20px}
+.jtr .shead h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.jtr .shead span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-left:auto}
+.jtr .profwrap{border:1px solid var(--hair);background:#fafafa}
+.jtr .profile{display:block;width:100%;height:280px}
+.jtr .grid{stroke:#e6e6e6;stroke-width:1;vector-effect:non-scaling-stroke}
+.jtr .gridlabel{font-size:9px;fill:#9a9a9a;font-family:inherit}
+.jtr .area{fill:var(--acc)}
+.jtr .line{fill:none;stroke:#000;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.jtr .cpline{stroke:#000;stroke-width:1;stroke-dasharray:2 3;vector-effect:non-scaling-stroke;opacity:.45}
+.jtr .cpdot{fill:#000}
+.jtr .cplabel{font-size:11px;font-weight:800;fill:#000;font-family:inherit;letter-spacing:.03em}
+.jtr .cpcot{font-size:10px;fill:#555;font-family:inherit}
+.jtr .axis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);padding:6px 0 0}
+.jtr .scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.jtr table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:700px}
+.jtr th{text-align:right;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+ font-weight:600;padding:0 0 8px 14px;border-bottom:1px solid #000;white-space:nowrap;vertical-align:bottom}
+.jtr th:first-child{text-align:left;padding-left:0}
+.jtr td{padding:11px 0 11px 14px;border-bottom:1px solid var(--hair);white-space:nowrap}
+.jtr td:first-child{padding-left:0}
+.jtr .pl{text-align:left;font-weight:500;white-space:normal}
+.jtr .n{text-align:right;font-variant-numeric:tabular-nums}
+.jtr .cp{text-align:right;font-weight:800;letter-spacing:.03em}
+.jtr .dim{color:var(--dim)} .jtr .cot{font-weight:700} .jtr .dn{color:var(--dim)}
+.jtr .bold{font-weight:800}
+.jtr .rmapwrap{border:1px solid var(--hair);background:#fafafa;margin-top:14px}
+.jtr .lmap{height:420px;width:100%;background:#f2f2f2;border:1px solid var(--hair);margin-top:14px}
+.jtr .lmap.tall{height:520px}
+.jtr .leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.06)}
+.jtr .leaflet-container{font-family:inherit;font-size:11px;background:#f2f2f2}
+.jtr .leaflet-control-attribution{font-size:9px}
+.jtr .pinlab{background:#fff;border:1px solid #000;padding:1px 5px;font-size:10px;font-weight:700;white-space:nowrap;box-shadow:none}
+.jtr .pinlab.s{background:#000;color:#fff}
+.jtr .pinlab.p{background:var(--acc)}
+.jtr .rmap{display:block;width:100%;height:auto}
+.jtr .rline{fill:none;stroke:#000;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.jtr .mstart{fill:#000}
+.jtr .mend{fill:#fff;stroke:#000;stroke-width:2}
+.jtr .mpk{fill:var(--acc);stroke:#000;stroke-width:1.2}
+.jtr .mlab{font-size:10.5px;font-weight:700;fill:#000;font-family:inherit;letter-spacing:-.01em;paint-order:stroke;stroke:#fafafa;stroke-width:3px}
+.jtr .sbar{stroke:#000;stroke-width:2}
+.jtr .slab{font-size:9px;fill:#555;font-family:inherit;letter-spacing:.06em}
+.jtr .mapnote{font-size:10.5px;color:var(--dim);padding:6px 0 0;display:flex;gap:14px;flex-wrap:wrap}
+.jtr .vt{display:flex;gap:0;margin:0 0 22px;border:1px solid #000;width:max-content}
+.jtr .vt button{appearance:none;background:none;border:0;font:inherit;font-weight:700;font-size:12px;
+ letter-spacing:.02em;padding:7px 16px;cursor:pointer;color:var(--dim)}
+.jtr .vt button+button{border-left:1px solid #000}
+.jtr .vt button[aria-pressed="true"]{background:var(--acc);color:#000}
+.jtr .vt button:focus-visible{outline:2px solid #000;outline-offset:2px}
+.jtr [data-view][hidden]{display:none}
+.jtr .ss{font-size:.6em;font-weight:400;color:var(--dim);letter-spacing:0}
+.jtr .dens{white-space:nowrap;text-align:left}
+.jtr .dens .track{display:inline-block;width:62px;height:4px;background:#ededed;vertical-align:middle;margin-left:12px}
+.jtr .dens .bar{display:block;height:4px;background:var(--acc);min-width:1px}
+.jtr .dens .v{display:inline-block;width:2.6em;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.jtr th.densh{text-align:left;padding-left:14px}
+.jtr tbody tr:last-child .dens .bar{background:#000}
+.jtr tbody tr:last-child td{border-bottom:1px solid #000}
+.jtr .two{display:grid;grid-template-columns:repeat(2,var(--g));gap:0 44px}
+.jtr .two > div{min-width:0}
+.jtr .two h3{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.jtr .two h3 b{background:var(--acc);padding:2px 7px;font-weight:800}
+.jtr .two table{min-width:0}
+.jtr ol.chain{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0}
+.jtr ol.chain li{font-size:13px;padding:5px 0;color:var(--dim)}
+.jtr ol.chain li::after{content:"→";margin:0 10px;color:#c4c4c4}
+.jtr ol.chain li:last-child::after{content:""}
+.jtr ol.chain li.cp{color:#000;font-weight:700;background:var(--acc);padding:5px 8px}
+.jtr .meta{display:grid;grid-template-columns:repeat(3,var(--g));border-top:1px solid #000}
+.jtr .meta div{padding:16px 18px 16px 0;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.jtr .meta div:nth-child(3n){border-right:0}
+.jtr .meta dt{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.jtr .meta dd{margin:5px 0 0;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.jtr .meta dd small{display:block;font-weight:400;color:var(--dim);font-size:12.5px;margin-top:3px}
+.jtr .info{border-top:1px solid #000;font-size:12.5px}
+.jtr .info div{display:flex;gap:16px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--hair)}
+.jtr .info dt{flex:0 0 88px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);line-height:1.6}
+.jtr .info dd{margin:0;font-weight:500;letter-spacing:-.01em}
+.jtr .info dd span{color:var(--dim);font-weight:400}
+.jtr .note{border-left:3px solid var(--acc);padding:2px 0 2px 16px;margin:22px 0 0;font-size:13.5px;color:#333;max-width:74ch}
+.jtr .note b{font-weight:700;color:#000}
+.jtr .note.warn{border-left-color:#000}
+.jtr a.map{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;font-weight:600;
+ color:#000;text-decoration:none;border-bottom:2px solid var(--acc);padding-bottom:3px}
+.jtr a.map:hover{background:var(--acc)}
+.jtr a:focus-visible{outline:2px solid #000;outline-offset:3px}
+.jtr footer{margin:72px 0 0;border-top:2px solid #000;padding-top:14px;font-size:11.5px;color:var(--dim);
+ display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+@media (max-width:860px){
+ .jtr .wrap{padding:0 18px 64px}
+ .jtr .facts,.jtr .facts.three{grid-template-columns:repeat(2,var(--g))}
+ .jtr .fact{border-bottom:1px solid var(--hair)} .jtr .fact:nth-child(2n){border-right:0}
+ .jtr .meta{grid-template-columns:1fr} .jtr .meta div{border-right:0}
+ .jtr .two{grid-template-columns:1fr;gap:38px}
+ .jtr .profile{height:200px}
+ .jtr .tabs button{padding:12px 14px 10px;font-size:13px}
+ .jtr .eyebrow{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:3px 14px;align-items:center}
+ .jtr .eyebrow .c{grid-column:1;grid-row:1;justify-self:start;text-align:left}
+ .jtr .eyebrow .l{grid-column:1;grid-row:2;justify-self:start}
+ .jtr .eyebrow .r{grid-column:2;grid-row:1 / span 2;justify-self:end;align-self:center}
+}
+@media (max-width:430px){
+ .jtr .eyebrow .cb{display:none}
+ .jtr .eyebrow{font-size:10px;gap:2px 10px}
+}
+@media print{.jtr .tabs{display:none} .jtr [role=tabpanel][hidden]{display:block!important} .jtr .scroller{overflow:visible} .jtr table{min-width:0}}
+
+/* ==================== G-LAB ==================== */
+
+.glab,.glab *{box-sizing:border-box}
+/* iOS 는 color 를 지정하지 않은 버튼 글자를 파랗게 칠한다 */
+.glab button{color:inherit}
+.glab{-webkit-text-size-adjust:100%}
+.glab{margin:0;background:var(--paper);color:var(--ink);
+ font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Helvetica Neue",Arial,sans-serif;
+ font-size:15px;line-height:1.5;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
+.glab .wrap{max-width:1240px;margin:0 auto;padding:0 28px 96px}
+.glab a{color:inherit}
+.glab :focus-visible{outline:2px solid #000;outline-offset:2px}
+
+/* ---- 마스트헤드 ---- */
+.glab .mast{padding:40px 0 0}
+.glab .eyebrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;
+ font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+ padding-bottom:10px;border-bottom:2px solid #000}
+.glab .eyebrow b{color:#000;font-weight:800;letter-spacing:.06em}
+.glab .eyebrow .r{justify-self:end;text-transform:none;letter-spacing:.02em;color:var(--dim);white-space:nowrap}
+.glab h1{margin:0;font-weight:700;
+ font-family:"LINE Seed JP","Pretendard Variable",Pretendard,-apple-system,sans-serif;
+ font-size:clamp(48px,10vw,120px);line-height:.86;letter-spacing:-.03em}
+.glab .mast-hd{display:flex;align-items:flex-start;gap:14px;margin:22px 0 0}
+.glab .chat{flex:none;margin-left:auto;display:inline-flex;align-items:center;color:inherit;text-decoration:none;
+ font-size:14px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;padding-top:4px}
+.glab .chat:hover{background:var(--acc)}
+.glab .chat svg{width:20px;height:20px;display:block;flex:none}
+.glab h1 em{font-style:normal;background:var(--acc);padding:0 .06em}
+.glab .gate h1 em{background:none;padding:0}
+.glab .sub{margin:16px 0 0;font-size:clamp(15px,2vw,19px);font-weight:500;letter-spacing:-.01em;max-width:56ch}
+
+/* ---- 요약 수치 ---- */
+.glab .facts{display:grid;grid-template-columns:repeat(4,var(--g));margin:34px 0 0;
+ border-top:1px solid #000;border-bottom:1px solid #000}
+.glab .fact{padding:26px 26px 30px;border-right:1px solid var(--hair);min-width:0}
+.glab .fact:first-child{padding-left:0}
+.glab .fact:last-child{border-right:0;padding-right:0}
+.glab .fact dt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);line-height:1.3}
+.glab .fact dd{margin:13px 0 0;font-size:clamp(22px,3.4vw,34px);font-weight:700;letter-spacing:-.035em;line-height:1}
+.glab .fact dd s{display:inline-block;text-decoration:none;font-size:.42em;font-weight:500;letter-spacing:0;margin-left:.3em;color:var(--dim)}
+.glab .fact dd mark{background:var(--acc);color:#000;padding:0 .12em}
+/* 시즌 진행. 참조 사이트의 .dens 막대와 같은 4px 트랙이다. */
+.glab .prog{height:4px}
+.glab .prog i{display:block;height:4px;background:var(--acc)}
+
+/* ---- 섹션 ---- */
+.glab section{margin:58px 0 0}
+.glab .shead{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid #000;
+ padding-bottom:8px;margin-bottom:20px;min-height:34px}
+.glab .shead h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.glab .shead span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-left:auto;
+ white-space:nowrap}
+.glab .lede{margin:-8px 0 18px;font-size:13px;color:var(--dim);max-width:74ch}
+
+/* 최상위 탭. 하위 컨트롤(.vt)과 다른 층위로 보이게 밑줄형을 쓴다. */
+.glab .tabs{display:flex;align-items:flex-end;gap:0;margin:34px 0 20px;border-bottom:2px solid #000}
+.glab .tabs [role=tab]{appearance:none;background:none;border:0;border-bottom:4px solid transparent;
+ margin-bottom:-3px;font:inherit;font-weight:700;font-size:15px;letter-spacing:-.01em;
+ padding:10px 18px 9px;cursor:pointer;color:var(--dim)}
+.glab .tabs [role=tab]:first-child{padding-left:0}
+.glab .tabs [role=tab][aria-selected="true"]{color:#000;border-bottom-color:var(--acc)}
+.glab [data-tab][hidden]{display:none}
+.glab .tabctl{margin:0 0 8px auto;align-self:flex-end}
+.glab .vt.mini{margin:0}
+.glab .vt.mini[hidden]{display:none}
+.glab .vt.mini button{padding:6px 13px;font-size:12px}
+.glab .vt.mini button b{font-weight:800;margin-left:6px}
+.glab .vt.mini button b:first-child{margin-left:0}
+.glab .vt.mini button i{font-style:normal;margin-left:5px;font-size:10px;color:inherit}
+.glab .pick{display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;
+ appearance:none;background:none;border:0;border-bottom:1px solid var(--hair);
+ padding:14px 6px;font:inherit;cursor:pointer}
+.glab .pick:last-child{border-bottom:1px solid #000}
+.glab .pick b{font-size:16px;font-weight:800;min-width:46px;letter-spacing:-.02em}
+.glab .pick span{font-size:12.5px;color:var(--dim)}
+.glab .pick em{font-style:normal;margin-left:auto;font-size:12.5px;color:var(--dim);white-space:nowrap}
+.glab .pick[aria-pressed="true"]{background:var(--acc)}
+.glab .pick[aria-pressed="true"] span,.glab .pick[aria-pressed="true"] em{color:#000}
+.glab .chk{display:flex;align-items:center;gap:12px;padding:15px 6px;cursor:pointer;
+ border-bottom:1px solid var(--hair)}
+.glab .chk input{width:18px;height:18px;margin:0;accent-color:var(--acc);flex:none}
+.glab .chk b{font-size:15px;font-weight:800;min-width:58px;letter-spacing:-.02em}
+.glab .chk span{font-size:12.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.glab .chk:has(input:disabled){opacity:.45;cursor:default}
+.glab #shotgo{display:flex;width:max-content;margin-left:auto}
+.glab #shotgo[aria-disabled="true"]{opacity:.5;pointer-events:none}
+
+/* 내 조 카드. 표를 눕히지 않고 세워서 가로 스크롤을 없앤다. */
+.glab .mine-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 2px}
+.glab .mine-hd h4{margin:0;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.glab .mine-hd span{font-size:12px;color:var(--dim)}
+.glab .facts.three{grid-template-columns:repeat(3,var(--g));margin-top:7px}
+.glab .facts.three .fact{padding:15px 14px 17px}
+.glab .facts.three .fact:first-child{padding-left:0}
+.glab .facts.three .fact:last-child{padding-right:0}
+.glab .facts.three .fact dd{margin-top:10px;font-size:clamp(20px,3vw,30px)}
+.glab .facts.three .fact dt{font-size:10px;letter-spacing:.12em}
+.glab .allview{display:inline-block;margin-top:14px;font-size:12px;font-weight:600;
+ text-decoration:none;border-bottom:2px solid var(--acc);padding-bottom:2px;cursor:pointer}
+.glab .allview:hover{background:var(--acc)}
+.glab tr.on td{background:var(--acc-soft)}
+.glab .scroller tr.on td:first-child{background:var(--acc-soft)}
+
+/* ---- 표 ---- */
+.glab .scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* 스크롤바도 조판에 맞춘다. 얇은 실선, 둥근 모서리 없음. */
+.glab .scroller,.glab .sheet{scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
+.glab .scroller::-webkit-scrollbar,.glab .sheet::-webkit-scrollbar{width:5px;height:5px}
+.glab .scroller::-webkit-scrollbar-track,.glab .sheet::-webkit-scrollbar-track{background:transparent}
+.glab .scroller::-webkit-scrollbar-thumb,.glab .sheet::-webkit-scrollbar-thumb{background:var(--hair);border-radius:0}
+.glab .scroller:hover::-webkit-scrollbar-thumb,.glab .sheet:hover::-webkit-scrollbar-thumb{background:#b4b4b4}
+.glab .scroller::-webkit-scrollbar-corner,.glab .sheet::-webkit-scrollbar-corner{background:transparent}
+.glab table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:700px}
+.glab th{text-align:right;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+ font-weight:600;padding:0 0 8px 14px;border-bottom:1px solid #000;white-space:nowrap;vertical-align:bottom}
+.glab th:first-child{text-align:left;padding-left:0}
+.glab td{padding:11px 0 11px 14px;border-bottom:1px solid var(--hair);white-space:nowrap;
+ text-align:right;font-variant-numeric:tabular-nums}
+.glab td:first-child{padding-left:0;text-align:left;font-weight:800;letter-spacing:-.01em}
+.glab td.pl{text-align:left;font-weight:500;color:var(--dim);white-space:normal}
+/* 시퀀스는 내용 폭만 쓴다. width:1% 면 남는 폭이 다른 열로 간다. */
+.glab th.seq,.glab td.seq{width:1%;text-align:left;white-space:nowrap;font-weight:500;
+ color:var(--dim);letter-spacing:.06em}
+.glab td b{font-weight:700}
+.glab td s{text-decoration:none;display:block;font-size:11px;color:var(--dim);font-weight:400;
+ letter-spacing:0;margin-top:2px}
+.glab th s{text-decoration:none;display:block;font-size:9.5px;color:var(--dim);
+ font-weight:400;letter-spacing:.02em;margin-top:2px}
+/* 환산표는 행이 많다. 표준 표보다 촘촘하게. */
+/* 행이 많아 표 자체를 스크롤 상자로 만든다. 그래야 머리행이 붙는다. */
+.glab .chartwrap .scroller{max-height:68vh;overflow:auto}
+/* 층: 모서리 > 머리행 > 좌측열 > 본문. 같은 값이면 뒤 요소가 위로 그려진다. */
+.glab .chartwrap .scroller thead th{position:sticky;top:0;z-index:5;background:var(--paper)}
+.glab .chartwrap .scroller thead th:first-child{z-index:6}
+.glab .chartwrap .scroller tbody td:first-child{z-index:4}
+.glab .chartwrap td{padding:7px 0 7px 14px}
+.glab .chartwrap th{padding-bottom:6px}
+.glab tbody tr:last-child td{border-bottom:1px solid #000}
+/* 가로 스크롤 시 조 열을 왼쪽에 고정한다. 달력 표(.cal)는 스크롤이 없어 해당 없음. */
+.glab .scroller th:first-child,.glab .scroller td:first-child{position:sticky;left:0;z-index:1;background:var(--paper);
+ padding-right:14px;border-right:1px solid var(--hair)}
+.glab .scroller thead th:first-child{z-index:2}
+.glab .scroller tbody tr:last-child td:first-child{border-right:1px solid var(--hair)}
+
+/* ---- 진행 사슬 ---- */
+.glab ol.chain{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;align-items:center}
+.glab ol.chain li{font-size:13px;color:var(--dim)}
+.glab ol.chain li span{display:inline-block;padding:5px 0}
+.glab ol.chain li:not(:last-child)::after{content:"→";margin:0 10px;color:#c4c4c4}
+.glab ol.chain li.on{color:#000}
+.glab ol.chain li.on span{background:var(--acc);color:#000;font-weight:800;padding:5px 9px}
+.glab ol.chain li b{font-weight:700;margin-right:3px}
+
+/* ---- 주석 ---- */
+.glab .note{border-left:3px solid var(--acc);padding:2px 0 2px 16px;margin:14px 0 0;
+ font-size:13.5px;color:#333;max-width:74ch;word-break:keep-all}
+.glab .note b{font-weight:700;color:#000}
+.glab .note.warn{border-left-color:#000}
+
+/* ---- 이번 주 ---- */
+.glab .now{border-bottom:2px solid #000;padding:0 0 22px}
+.glab .now .hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.glab .now .wk{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1}
+.glab .now .dt{font-size:14px;font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums}
+.glab .now .rc{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-left:auto}
+.glab .now .rc b{background:#000;color:#fff;padding:3px 8px;font-weight:700;letter-spacing:.06em}
+.glab .shr{margin-left:auto;appearance:none;background:none;border:1px solid #000;padding:7px 9px;
+ line-height:0;cursor:pointer;color:#000;align-self:center}
+.glab .shr:hover:not(:disabled){background:var(--acc)}
+.glab .shr:disabled{color:#b6b6b6;border-color:var(--hair);cursor:default}
+.glab .shr svg{width:15px;height:15px;display:block}
+.glab .now .rc{margin-left:auto}
+.glab .now .rc+.shr{margin-left:12px}
+
+/* 공유 이미지용 임시 지면. 화면 밖에서 자연 폭으로 펼쳐 렌더한다. */
+.glab .shot{position:fixed;left:-20000px;top:0;background:var(--paper);padding:34px 32px 30px}
+.glab .shot .scroller{overflow:visible;border:0}
+.glab .shot .scroller th:first-child,.glab .shot .scroller td:first-child{position:static}
+.glab .shot table{min-width:0;width:max-content}
+.glab .shot .allview,.glab .shot .vt,.glab .shot .shr{display:none}
+.glab .shot ul.rules{display:block}
+/* 뷰포트 기준 clamp 는 캡처 지면에서 의미가 없다. 기기와 무관하게 고정한다. */
+.glab .shot .now .wk{font-size:34px}
+.glab .shot .fact dd{font-size:27px}
+.glab .shot .facts.three .fact dd{font-size:25px}
+.glab .shot .facts.three{margin-top:7px}
+.glab .shot .mine-hd h4{font-size:23px}
+.glab .shot .now .hd{margin-bottom:2px}
+.glab .shot-top b{color:#000;font-weight:800;letter-spacing:.06em}
+.glab .shot-top{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+ padding-bottom:9px;border-bottom:2px solid #000;margin-bottom:18px}
+.glab .shot-bot{margin-top:22px;padding-top:11px;border-top:1px solid #000;
+ font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:20px}
+.glab .blk{margin-top:12px}
+.glab .blk~.blk{margin-top:34px}
+.glab .blk h3{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.glab .blk h3 b{background:var(--acc);padding:2px 7px;font-weight:800}
+.glab .blk h3 span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--dim);margin-left:8px;font-size:12.5px}
+.glab .long{font-size:14px;font-weight:500}
+/* 부가 설명 목록. 본문과 섞이지 않게 옅은 지면 위에 올린다.
+   불릿은 기본 마커 대신 사각 점으로 그린다. 다단으로 나눠도 마커가 잘리지 않는다. */
+.glab ul.rules{margin:0 0 14px;padding:12px 16px;list-style:none;
+ border:1px solid var(--hair);background:#fafafa;
+ color:var(--dim);font-size:12.5px;line-height:1.7}
+.glab ul.rules li{position:relative;padding-left:13px;margin-bottom:5px}
+.glab ul.rules li:last-child{margin-bottom:0}
+.glab ul.rules li::before{content:"";position:absolute;left:0;top:.62em;
+ width:3px;height:3px;background:#b6b6b6}
+/* 배포표의 꼭지 제목. 불릿 없이 아래 항목들을 거느린다 */
+.glab ul.rules li.sec{padding-left:0;margin:13px 0 6px;color:#000;font-weight:800}
+.glab ul.rules li.sec:first-child{margin-top:0}
+.glab ul.rules li.sec::before{display:none}
+/* 운영진 자료의 강조를 옮긴 것. 회색 본문 사이에서 검게 튀게 한다. */
+.glab ul.rules b,.glab p.note b{color:#000;font-weight:800}
+.glab ul.rules mark,.glab p.note mark{background:var(--acc);color:#000;font-weight:800;padding:0 3px}
+
+/* ---- 전체 일정 ---- */
+.glab details{border-bottom:1px solid var(--hair)}
+.glab details[open]{border-bottom:1px solid #000}
+.glab summary{display:flex;gap:12px;align-items:baseline;padding:11px 0;cursor:pointer;
+ font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.glab summary::-webkit-details-marker{display:none}
+.glab summary::marker{content:""}
+.glab summary b{flex:none;font-weight:800;letter-spacing:-.01em;font-size:14px;min-width:50px}
+.glab summary .d{flex:none;color:var(--dim);min-width:102px}
+.glab summary .t{flex:none;font-weight:600}
+.glab summary .l{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
+.glab summary .rc{flex:0 1 auto;min-width:0;margin-left:auto;text-align:right;
+ overflow:hidden;text-overflow:ellipsis;font-size:10.5px;letter-spacing:.1em;
+ text-transform:uppercase;color:var(--dim)}
+.glab summary .x{flex:none;margin-left:auto;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.glab summary .rc+.x{margin-left:0}
+.glab summary .x i{font-style:normal;background:var(--acc);color:#000;padding:2px 7px;font-weight:700;letter-spacing:.06em}
+.glab summary .x u{text-decoration:none;border:1px solid var(--dim);padding:1px 6px;color:var(--dim)}
+.glab .more{display:block;width:100%;appearance:none;background:none;border:0;
+ border-bottom:1px solid var(--hair);padding:13px 6px;font:inherit;font-size:12.5px;
+ color:var(--dim);cursor:pointer;text-align:left}
+.glab .more:hover{background:#fafafa}
+.glab .more b{color:#000;font-weight:700;border-bottom:2px solid var(--acc);padding-bottom:1px}
+.glab details.old[hidden]{display:none}
+.glab details.done summary{color:var(--dim)}
+.glab details.done summary b{font-weight:600}
+.glab .rcline{margin:0 0 4px;font-size:12.5px;color:var(--dim)}
+.glab .rcline b{background:#000;color:#fff;padding:2px 8px;font-weight:700;
+ font-size:10.5px;letter-spacing:.06em;margin-right:8px}
+.glab details .body{padding:6px 0 26px}
+
+.glab .chartwrap{border-bottom:1px solid var(--hair)}
+.glab .chartwrap summary{font-weight:700;font-size:14px}
+.glab .chartwrap summary::after{content:"펼치기";margin-left:auto;font-size:10.5px;font-weight:600;
+ letter-spacing:.1em;color:var(--dim)}
+.glab .chartwrap[open] summary::after{content:"접기"}
+.glab .chartwrap .body{padding:2px 0 22px}
+.glab .credit{font-size:10.5px;color:var(--dim);padding:8px 0 0}
+.glab tr.half td{border-top:1px solid var(--line)}
+.glab tr.half td:first-child{font-weight:800}
+
+/* ---- 뷰 토글 ---- */
+.glab .vt{display:flex;border:1px solid #000;width:max-content;margin:0 0 22px}
+.glab .vt button{appearance:none;background:none;border:0;font:inherit;font-weight:700;font-size:12px;
+ letter-spacing:.02em;padding:7px 16px;cursor:pointer;color:var(--dim)}
+.glab .vt button+button{border-left:1px solid #000}
+.glab .vt button[aria-pressed="true"]{background:var(--acc);color:#000}
+.glab [data-view][hidden]{display:none}
+
+/* ---- 달력 ---- */
+.glab .mo{display:flex;align-items:center;justify-content:space-between;gap:8px;
+ border-bottom:1px solid #000;padding-bottom:8px}
+.glab .mo h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.glab .mo h3 span{margin-left:5px;font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--dim)}
+/* 화살표 글자는 작게 두고, 패딩과 음수 마진으로 탭 영역만 크게 잡는다. */
+.glab .mnav{appearance:none;background:none;border:0;font:inherit;font-size:13px;line-height:1;
+ color:var(--dim);cursor:pointer;padding:14px 16px;margin:-14px -16px}
+.glab .mnav:hover:not(:disabled){color:#000}
+.glab .mnav:disabled{color:#dcdcdc;cursor:default}
+.glab table.cal{min-width:0;table-layout:fixed}
+.glab table.cal th{text-align:center;padding:7px 0;font-size:9.5px;letter-spacing:.1em;border-bottom:1px solid var(--hair)}
+.glab table.cal th:first-child{text-align:center;padding-left:0;color:#000}
+.glab table.cal th:last-child{color:#000}
+.glab table.cal td{text-align:left;vertical-align:top;padding:6px 6px 9px;height:62px;
+ border-bottom:1px solid var(--hair);border-right:1px solid var(--hair);white-space:normal}
+.glab table.cal td:first-child{padding-left:6px;font-weight:400}
+.glab table.cal td:last-child{border-right:0}
+.glab table.cal tbody tr:last-child td{border-bottom:1px solid #000}
+.glab .cal b{font-size:11.5px;font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums}
+.glab .cal td.on b{background:#000;color:#fff;padding:1px 5px;font-weight:700}
+.glab .cal td.past{background:#fafafa}
+/* 테이퍼 구간. 노랑과 다투지 않게 채도를 낮춘 지면 톤이다. */
+.glab .cal td.taper{background:#eef4ec}
+.glab .cal td.taper.past{background:#eef1ec}
+.glab .callegend em.tp{background:#eef4ec;border:1px solid #d3e0d0}
+.glab .cal td.past b{color:#b4b4b4}
+.glab .cal i{display:block;margin-top:5px;font-style:normal;font-size:9.5px;font-weight:700;
+ letter-spacing:-.01em;padding:2px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.glab .cal i u{text-decoration:none;font-weight:800;margin-right:5px}
+.glab .cal i.t{background:var(--acc);color:#000}
+.glab .cal i.l{background:var(--acc-soft);color:#000}
+.glab .cal i.r{background:#000;color:#fff;font-weight:600}
+.glab .cal td.past i.t{background:#f0dfae}
+.glab .cal td.past i.l{background:#f4eeda;color:#8f8f8f}
+.glab .callegend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11px;color:var(--dim);padding:12px 0 0}
+.glab .callegend span{display:inline-flex;align-items:center;gap:6px}
+.glab .callegend em{font-style:normal;width:16px;height:10px;display:inline-block}
+.glab .callegend em.t{background:var(--acc)}
+.glab .callegend em.l{background:var(--acc-soft)}
+.glab .callegend em.r{background:#000}
+
+/* ---- 주차 상세 시트 ---- */
+.glab [hidden]{display:none!important}
+.glab .scrim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:40;
+ opacity:0;visibility:hidden;transition:opacity .16s linear,visibility 0s linear .16s}
+.glab .scrim.open{opacity:1;visibility:visible;transition:opacity .16s linear}
+.glab .sheet{position:fixed;z-index:41;background:var(--paper);overflow-y:auto;
+ -webkit-overflow-scrolling:touch;top:0;right:0;bottom:0;width:min(640px,94vw);
+ border-left:2px solid #000;
+ visibility:hidden;transform:translateX(100%);
+ transition:transform .2s cubic-bezier(.2,.8,.2,1),visibility 0s linear .2s}
+.glab .sheet.open{visibility:visible;transform:none;
+ transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.glab .sheet-hd{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;
+ align-items:baseline;gap:14px;padding:20px 24px 11px;border-bottom:1px solid #000}
+.glab .sheet-hd h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.025em}
+.glab .sheet-hd .wd{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.glab .sheet-hd button{margin-left:auto;appearance:none;background:none;border:0;font:inherit;
+ font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#000;
+ cursor:pointer;border-bottom:2px solid var(--acc);padding:0 0 2px;align-self:center}
+.glab .sheet-hd button:hover{background:var(--acc)}
+.glab .sheet-bd{padding:18px 24px 64px}
+.glab .sheet-bd .blk:first-child{margin-top:0}
+.glab .daybtn{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;
+ display:block;width:100%;text-align:left;cursor:pointer}
+.glab .daybtn:focus-visible{outline:2px solid #000;outline-offset:2px}
+@media (min-width:861px){
+  .glab ul.rules{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;row-gap:3px}
+  .glab ul.rules li{margin-bottom:0}
+  .glab ul.rules li.sec{grid-column:1/-1;margin:13px 0 4px}
+  .glab ul.rules li.sec:first-child{margin-top:0}
+  /* 넓은 화면에서는 접힌 줄에 대회명이 이미 보인다 */
+  .glab #weeks .rcline{display:none}
+}
+@media (max-width:860px){
+  .glab .sheet{top:auto;left:0;right:0;bottom:0;width:auto;max-height:86vh;
+   border-left:0;border-top:2px solid #000;transform:translateY(100%)}
+  .glab .sheet.open{transform:none}
+  .glab .sheet-hd{padding:16px 18px 10px}
+  .glab .sheet-bd{padding:16px 18px 44px}
+}
+
+/* ---- 오픈채팅 ---- */
+.glab .info{font-size:13px}
+.glab .info div{display:flex;gap:16px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--hair)}
+.glab .info dt{flex:0 0 88px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);line-height:1.7}
+.glab .info dd{margin:0;font-weight:500;letter-spacing:-.01em}
+.glab .info dd b{font-weight:800;font-size:15px}
+.glab a.go{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-size:15px;font-weight:700;
+ text-decoration:none;border-bottom:2px solid var(--acc);padding-bottom:3px}
+.glab a.go svg{width:13px;height:13px;display:block;flex:none}
+.glab a.go:hover{background:var(--acc)}
+
+.glab footer{margin:72px 0 0;border-top:2px solid #000;padding-top:14px;font-size:11.5px;color:var(--dim);
+ display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}
+.glab .by{display:inline-flex;align-items:center;gap:6px;color:var(--dim);font-weight:700;
+ font-size:11.5px;text-decoration:none}
+.glab .by:hover{color:#000}
+/* 푸터 링크. 계정 이름 뒤에 오픈채팅방과 같은 작은 화살표 */
+.glab .ft-l,.glab .ft-r{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+.glab .ft-l>span{display:inline-flex;align-items:center;gap:5px}
+.glab .fl{display:inline-flex;align-items:center;gap:2px;color:var(--dim);font-weight:700;text-decoration:none}
+.glab .fl svg{width:10px;height:10px;display:block}
+.glab .fl:hover{color:#000}
+.glab .ft-r{gap:4px 6px}
+.glab .ft-r .by{margin-right:8px}
+
+@media (max-width:860px){
+  .glab .wrap{padding:0 18px 64px}
+  .glab .facts{grid-template-columns:repeat(2,var(--g))}
+  .glab .facts.three{grid-template-columns:repeat(3,var(--g))}
+  .glab .blk{margin-top:8px}
+  .glab .blk~.blk{margin-top:22px}
+  .glab .facts.three .fact{padding:14px 10px 16px;border-bottom:0}
+  .glab .fact{padding:22px 22px 24px;border-bottom:1px solid var(--hair)}
+  .glab .fact:nth-child(2n+1){padding-left:0}
+  .glab .fact:nth-child(2n){border-right:0;padding-right:0}
+  .glab .fact:nth-last-child(-n+2){border-bottom:0}
+  .glab summary{gap:10px;padding:10px 0}
+  .glab summary b{min-width:44px}
+  .glab summary .d{min-width:94px}
+  .glab summary .rc{display:none}
+  .glab summary .x{margin-left:auto}
+  /* 펼치면 잘렸던 일요일 메모를 아랫줄에 전부 보여준다 */
+  .glab details[open] summary{flex-wrap:wrap;row-gap:4px}
+  .glab details[open] summary .l{order:9;flex-basis:100%;white-space:normal}
+}
+@media (max-width:600px){
+  .glab table.cal td{height:52px;padding:5px 3px 7px}
+  .glab .mnav{padding:15px 18px;margin:-15px -18px}
+  .glab .cal i{padding:1px 2px;font-size:0;margin-top:4px;line-height:1.35}
+  .glab .cal i u{font-size:8.5px;margin-right:0;letter-spacing:-.02em}
+  .glab .cal i.r,.glab .callegend .lg-r{display:none}
+}
+@media (max-width:430px){
+  .glab .eyebrow{font-size:10px;letter-spacing:.12em}
+  .glab .eyebrow .r{display:none}
+}
+@media print{
+  .glab .wrap{max-width:none;padding:0}
+  .glab .scroller th:first-child,.glab .scroller td:first-child{position:static}
+  .glab details[open],.glab details{border-bottom:1px solid #999}
+  .glab details .body{display:block!important}
+  .glab details:not([open]) .body{display:none!important}
+  .glab table{min-width:0;font-size:10px}
+  .glab .scroller{overflow:visible}
+  .glab a.go,.glab .sheet,.glab .scrim,.glab .vt{display:none!important}
+}
+
+/* ---- 입장 게이트 ----
+   훈련 데이터는 암호문으로 내려온다. 코드를 넣어야 복호화되고 지면이 그려진다.
+   지면과 같은 조판이다. 상자 없이 선만 쓴다. */
+.glab .gate{position:fixed;inset:0;z-index:90;background:#000;color:#fff;
+ display:flex;align-items:center;justify-content:center;padding:28px}
+/* 트랙 영상. 글씨가 읽혀야 하므로 검은 막을 한 겹 덮는다. */
+.glab .gatevid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.glab .gate::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:1}
+.glab .gatebox{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){ .glab .gatevid{display:none} }
+.glab .gate[hidden]{display:none}
+.glab.locked{overflow:hidden}
+.glab.locked .wrap,.glab.locked .sheet,.glab.locked .scrim{display:none}
+.glab .gatebox{width:100%;max-width:420px}
+.glab .gate .eyebrow{margin-bottom:22px;color:rgba(255,255,255,.62);border-bottom-color:#fff}
+.glab .gate .eyebrow b{color:#fff}
+.glab .gate .eyebrow .r{color:rgba(255,255,255,.62)}
+.glab .gate h1{margin:0;white-space:nowrap;
+ /* 120px 이 목표다. 한 줄에 안 들어가는 폭에서는 접지 않고 줄인다.
+    3.46 은 이 서체에서 'G･LAB' 의 폭 / 글자크기 비율이다. 패딩 28px 양쪽을 뺀다. */
+ font-size:min(120px,calc((100vw - 56px) / 3.46))}
+.glab .gate .msg{margin:18px 0 0;font-size:14px;color:rgba(255,255,255,.74);line-height:1.75}
+.glab .gate form{display:flex;margin:26px 0 0;border-bottom:2px solid #fff}
+.glab .gate input{flex:1;min-width:0;appearance:none;background:none;border:0;
+ font:inherit;font-size:19px;font-weight:700;letter-spacing:.1em;
+ padding:10px 2px;color:#fff}
+.glab .gate input::placeholder{font-weight:500;letter-spacing:.02em;color:#c2c2c2}
+.glab .gate input:focus{outline:0}
+.glab .gate form:focus-within{border-bottom-color:var(--acc)}
+.glab .gate button{flex:none;appearance:none;background:none;border:0;font:inherit;
+ font-size:13px;font-weight:800;letter-spacing:.04em;padding:10px 0 10px 16px;cursor:pointer;
+ transition:transform .18s ease}
+/* 노란 채움은 이 크기에서 너무 튄다. 오른쪽으로 살짝 밀리는 것으로만 반응한다. */
+.glab .gate button:hover:not(:disabled){transform:translateX(4px)}
+.glab .gate button:disabled{color:#b6b6b6;cursor:default;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .glab .gate button{transition:none}
+  .glab .gate button:hover:not(:disabled){transform:none}
+}
+.glab .gate .err{margin:12px 0 0;font-size:13px;font-weight:700;min-height:1.2em}
+.glab .sess{display:flex;justify-content:flex-end;align-items:center;gap:8px;
+  padding:14px 0 0;font-size:11px;letter-spacing:.06em;color:var(--dim)}
+.glab .sess[hidden]{display:none}
+.glab .sess b{color:#000;font-weight:800;letter-spacing:.02em}
+.glab .sess img{width:18px;height:18px;object-fit:cover;display:block;
+  border:1px solid var(--hair);border-radius:50%}
+.glab .sess img[hidden]{display:none}
+.glab .sess button{appearance:none;background:none;border:0;padding:0;font:inherit;
+  font-size:11px;letter-spacing:.06em;color:var(--dim);cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px}
+.glab .sess button:hover{color:#e00}
+.glab .gate .err b{background:#fff;color:#000;padding:2px 7px;font-weight:700}
+.glab .gate .kakao{display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;margin:26px 0 0;padding:15px 0;background:#fee500;color:#000;
+  font:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.glab .gate .kakao svg{width:18px;height:18px}
+.glab .gate .kakao:hover{background:#ffd900}
+.glab .gate .foot{margin:34px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.22);font-size:11.5px;
+ color:rgba(255,255,255,.5);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center}
+.glab .gate .foot .fl{color:inherit}
+.glab .gate .foot .fl:hover{color:#fff}
+
+/* ---- 페이스 계산기 ----
+   처방은 1레인 400m 기준인데 실제로는 바깥 레인에서 뛴다. 그 차이를 직접 넣어 본다.
+   레인 선택은 뷰 토글(.vt)을 그대로 쓴다. */
+.glab .calc{border-top:1px solid #000;padding:18px 0 4px;margin:0 0 22px}
+.glab .calcin{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:flex-end}
+.glab .calcin>div{display:flex;flex-direction:column;gap:7px}
+.glab .calcin dt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.glab .calcin .f{display:flex;align-items:baseline;gap:6px;border-bottom:2px solid #000;width:max-content}
+.glab .calcin .f:focus-within{border-bottom-color:var(--acc)}
+.glab .calcin input{appearance:none;background:none;border:0;font:inherit;width:74px;text-align:right;
+ font-size:24px;font-weight:800;letter-spacing:-.02em;padding:2px 0;color:#000;
+ font-variant-numeric:tabular-nums}
+.glab .calcin input:focus{outline:0}
+.glab .calcin input::-webkit-outer-spin-button,.glab .calcin input::-webkit-inner-spin-button{appearance:none;margin:0}
+.glab .calcin .f s{text-decoration:none;font-size:12.5px;color:var(--dim)}
+.glab .calc .vt{margin:0}
+.glab .calc .vt button{padding:9px 12px;font-size:13px;font-weight:800}
+.glab .calcout{margin:22px 0 0}
+.glab .calcpace{margin:0 0 16px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.glab .calcpace b{font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.05;
+ background:var(--acc);padding:0 8px}
+.glab .calcpace span{font-size:13px;color:var(--dim)}
+.glab .calcout .scroller+.scroller{margin-top:14px}
+.glab .calcout td.me{background:var(--acc-soft);font-weight:800}
+.glab .calcnote{margin:0;font-size:12.5px;color:var(--dim)}
+
+/* ---- 조 투표 ----
+   지면과 같은 조판이다. 고른 조만 검게 채워 어디에 섰는지 한눈에 보이게 한다. */
+/* 투표는 시트 안에서만 산다. 훈련 지면에는 요약 칸의 한 줄만 남는다. */
+.glab .vote-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.glab .vtabs{margin:0}
+.glab .vote-n{font-size:11px;letter-spacing:.06em;color:var(--dim);white-space:nowrap}
+.glab .vote-done{margin:2px 0 0;font-size:12.5px;color:var(--dim)}
+.glab .vote-done b{color:#000;font-weight:800;background:var(--acc);padding:1px 6px;margin-right:2px}
+.glab .vote-done .vote-see{margin:0 0 0 10px}
+.glab .fact.tap{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s}
+.glab .fact.tap:focus-visible{outline:2px solid #000;outline-offset:-2px}
+/* 투표 전 : 배경은 두지 않고 화살표가 오른쪽으로 계속 밀어서 눈을 끈다 */
+.glab .fact.tap.todo dd{font-size:clamp(17px,2.6vw,26px)}
+.glab .fact.tap.todo dd .arr{width:2.3em;height:.6em;margin-left:.4em;vertical-align:.05em;
+  animation:nudge 1.8s cubic-bezier(.35,0,.25,1) infinite}
+.glab .fact.tap.todo:hover dd .arr{animation:none;transform:translateX(8px);transition:transform .15s}
+.glab .fact.tap.todo:active{background:#f4f4f4}
+@keyframes nudge{0%,24%,46%,100%{transform:translateX(0)}12%{transform:translateX(7px)}34%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.glab .fact.tap.todo dd .arr{animation:none}}
+/* 투표 후 : 흰 칸으로 돌아오고 오른쪽 화살표만 남는다 */
+.glab .fact.tap.done::after{content:"";position:absolute;right:20px;top:50%;width:7px;height:7px;
+  border-right:1.5px solid var(--dim);border-bottom:1.5px solid var(--dim);transform:translateY(-50%) rotate(-45deg)}
+.glab .fact.tap.done:hover dd{text-decoration:underline;text-underline-offset:4px}
+.glab .fact.tap.done:active{background:#f4f4f4}
+/* PC 는 한 줄에 아홉, 폰은 두 줄로 5+4 다. */
+.glab .vote-pick{display:grid;grid-template-columns:repeat(var(--n,9),minmax(0,1fr));gap:6px}
+.glab .vote-pick button{appearance:none;background:none;border:1px solid var(--hair);
+  font:inherit;font-size:12.5px;font-weight:700;padding:7px 4px;cursor:pointer;
+  line-height:1.3;white-space:nowrap}
+.glab .vote-pick button:hover{border-color:#000}
+.glab .vote-pick button[aria-pressed="true"]{background:#000;border-color:#000;color:#fff}
+.glab .vote-pick button:disabled{opacity:.5;cursor:default}
+.glab .vote-msg{margin:8px 0 0;font-size:11.5px;color:var(--dim);min-height:1.2em}
+.glab .vote-msg b{color:#000}
+.glab .vote-see{appearance:none;background:none;border:0;padding:0;margin:8px 0 0;font:inherit;
+  font-size:11.5px;font-weight:700;color:var(--dim);cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;
+  text-decoration:underline;text-underline-offset:3px}
+.glab .vote-see svg{width:12px;height:12px;display:block;text-decoration:none}
+.glab .vote-see:hover{color:#000}
+/* 결과표. 조가 세로로 서고 이름이 가로로 붙는다. 가로 스크롤이 없다. */
+/* 기본 table 은 조별표용이라 min-width 700px 이 걸려 있다. 여기선 풀어야 한 화면에 든다. */
+.glab .vres{width:100%;min-width:0;border-collapse:collapse;margin:10px 0 0}
+.glab .vres th{width:76px;text-align:left;vertical-align:top;padding:8px 10px 8px 0;
+  font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#000;
+  border-bottom:1px solid var(--hair);white-space:nowrap}
+.glab .vres th i{font-style:normal;font-weight:500;color:var(--dim);margin-left:5px}
+.glab .vres td{padding:8px 0;font-size:12.5px;line-height:1.7;text-align:left;border-bottom:1px solid var(--hair)}
+.glab .vres tr.none th,.glab .vres tr.none td{color:#b4b4b4}
+.glab .vres tr.none th{font-weight:600}
+.glab .vres em{font-style:normal;background:var(--acc);padding:1px 5px;font-weight:800}
+.glab .vres td span:not(:last-child)::after{content:" / ";color:var(--hair)}
+@media (max-width:860px){
+  .glab .vote-pick{grid-template-columns:repeat(var(--m,5),minmax(0,1fr));gap:5px}
+  .glab .vote-pick button{font-size:11.5px;padding:7px 2px}
+}

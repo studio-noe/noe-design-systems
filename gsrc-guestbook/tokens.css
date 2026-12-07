@@ -1,0 +1,78 @@
+/* GSRC Guestbook : tokens.json 에서 만든 파일. 고치려면 tokens.json 을 고치고 다시 만든다 */
+@font-face{font-family:"CucumberSalad";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2210-EF@1.0/EF_cucumbersalad.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"DosStory";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/DOSIyagiMedium.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"GunhamiTalks";src:url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2607131613@gfcgunhamitalks/gfcgunhamitalks/GFCGunhamiTalks.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  --font-serif:'Noto Serif KR','Nanum Myeongjo',serif;
+  --font-sans:'Inter','Noto Sans KR',system-ui,sans-serif;
+  --font-orbit:'Orbit','Inter','Noto Sans KR',system-ui,sans-serif;
+  --font-black:'Black Han Sans','Inter','Noto Sans KR',system-ui,sans-serif;
+  --font-cucumber:'CucumberSalad','Inter','Noto Sans KR',system-ui,sans-serif;
+  --font-dos:'DosStory','Inter','Noto Sans KR',system-ui,sans-serif;
+  --font-gunham:'GunhamiTalks','Inter','Noto Sans KR',system-ui,sans-serif;
+  --y:#FFD600;
+  --bg:#ffffff;
+  --ink:#0f0f02;
+  --ink2:#3a3a34;
+  --line:#cfcfc6;
+  --g:#77776f;
+  --note-white:#ffffff;
+  --note-gray:#e9e8e0;
+  --placeholder:#b2b2aa;
+  --err:#d6382a;
+  --logo-y:#f9b200;
+  --logo-ink:#0f0f0f;
+  --page-x:18px;
+  --bar-pad:10px 18px;
+  --hero-pad:36px 30px 34px;
+  --hero-margin:12px 0 14px;
+  --note-pad:28px 26px 24px;
+  --gap-row:12px;
+  --gap-swatch:14px;
+  --gap-chip:6px;
+  --sw:32px;
+  --chip-h:34px;
+  --go-pad:15px;
+  --bump-hero:11px;
+  --bump-note:9px;
+  --admin-w:720px;
+  --radius-pill:99px;
+  --radius-dot:50%;
+  --radius-qr:10px;
+  --radius-note:6px;
+  --outline:inset 0 0 0 1px var(--ink);
+  --scallop-stroke:1.5px;
+  --marker:linear-gradient(transparent 62%,var(--y) 62%);
+  --veil:rgba(255,255,255,.9);
+  --o-placeholder:0.5;
+  --o-count:0.6;
+  --o-by:0.85;
+  --o-toast:0.9;
+  --o-disabled:0.35;
+  --o-hidden:0.45;
+  --wall-pad:2.6vh 2.4vw;
+  --wall-gap-x:1.6vw;
+  --wall-gap-y:2.2vh;
+  --wall-note:calc(2vh*var(--sc,1));
+  --top-pad:2.2vh 3vw 2vh;
+  --top-logo:6.4vh;
+  --qr:11vh;
+  --spot-w:50vw;
+  --bump-spot:2.2vh;
+}
+.t-compose{font-family:var(--font-serif);font-size:25px;line-height:1.38;font-weight:300;letter-spacing:-0.04em}
+.t-closed{font-family:var(--font-serif);font-size:44px;line-height:1.28;font-weight:300;letter-spacing:-0.04em}
+.t-admin-title{font-family:var(--font-serif);font-size:34px;line-height:1.28;font-weight:300;letter-spacing:-0.04em}
+.t-nickname{font-family:var(--font-serif);font-size:19px;line-height:1.4;font-weight:300;letter-spacing:-0.04em}
+.t-msg{font-family:var(--font-serif);font-size:16.8px;line-height:1.5;font-weight:400;letter-spacing:-0.03em}
+.t-spot-msg{font-family:var(--font-serif);font-size:41.4px;line-height:1.4;font-weight:300;letter-spacing:-0.04em}
+.t-wall-cta{font-family:var(--font-serif);font-size:32.4px;line-height:1.25;font-weight:300;letter-spacing:-0.04em}
+.t-empty{font-family:var(--font-serif);font-size:36px;line-height:1.6;font-weight:300;letter-spacing:-0.04em}
+.t-go{font-family:var(--font-sans);font-size:20px;line-height:1.4;font-weight:500;letter-spacing:-0.04em}
+.t-ghost{font-family:var(--font-sans);font-size:17px;line-height:1.4;font-weight:500;letter-spacing:-0.02em}
+.t-chip{font-family:var(--font-sans);font-size:15px;line-height:1.4;font-weight:400;letter-spacing:-0.02em}
+.t-link{font-family:var(--font-sans);font-size:14px;line-height:1.4;font-weight:400;letter-spacing:-0.02em}
+.t-by{font-family:var(--font-sans);font-size:12.5px;line-height:1.4;font-weight:500;letter-spacing:-0.02em}
+.t-label{font-family:var(--font-sans);font-size:12px;line-height:1.4;font-weight:500;letter-spacing:-0.02em}
+.t-meta{font-family:var(--font-sans);font-size:12px;line-height:1.35;font-weight:400;letter-spacing:-0.02em}
+.t-spot-tag{font-family:var(--font-sans);font-size:23.4px;line-height:1.4;font-weight:500;letter-spacing:0.3em}

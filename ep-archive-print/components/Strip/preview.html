@@ -1,0 +1,40 @@
+<!-- @dsCard group="Cells" height=820 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK&family=DM+Mono:wght@500&family=Gasoek+One&family=Gothic+A1:wght@400;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Strip</title></head>
+<body class="ep-print">
+<section id="s3">
+  <div class="grid g2u" style="border-bottom:0">
+    <div class="cell">
+      <span class="tag">04 / BODY</span>
+      <h2 class="disp kr ttl rv" style="font-size:clamp(38px,6vw,86px);line-height:.92;margin-bottom:18px">몸의 궤적</h2>
+    </div>
+    <div class="cell rv d1">
+      <div class="body">
+        <p>코스를 열 구간으로 나누고, 각 구간에서 심박이 가장 높았던 순간의 사진을 한 장씩 골랐다. 사진의 구도보다 촬영 당시의 몸 상태를 기준으로 삼았다. 초점이 흐려진 사진도 그대로 남겼다.</p>
+        <p class="note">끌어서 넘기거나 사진을 누르면 원본 색으로 열린다.</p>
+      </div>
+    </div>
+  </div>
+  <div id="strip"></div>
+</section>
+<div id="lb" role="dialog" aria-modal="true" aria-label="확대 보기">
+  <button class="x" aria-label="닫기">&times;</button>
+  <button class="pv" aria-label="이전">&larr;</button>
+  <button class="nx" aria-label="다음">&rarr;</button>
+  <div class="fig"></div>
+</div>
+<script src="../../assets/data.js"></script>
+<script src="../../motion.js"></script>
+<script>
+/* 04 몸의 궤적. 빨강 1도 사진 띠. 끌어서 넘기고 누르면 원본 색으로 연다.
+   사진 열 장과 플라이오버만 assets에 있고, 나머지 컷은 배포본(studio-noe.github.io/ep_mt_archive/web/)에서 읽는다 */
+const LOCAL = new Set(['IMG_8828', 'IMG_8841', 'IMG_8888', 'IMG_8905', 'IMG_8920', 'IMG_8979', 'IMG_9025', 'IMG_9064', 'IMG_9081', 'IMG_9113']);
+const media = p => (LOCAL.has(p.n) ? '../../assets/media/' : 'https://studio-noe.github.io/ep_mt_archive/web/') + p.n + (p.t === 'v' ? '.mp4' : '.jpg');
+const api = EPPRINT.mount({ D: window.D, media, boundary: '../../assets/boundary.svg' });
+</script>
+</body>
+</html>

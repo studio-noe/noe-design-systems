@@ -1,0 +1,54 @@
+<!-- @dsCard group="Page" height=640 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK&family=DM+Mono:wght@500&family=Gasoek+One&family=Gothic+A1:wght@400;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Cascade</title></head>
+<body class="ep-print">
+<header id="top">
+  <span class="wm">EUNPYEONG MOUNTAIN ARCHIVE</span>
+  <a class="to" href="https://studio-noe.github.io/ep_mt_archive/archive.html">전체 기록 249컷 &rarr;</a>
+</header>
+
+<nav id="nav" aria-label="섹션">
+  <a href="#s1" data-t="s1">여는 면<i></i></a>
+  <a href="#s2" data-t="s2">은평둘레길<i></i></a>
+  <a href="#s3" data-t="s3">몸의 궤적<i></i></a>
+  <a href="#s4" data-t="s4">다섯 개의 산<i></i></a>
+</nav>
+
+<!-- ═══════════ 01 여는 면 ═══════════ -->
+<section id="s1">
+  <div class="hbgwrap" aria-hidden="true">
+    <video class="hbg" src="../../assets/media/flyover.mp4" autoplay muted loop playsinline
+           preload="auto"></video>
+    <div class="hdim"></div>
+  </div>
+  <div class="cascade">
+    <div class="cl out" style="--d:0" data-k="0">MOUNTAINS</div>
+    <div class="cl out" style="--d:1" data-k="1">THROUGH</div>
+    <div class="cl out" style="--d:2" data-k="2">A TRAIL</div>
+    <div class="cl out" style="--d:3" data-k="3">RUNNER&rsquo;S EYES</div>
+    <div class="cl kr out" style="--d:4" data-k="4">산을 달리며 바라본</div>
+    <div class="cl kr out" style="--d:5" data-k="5">은평의<span class="rule"></span>산</div>
+  </div>
+  <div class="meta">
+    <div><b>2026.10.25</b> &nbsp;/&nbsp; 은둘길 <b>21.25 km</b></div>
+    <div>은평의 산 문화 기록 &nbsp;/&nbsp; 은평로컬기록가 2기 Noe</div>
+    <div>SCROLL &darr;</div>
+  </div>
+</section>
+<div style="height:110vh;background:var(--paper)"></div>
+<div id="ceil"></div><i class="frs l"></i><i class="frs r"></i><div id="floor"><div id="bar"></div></div>
+<script src="../../assets/data.js"></script>
+<script src="../../motion.js"></script>
+<script>
+/* 여는 면. 미리보기 전용으로 아래에 빈 흰 판을 붙여 스크롤해 볼 수 있게 했다. 머리, 섹션 점, 바닥 막대, 폰 테두리도 같이 있다.
+   사진 열 장과 플라이오버만 assets에 있고, 나머지 컷은 배포본(studio-noe.github.io/ep_mt_archive/web/)에서 읽는다 */
+const LOCAL = new Set(['IMG_8828', 'IMG_8841', 'IMG_8888', 'IMG_8905', 'IMG_8920', 'IMG_8979', 'IMG_9025', 'IMG_9064', 'IMG_9081', 'IMG_9113']);
+const media = p => (LOCAL.has(p.n) ? '../../assets/media/' : 'https://studio-noe.github.io/ep_mt_archive/web/') + p.n + (p.t === 'v' ? '.mp4' : '.jpg');
+const api = EPPRINT.mount({ D: window.D, media, boundary: '../../assets/boundary.svg' });
+</script>
+</body>
+</html>

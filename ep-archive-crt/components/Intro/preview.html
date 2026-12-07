@@ -1,0 +1,25 @@
+<!-- @dsCard group="Screen" height=560 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK&family=Press+Start+2P&family=DM+Mono:wght@400;500&family=Gasoek+One&family=Gothic+A1:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Intro</title></head>
+<body class="ep-crt">
+<div class="intro" id="intro">
+  <video class="ibg" id="ibg" muted loop playsinline autoplay preload="auto" src="../../assets/media/flyover.mp4"></video>
+  <div class="idim"></div>
+  <div class="t"><span class="l">Eunpyeong</span><br><span class="l">Mountain</span><br><em class="l">Archive</em></div>
+  <div class="s">Mountain through <br> a trail runner's eyes</div>
+  <div class="m">은평둘레길 / 21.25KM / 사진 147 / 영상 72</div>
+  <button class="go" id="go">Dive in &rarr;</button>
+  <div class="priv">손을 펴고 바닥을 긁듯 번갈아 저으면 기록이 넘어갑니다<br>카메라 영상은 기기 안에서만 처리하고 어디에도 보내지 않습니다<br>거부해도 드래그로 볼 수 있습니다</div>
+</div>
+<script>
+/* 미리보기에서는 Dive in을 누르면 1초 동안 걷혔다가 2초 뒤 다시 나타난다. 원본은 걷힌 채로 기록 화면이 시작된다 */
+const it = document.getElementById('intro');
+document.getElementById('go').onclick = () => { it.classList.add('gone'); setTimeout(() => it.classList.remove('gone'), 2000); };
+const v = document.getElementById('ibg'); v.muted = true; const p = v.play(); if (p) p.catch(() => {});
+</script>
+</body>
+</html>

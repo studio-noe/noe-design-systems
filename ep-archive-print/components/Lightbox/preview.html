@@ -1,0 +1,30 @@
+<!-- @dsCard group="Cells" height=560 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK&family=DM+Mono:wght@500&family=Gasoek+One&family=Gothic+A1:wght@400;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Lightbox</title>
+<style>.demo{background:var(--paper);min-height:100vh;padding:26px var(--pad);display:flex;flex-direction:column;gap:14px}
+.demo .row{display:flex;flex-wrap:wrap;gap:0}.demo .pcell{height:300px;flex:0 0 180px}</style></head>
+<body class="ep-print">
+<section class="demo"><span class="tag">미리보기 : 사진을 누르면 확대 보기가 열린다. 화살표와 방향키로 넘기고 Esc로 닫는다</span><div class="row" id="pick"></div></section>
+<div id="lb" role="dialog" aria-modal="true" aria-label="확대 보기">
+  <button class="x" aria-label="닫기">&times;</button>
+  <button class="pv" aria-label="이전">&larr;</button>
+  <button class="nx" aria-label="다음">&rarr;</button>
+  <div class="fig"></div>
+</div>
+<script src="../../assets/data.js"></script>
+<script src="../../motion.js"></script>
+<script>
+/* 확대 보기. 사진 띠와 같은 열 장을 깔고 누르면 openLb(컷, 목록)를 부른다.
+   사진 열 장과 플라이오버만 assets에 있고, 나머지 컷은 배포본(studio-noe.github.io/ep_mt_archive/web/)에서 읽는다 */
+const LOCAL = new Set(['IMG_8828', 'IMG_8841', 'IMG_8888', 'IMG_8905', 'IMG_8920', 'IMG_8979', 'IMG_9025', 'IMG_9064', 'IMG_9081', 'IMG_9113']);
+const media = p => (LOCAL.has(p.n) ? '../../assets/media/' : 'https://studio-noe.github.io/ep_mt_archive/web/') + p.n + (p.t === 'v' ? '.mp4' : '.jpg');
+const api = EPPRINT.mount({ D: window.D, media, boundary: '../../assets/boundary.svg' });
+document.getElementById('pick').innerHTML = api.SEL.slice(0, 4).map((p, i) => '<button class="pcell" data-s="' + i + '"><img src="' + media(p) + '" alt=""><div class="pc"><b>' + String(i + 1).padStart(2, '0') + '</b>' + p.km.toFixed(2) + ' km</div></button>').join('');
+document.getElementById('pick').onclick = e => { const c = e.target.closest('.pcell'); if (c) api.openLb(api.SEL[+c.dataset.s], api.SEL); };
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!-- @dsCard group="Layers" height=560 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK&family=Press+Start+2P&family=DM+Mono:wght@400;500&family=Gasoek+One&family=Gothic+A1:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Glitch</title>
+<style>
+  .demo-ctl{position:absolute;left:12px;right:12px;bottom:12px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .demo-ctl button{font:400 9.5px var(--font-mono);letter-spacing:.16em;color:var(--mist);background:rgba(0,0,0,.55);border:1px solid #8a8378;padding:8px 12px;cursor:pointer}
+  .demo-ctl button:hover{border-color:var(--red);color:var(--red)}
+  .demo-ctl span{font-size:9.5px;color:var(--mist);text-shadow:0 1px 3px #000;letter-spacing:.06em}
+</style></head>
+<body class="ep-crt">
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <video id="vid" muted loop playsinline preload="auto"></video>
+  <div class="demo-ctl">
+    <button id="b-burst">전환 터뜨리기</button><button id="b-next">다음 컷</button><button id="b-trail">잔상 끄기</button><button id="b-check">채널 검사</button>
+    <span id="out"></span>
+  </div>
+</div>
+<script src="../../assets/data.js"></script>
+<script src="../../motion.js"></script>
+<script>
+/* app.js의 글리치 엔진만 돌린다. 컷은 assets/media에 있는 여덟 개뿐이라 채널 검사(GLITCH_CHECK)도 된다.
+   능선이나 지도 요소가 없으면 그 부분은 건너뛴다. 캔버스를 끌면 원본처럼 그 거리의 컷으로 간다 */
+const LOCAL = ['IMG_8828', 'IMG_8888', 'IMG_8979', 'IMG_9064', 'IMG_9113', 'IMG_8830', 'TC_00011', 'IMG_9103'];
+const D = Object.assign({}, window.D, { photos: window.D.photos.filter(p => LOCAL.includes(p.n)) });
+const api = EPCRT.mount({ D, media: p => '../../assets/media/' + p.n + (p.t === 'v' ? '.mp4' : '.jpg'), fallback: '../../assets/fallback.jpg' });
+api.start();
+const $ = id => document.getElementById(id);
+$('b-burst').onclick = () => { api.burst = 1; };
+$('b-next').onclick = () => { api.stopAuto(); api.setPhoto(api.cur >= api.PH.length - 1 ? 0 : api.cur + 1); };
+$('b-trail').onclick = e => { api.trail = !api.trail; e.target.textContent = api.trail ? '잔상 끄기' : '잔상 켜기'; };
+$('b-check').onclick = () => { $('out').textContent = 'GLITCH_CHECK : ' + api.GLITCH_CHECK(); };
+setInterval(() => { if (!$('out').textContent.startsWith('GLITCH')) { const p = api.PH[api.cur]; if (p) $('out').textContent = p.n + ' / ' + p.hr + ' bpm / burst ' + Math.max(0, api.burst).toFixed(2); } }, 120);
+</script>
+</body>
+</html>

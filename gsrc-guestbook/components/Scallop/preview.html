@@ -1,0 +1,38 @@
+<!-- @dsCard group="Frame" height=520 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;600&family=Orbit&family=Black+Han+Sans&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Scallop</title>
+<style>
+.pad{padding:24px;display:grid;gap:26px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px 18px;align-items:start}
+.cell{display:grid;gap:10px}
+.cell>span{font:400 11px/1.4 ui-monospace,Menlo,monospace;color:var(--g);letter-spacing:0}
+.box{min-height:110px;padding:22px 20px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--font-serif);font-weight:300;font-size:17px;letter-spacing:-.04em}
+.grow{display:grid;gap:10px}
+.grow .box{resize:horizontal;overflow:visible;width:62%;min-width:160px;max-width:100%}
+.grow>span{font-size:12px;color:var(--g)}
+</style></head>
+<body class="gsrc-gb">
+<div class="pad">
+  <div class="cells">
+    <div class="cell"><div class="box" data-b="7">b 7</div><span>b = 7 : 게시판 최소</span></div>
+    <div class="cell"><div class="box" data-b="9">b 9</div><span>b = 9 : cloudNote 기본</span></div>
+    <div class="cell"><div class="box" data-b="11">b 11</div><span>b = 11 : 글쓰기 카드</span></div>
+    <div class="cell"><div class="box" data-b="20">b 20</div><span>b = 20 : 스포트라이트 (900px 높이에서 innerHeight x .022)</span></div>
+  </div>
+  <div class="cells">
+    <div class="cell"><div class="box" data-c="yellow">노랑</div><span>fill #FFD600 / stroke #0f0f02</span></div>
+    <div class="cell"><div class="box" data-c="black" style="color:var(--y)">검정</div><span>fill #0f0f02 / stroke #0f0f02</span></div>
+    <div class="cell"><div class="box" data-c="white">흰색</div><span>fill #ffffff / stroke #0f0f02</span></div>
+    <div class="cell"><div class="box" data-c="gray">회색</div><span>fill #e9e8e0 / stroke #0f0f02</span></div>
+  </div>
+  <div class="grow"><div class="box" id="grow">오른쪽 아래 모서리를 끌어 폭을 바꿔 보세요. 물결 수가 다시 맞춰진다.</div><span>ResizeObserver가 크기가 바뀔 때마다 다시 그린다. 물결 하나의 폭은 b x 2.2 근처로, 변마다 정수 개로 나눈다.</span></div>
+</div>
+<script src="../../motion.js"></script>
+<script>
+document.querySelectorAll('[data-b]').forEach(el=>GUEST.scallop(el,{b:+el.dataset.b,stroke:'#0f0f02'}));
+document.querySelectorAll('[data-c]').forEach(el=>{const p=GUEST.PAL[el.dataset.c]; GUEST.scallop(el,{fill:p[0],stroke:p[1],b:9});});
+GUEST.scallop(document.getElementById('grow'),{b:11,stroke:'#0f0f02'});
+</script>
+</body>
+</html>

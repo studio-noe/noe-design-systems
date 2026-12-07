@@ -1,0 +1,36 @@
+<!-- @dsCard group="Layers" height=440 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK&family=Press+Start+2P&family=DM+Mono:wght@400;500&family=Gasoek+One&family=Gothic+A1:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Crt</title>
+<style>
+  .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .demo-ctl{position:absolute;left:12px;right:12px;bottom:12px;z-index:40;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:9.5px;letter-spacing:.06em;text-shadow:0 1px 3px #000}
+  .demo-ctl label{display:flex;gap:6px;align-items:center}
+  .demo-ctl input[type=range]{width:140px;accent-color:#FF5252}
+  .off #fx{display:none}.off .crt,.off .bezel{display:none}
+</style></head>
+<body class="ep-crt">
+<div id="stage">
+  <img class="bgimg" src="../../assets/media/IMG_9064.jpg" alt="">
+  <canvas id="fx"></canvas>
+  <div class="crt"></div><div class="bezel"></div>
+  <div class="demo-ctl">
+    <label>burst <input type="range" id="b" min="0" max="1" step="0.01" value="0"> <span id="bv">0.00</span></label>
+    <label><input type="checkbox" id="on" checked> CRT 겹 켜기</label>
+  </div>
+</div>
+<script src="../../motion.js"></script>
+<script>
+/* 세 겹 : #fx WebGL 셰이더(screen, .34) / .crt 3px 주사선 / .bezel 안쪽 그림자.
+   원본에서는 셰이더 세기가 app.js의 burst에 물려 있어 컷이 바뀌는 순간 같이 찢어진다. 여기서는 막대로 직접 준다 */
+let B = 0;
+EPCRT.crt(document.getElementById('fx'), () => B);
+const b = document.getElementById('b');
+b.oninput = () => { B = +b.value; document.getElementById('bv').textContent = B.toFixed(2); };
+document.getElementById('on').onchange = e => document.body.classList.toggle('off', !e.target.checked);
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!-- @dsCard group="Write" height=300 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;600&family=Orbit&family=Black+Han+Sans&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Pickers</title>
+<style>
+/* .gb-write 의 높이와 overflow 는 페이지 전체용이라 여기서는 풀어 둔다 */
+.gb-write{height:auto;overflow:visible;padding:20px 24px;max-width:520px}
+.gb-write .sr{margin:0 0 18px}
+.gb-write .row{margin-bottom:18px}
+.out{font-size:12px;color:var(--g)}
+.out code{font-family:ui-monospace,Menlo,monospace;color:var(--ink);letter-spacing:0}
+</style></head>
+<body class="gsrc-gb gb-write">
+  <div class="row">
+    <div class="f"><label for="nick">닉네임</label><input id="nick" maxlength="20" placeholder="이름 or 닉네임"></div>
+  </div>
+  <div class="sr"><b>색</b>
+    <div class="swatches" id="sws">
+      <div class="sw c-yellow sel" data-c="yellow"></div>
+      <div class="sw c-black" data-c="black"></div>
+      <div class="sw c-white" data-c="white"></div>
+      <div class="sw c-gray" data-c="gray"></div>
+    </div>
+  </div>
+  <div class="sr fr"><b>글씨</b>
+    <div class="fonts" id="fts">
+      <div class="ft f-serif sel" data-f="serif">기본</div>
+      <div class="ft f-orbit" data-f="orbit">궤도</div>
+      <div class="ft f-black" data-f="black">검은</div>
+      <div class="ft f-cucumber" data-f="cucumber">오이</div>
+      <div class="ft f-dos" data-f="dos">도스</div>
+      <div class="ft f-gunham" data-f="gunham">군함</div>
+    </div>
+  </div>
+  <p class="out">고른 값 : <code id="out">color=yellow font=serif</code></p>
+<script>
+const $=id=>document.getElementById(id); let color='yellow',font='serif';
+const show=()=>$('out').textContent=`color=${color} font=${font}`;
+$('sws').addEventListener('click',e=>{const s=e.target.closest('.sw'); if(!s) return;
+  document.querySelectorAll('.sw').forEach(x=>x.classList.remove('sel')); s.classList.add('sel'); color=s.dataset.c; show();});
+$('fts').addEventListener('click',e=>{const t=e.target.closest('.ft'); if(!t) return; font=t.dataset.f;
+  document.querySelectorAll('.ft').forEach(x=>x.classList.toggle('sel',x.dataset.f===font)); show();});
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!-- @dsCard group="G-LAB" height=560 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>WeekList</title>
+<style>.pv{padding:22px 0 30px}.cap{font:600 10px/1 var(--font-sans);letter-spacing:.14em;color:var(--dim);margin:0 0 14px}</style></head>
+<body class="glab" style="margin:0">
+<div class="pv"><div class="wrap" style="padding-bottom:0">
+  <p class="cap">주차별 / 누르면 200ms로 열리고 닫힌다</p>
+  <div id="weeks">
+    <button type="button" class="more" id="more">더보기</button>
+    <details class="done old" hidden><summary><b>13주차</b><span class="d">11/5 / 11/8</span><span class="t">파틀렉 800+800</span><span class="l">일요일 장거리 25km</span></summary><div class="body"><p class="long">지난 주차. 더보기를 눌러야 보인다.</p></div></details>
+    <details class="done old" hidden><summary><b>14주차</b><span class="d">11/12 / 11/15</span><span class="t">역치 2000m</span><span class="l">일요일 장거리 25km</span></summary><div class="body"><p class="long">지난 주차.</p></div></details>
+    <details class="done"><summary><b>15주차</b><span class="d">11/19 / 11/22</span><span class="t">인터벌 1000m</span><span class="l">일요일 장거리 25km</span></summary><div class="body"><p class="long">지난 주는 최근 셋만 펼쳐 둔다. 글자가 dim이고 주차 번호가 600으로 가늘어진다.</p></div></details>
+    <details class="done"><summary><b>16주차</b><span class="d">11/26 / 11/29</span><span class="t">파틀렉 800+800</span><span class="l">일요일 장거리 25km</span></summary><div class="body"><p class="long">지난 주차.</p></div></details>
+    <details class="done"><summary><b>17주차</b><span class="d">12/3 / 12/6</span><span class="t">역치 2000m</span><span class="l">일요일 장거리 25km</span></summary><div class="body"><p class="long">지난 주차.</p></div></details>
+    <details><summary><b>18주차</b><span class="d">12/10 / 12/13</span><span class="t">역치 2000m</span><span class="l">일요일 장거리 25km. 마지막 회전만 빌드업하고 물은 매 회전 보급한다</span><span class="x"><i>이번 주</i></span></summary>
+      <div class="body"><div class="blk"><h3><b>목요일</b><span>트랙 역치 2000m</span></h3><ul class="rules"><li>2000m 질주 뒤 400m 회복</li><li>회복 구간에서 <b>완전히 멈추지 않는다</b></li></ul></div></div></details>
+    <details><summary><b>19주차</b><span class="d">12/17 / 12/20</span><span class="t">인터벌 1000m</span><span class="l">일요일 장거리 25km</span><span class="rc">고양 하프</span></summary>
+      <div class="body"><p class="rcline"><b>대회</b>고양 하프</p><div class="blk"><h3><b>목요일</b><span>트랙 인터벌 1000m</span></h3><ul class="rules"><li>워밍업 2km 후 드릴, 스트라이드 4회</li></ul></div></div></details>
+  </div>
+</div></div>
+<script src="../../motion.js"></script>
+<script>
+const W = document.getElementById('weeks'); let showOld = false;
+W.querySelectorAll('details').forEach(BS.accordion);
+/* 더보기 : 원본 drawWeeks 그대로. 접을 때는 펼쳐 둔 것도 같이 닫는다 */
+document.getElementById('more').addEventListener('click', e => {
+  showOld = !showOld;
+  W.querySelectorAll('details.old').forEach(d => { d.hidden = !showOld; if (!showOld) d.open = false; });
+  e.currentTarget.textContent = showOld ? '접기' : '더보기';
+});
+</script>
+</body>
+</html>

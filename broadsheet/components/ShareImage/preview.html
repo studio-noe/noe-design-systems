@@ -1,0 +1,34 @@
+<!-- @dsCard group="G-LAB" height=640 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>ShareImage</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+<style>.pv{padding:22px 0 30px}.cap{font:600 10px/1 var(--font-sans);letter-spacing:.14em;color:var(--dim);margin:0 0 14px}#out{margin-top:18px;border:1px solid var(--hair);background:#fafafa;padding:14px;overflow:auto}#out img{display:block;max-width:100%;height:auto;background:#fff}</style></head>
+<body class="glab" style="margin:0">
+<div class="pv"><div class="wrap" style="padding-bottom:0">
+  <p class="cap">공유 이미지 / 화면 밖 지면에 표를 다 펼쳐 PNG로 굽는다</p>
+  <a class="go" id="go" role="button" tabindex="0" style="margin-top:0">내보내기</a>
+  <div id="out"><p class="calcnote">내보내기를 누르면 여기에 2배 크기 PNG가 나온다.</p></div>
+</div></div>
+<template id="src">
+  <div class="now"><div class="hd"><span class="wk">18주차</span><span class="dt">12/10(목) / 12/13(일)</span></div>
+    <div class="blk"><h3><b>목요일</b><span>트랙 인터벌 1000m</span></h3>
+      <div class="scroller"><table><thead><tr><th>조</th><th>목표</th><th>질주 1000m</th><th>회복 400m</th><th>세트</th><th>총거리</th><th>예상</th></tr></thead><tbody><tr class=""><td>S조</td><td class="pl">2:50</td><td><b>96초</b><s>4'00" / 4:00</s></td><td><b>106초</b><s>4'25" / 1:46</s></td><td><b>6세트</b></td><td><b>8km</b><s>20바퀴</s></td><td><b>32:50</b></td></tr><tr class=""><td>1조</td><td class="pl">서브3</td><td><b>100초</b><s>4'10" / 4:10</s></td><td><b>110초</b><s>4'35" / 1:50</s></td><td><b>6세트</b></td><td><b>8km</b><s>20바퀴</s></td><td><b>34:10</b></td></tr><tr class="on"><td>3조</td><td class="pl">3:30</td><td><b>108초</b><s>4'30" / 4:30</s></td><td><b>118초</b><s>4'55" / 1:58</s></td><td><b>5세트</b></td><td><b>6.6km</b><s>16.5바퀴</s></td><td><b>30:22</b></td></tr></tbody></table></div>
+    </div></div>
+</template>
+<script src="../../motion.js"></script>
+<script>
+let busy = false;
+document.getElementById('go').addEventListener('click', async e => {
+  if (busy || typeof html2canvas !== 'function') return;
+  busy = true; const b = e.currentTarget; b.setAttribute('aria-disabled', 'true'); b.textContent = '내보내는 중';
+  try {
+    const cv = await BS.shot(document.getElementById('src').innerHTML,
+      { head: '<b>[G-LAB]</b> GSRC 구파발천 러닝크루 훈련팀 / 2026 하반기', foot: ['전체 조', 'studio-noe.github.io/g-lab'] });
+    const img = new Image(); img.src = cv.toDataURL('image/png'); img.alt = '18주차 목요일 훈련표 이미지';
+    document.getElementById('out').replaceChildren(img);
+  } finally { busy = false; b.removeAttribute('aria-disabled'); b.textContent = '내보내기'; }
+});
+</script>
+</body>
+</html>

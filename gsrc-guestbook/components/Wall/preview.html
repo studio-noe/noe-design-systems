@@ -1,0 +1,63 @@
+<!-- @dsCard group="Wall" height=680 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;600&family=Orbit&family=Black+Han+Sans&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Wall</title>
+<style>
+/* 미리보기용 조작 띠. 원본에는 없고, 원본은 키보드 1 ~ 4 로만 레이아웃을 바꾼다 */
+.demo{position:fixed;left:10px;bottom:10px;z-index:30;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100% - 20px)}
+.demo button{font:500 12px/1 var(--font-sans);letter-spacing:-.02em;padding:7px 10px;border-radius:99px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.demo button.on{background:var(--ink);color:#fff}
+.demo button.y{background:var(--y)}
+body.bare .demo{display:none}
+</style></head>
+<body class="gsrc-gb gb-wall">
+<div class="top">
+  <img class="logo" src="../../assets/Logos/logo-dark.svg" alt="GSRC"><div class="sub" id="date"><span class="t">GSRC 2026 송년회 / </span>2026.12.04 FRI</div>
+  <div class="sp"></div>
+  <a class="mid" href="../WritePage/preview.html"><i>QR 찍고</i><br><b>한마디 남기기 ↗</b></a>
+  <div class="qr"><div class="qrbox" id="qrbox"></div></div>
+</div>
+<div class="wall L-flow" id="wall"><div class="wallend" id="wallend"></div></div>
+<div class="toast" id="toast"></div>
+<div class="spot" id="spot"><div class="tag">NEW</div><div id="spotnote"></div></div>
+<div class="demo" id="demo"><button data-k="flow">1 flow</button><button data-k="grid">2 grid</button><button data-k="bento">3 bento</button><button data-k="feat">4 feature</button><button class="y" data-new>새 글 오게 하기</button></div>
+
+<script src="../../assets/vendor-qrcode.js"></script>
+<script src="../../motion.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+try{new QRCode($('qrbox'),{text:'https://studio-noe.github.io/gsrc-guestbook/',width:256,height:256,correctLevel:QRCode.CorrectLevel.M})}catch(e){}
+const q=new URLSearchParams(location.search);
+if(q.has('bare')) document.body.classList.add('bare');
+/* 보기 글. 실제 방명록 글이 아니라 이 문서를 위해 지어 쓴 글이다 */
+const POSTS=[
+ ['노에','올해 처음으로 하프를 끝까지 뛰었어요. 옆에서 같이 달려준 덕분이에요.','yellow','serif'],
+ ['토끼발','새벽 한강 바람이 벌써 그리워요','black','black'],
+ ['민트','비 오는 날 인터벌 한 거\n평생 못 잊을 듯','white','cucumber'],
+ ['달리는곰','내년엔 풀코스 같이 가요!','gray','dos'],
+ ['하루','처음 나온 날 다들 반겨줘서 계속 나오게 됐어요. 고마워요.','yellow','gunham'],
+ ['코치','다치지 않고 한 해를 마무리한 게 제일 큰 기록입니다.','white','serif'],
+ ['페이스메이커','5분 30초 페이스 끝까지 지켰다!!','black','orbit'],
+ ['봄','뒤풀이 국밥이 제일 맛있었어요','gray','cucumber'],
+ ['지구','GSRC 덕분에 아침형 인간이 됐습니다','yellow','dos'],
+ ['산책러','걷다가 뛰다가 결국 10K','white','black'],
+ ['모모','트레일 대회에서 길 잃었던 건 비밀로 해주세요','yellow','orbit'],
+ ['윤','올해도 고생 많았어요. 내년에도 같은 자리에서 만나요 ♡','black','serif'],
+].map(([nickname,message,color,font],i)=>({id:'s'+(i+1),nickname,message,color,font,created_at:'2026-12-04T19:'+String(10+i*3).padStart(2,'0')+':00Z'}));
+const n=+(q.get('n')??POSTS.length);
+let extra=[]; try{extra=JSON.parse(sessionStorage.getItem('gb_demo')||'[]')}catch(e){}
+const W=GUEST.wall({wall:$('wall'),end:$('wallend'),toast:$('toast'),spot:$('spot'),spotnote:$('spotnote')},{layout:q.get('layout')||'flow'});
+W.set(POSTS.slice(0,n).concat(extra));
+const mark=()=>document.querySelectorAll('#demo [data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===W.current));
+mark(); document.addEventListener('keydown',()=>setTimeout(mark));
+const MORE=[['새벽반','다음 주 토요일 LSD 나오실 분!','yellow','gunham'],['파랑','오늘 처음 왔는데 다들 너무 반가워요','white','orbit'],['늘보','기록보다 같이 뛴 시간이 좋았어요','gray','serif'],['밤','건배는 물로 했습니다','black','cucumber']];
+let mi=0;
+$('demo').onclick=e=>{const b=e.target.closest('button'); if(!b)return;
+  if(b.dataset.k){W.layout(b.dataset.k);mark();return}
+  const [nickname,message,color,font]=MORE[mi++%MORE.length];
+  W.add({id:'m'+Date.now().toString(36),nickname,message,color,font,created_at:new Date().toISOString()});};
+// 바깥 틀(PostFlow)에서 보낸 새 글
+addEventListener('message',e=>{if(e.data&&e.data.gb==='post') W.add(e.data.post)});
+</script>
+</body>
+</html>

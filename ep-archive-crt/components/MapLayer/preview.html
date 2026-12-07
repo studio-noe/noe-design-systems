@@ -1,0 +1,34 @@
+<!-- @dsCard group="Layers" height=620 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK&family=Press+Start+2P&family=DM+Mono:wght@400;500&family=Gasoek+One&family=Gothic+A1:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>MapLayer</title></head>
+<body class="ep-crt">
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <video id="vid" muted loop playsinline preload="auto"></video>
+  <div class="crt"></div><div class="bezel"></div>
+  <div class="mapwrap">
+    <svg id="mmap" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="coord">
+      <div class="row"><span class="k">LAT</span><span class="v" id="lat">37.59186</span></div>
+      <div class="row"><span class="k">LON</span><span class="v" id="lon">126.91363</span></div>
+    </div>
+  </div>
+</div>
+<script src="../../assets/data.js"></script>
+<script src="../../motion.js"></script>
+<script>
+/* 지도의 시선. app.js가 선을 그리고 paik.js가 큰 지도용으로 굵기와 점 크기를 다시 잡는다.
+   3.2초마다 다음 컷으로 가며 점이 움직이고 지나온 길이 밝아진다. 바탕 사진은 로컬 여덟 컷 말고는 배포본에서 읽는다 */
+const LOCAL = new Set(['IMG_8828', 'IMG_8888', 'IMG_8979', 'IMG_9064', 'IMG_9113', 'IMG_8830', 'TC_00011', 'IMG_9103']);
+const media = p => (LOCAL.has(p.n) ? '../../assets/media/' : 'https://studio-noe.github.io/ep_mt_archive/web/') + p.n + (p.t === 'v' ? '.mp4' : '.jpg');
+const api = EPCRT.mount({ D: window.D, media, fly: '../../assets/media/flyover.mp4', fallback: '../../assets/fallback.jpg' });
+EPCRT.paik(api);
+api.start();
+api.setPhoto(60);
+</script>
+</body>
+</html>

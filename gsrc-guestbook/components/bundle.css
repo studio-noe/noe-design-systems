@@ -1,0 +1,169 @@
+/* GSRC Guestbook : 컴포넌트 스타일
+   원본 : studio-noe/gsrc-guestbook (main@18fbe5f) 의 style.css, index.html / wall.html / admin.html 의 <style> 그대로다.
+   바뀐 것
+   - 세 페이지가 같은 이름(.bar, .row, input, .err)을 다르게 써서 페이지 클래스 아래로 묶었다.
+     글쓰기 body 에 .gb-write, 게시판에 .gb-wall, 관리자에 .gb-admin.
+   - 전역 선택자(*, html, body)는 .gsrc-gb 아래로, id 선택자(#wall, #wallend, #spot, #spotnote, #toast, #qrbox)는 같은 이름의 클래스로 바꿨다.
+   - 색과 글꼴은 tokens.css 의 변수를 읽는다. 원본 변수 이름(--y, --ink, --serif, --sans)은 그대로 쓸 수 있게 아래에서 이어 준다.
+   원본 그대로 둔 것 : .kw, .logo-slot, .rule, .top .nm 은 원본 화면 어디에도 쓰이지 않는다. 지우지 않고 옮겼다. */
+
+/* ── style.css ── */
+.gsrc-gb{--serif:var(--font-serif);--sans:var(--font-sans)}
+.gsrc-gb,.gsrc-gb *{box-sizing:border-box;margin:0;padding:0}
+.gsrc-gb{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%;letter-spacing:-.02em}
+.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.04em;line-height:1.28}
+.logo-slot{width:44px;height:44px;border:1px dashed var(--ink);border-radius:50%;opacity:.45;flex:none}
+.rule{height:1px;background:var(--ink);border:0}
+.scallop{position:relative;isolation:isolate}
+.scallop>svg.sc{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+/* post-its: flat, hairline outline, serif message */
+.c-yellow{background:var(--y);color:var(--ink);--ol:var(--ink)}
+.c-black{background:var(--ink);color:var(--y);--ol:var(--ink)}
+.c-white{background:#fff;color:var(--ink);--ol:var(--ink)}
+.c-gray{background:#e9e8e0;color:var(--ink);--ol:var(--ink)}
+.note{border-radius:6px;padding:16px 16px 14px;position:relative;box-shadow:inset 0 0 0 1px var(--ol)}
+.note .kw{display:inline-block;font-size:.7em;font-weight:500;border:1px solid currentColor;border-radius:99px;padding:1px 10px;margin-bottom:10px;letter-spacing:0}
+.note .msg{font-family:var(--face,var(--serif));font-weight:400;font-size:calc(1.05em*var(--fsc,1));line-height:var(--flh,1.5);letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+/* 글씨체 6종. --fsc 와 --flh 는 서체마다 다른 체감 크기를 맞추는 보정값 */
+.f-serif   {--face:var(--font-serif);--fsc:1;--flh:1.5}
+.f-orbit   {--face:var(--font-orbit);--fsc:.96;--flh:1.5}
+.f-black   {--face:var(--font-black);--fsc:.98;--flh:1.4}
+.f-cucumber{--face:var(--font-cucumber);--fsc:1.22;--flh:1.42}
+.f-dos     {--face:var(--font-dos);--fsc:.97;--flh:1.5}
+.f-gunham  {--face:var(--font-gunham);--fsc:1.1;--flh:1.45}
+.note .by{margin-top:12px;font-size:.78em;font-weight:500;opacity:.85}
+.note.cloudy{background:transparent;box-shadow:none;border-radius:0;padding:28px 26px 24px}
+
+/* ── index.html : 글쓰기 ── */
+.gb-write{display:flex;flex-direction:column;height:100dvh;overflow:hidden;padding:env(safe-area-inset-top) 18px max(14px,env(safe-area-inset-bottom))}
+/* 월 머리말과 같은 치수 */
+.gb-write .bar{display:flex;align-items:center;gap:10px;margin:0 -18px;padding:10px 18px;border-bottom:1px solid var(--ink);flex:none}
+.gb-write .bar .logo{height:28px;width:auto}
+.gb-write .bar span{margin-left:auto;font-size:12px;color:var(--ink2);line-height:1.35}
+.gb-write .bar a{font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px;white-space:nowrap}
+.gb-write form{flex:1;display:flex;flex-direction:column;min-height:0}
+.gb-write .hero{flex:1;min-height:150px;margin:12px 0 14px;padding:36px 30px 34px;display:flex;flex-direction:column;--fg:var(--ink)}
+.gb-write .hero textarea{flex:1;min-height:0;width:100%;resize:none;background:transparent;border:0;outline:0;color:var(--fg);font-family:var(--face,var(--serif));font-weight:300;font-size:calc(25px*var(--fsc,1));line-height:var(--flh,1.38);letter-spacing:-.04em;padding:0}
+.gb-write .hero textarea::placeholder{color:var(--fg);opacity:.5}
+.gb-write .hero .cnt{flex:none;text-align:right;font-size:12px;color:var(--fg);opacity:.6;margin-top:4px}
+.gb-write .row{display:flex;gap:12px;flex:none}
+.gb-write .f{flex:1;min-width:0}
+.gb-write .f label{display:flex;justify-content:space-between;font-size:12px;font-weight:500;color:var(--ink)}
+.gb-write .f label em{font-style:normal;color:var(--g);font-weight:400}
+.gb-write input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);font-family:var(--serif);font-weight:300;font-size:19px;letter-spacing:-.04em;padding:8px 0 6px;outline:none}
+.gb-write input::placeholder{color:#b2b2aa}
+.gb-write input:focus{border-color:var(--ink)}
+.gb-write .sr{display:flex;align-items:center;gap:12px;margin:14px 0 12px;flex:none}
+.gb-write .sr.fr{align-items:flex-start}
+.gb-write .sr.fr b{margin-top:9px}
+.gb-write .sr b{font-size:12px;font-weight:500;margin-right:2px;white-space:nowrap}
+.swatches{display:flex;gap:14px}
+.sw{width:32px;height:32px;border-radius:50%;cursor:pointer;box-shadow:0 0 0 1px var(--ink) inset;position:relative}
+.sw.sel::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--ink)}
+.fonts{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fonts::-webkit-scrollbar{display:none}
+/* chips are a fixed height but render their own face at its true size, so the sample is honest */
+.ft{flex:none;display:flex;align-items:center;height:34px;padding:0 7px;border:1px solid var(--line);
+    border-radius:99px;cursor:pointer;color:var(--ink);white-space:nowrap;
+    font-family:var(--face,var(--serif));font-size:calc(15px*var(--fsc,1))}
+.ft.sel{border-color:var(--ink);background:var(--ink);color:#fff}
+button.go{display:block;width:100%;flex:none;background:var(--y);color:var(--ink);border:1px solid var(--ink);border-radius:99px;font-family:var(--sans);font-weight:500;font-size:20px;letter-spacing:-.04em;padding:15px;cursor:pointer}
+button.go:disabled{opacity:.35}
+button.go:active{transform:scale(.98)}
+.gb-write .err{color:#d6382a;font-size:12px;min-height:16px;margin-top:6px;text-align:center;flex:none}
+.done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.done h2{font-size:44px;margin-bottom:12px}
+.done p{color:var(--g);margin-bottom:28px;line-height:1.6}
+.done img{width:60%;max-width:240px;margin-bottom:34px}
+a.ghost{text-decoration:none;display:inline-flex;align-items:center}
+.ghost{background:none;border:1px solid var(--ink);color:var(--ink);border-radius:99px;font:inherit;font-weight:500;font-size:17px;padding:13px 28px;cursor:pointer}
+.gsrc-gb .hidden{display:none!important}
+
+/* ── wall.html : 게시판 ── */
+.gb-wall{height:100vh;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.top{display:flex;align-items:center;gap:1.6vw;padding:2.2vh 3vw 2vh;border-bottom:1px solid var(--ink)}
+.top .logo{height:6.4vh;width:auto}
+.top .nm{font-size:4.6vh;font-weight:500;letter-spacing:-.05em;line-height:1}
+.top .sub{color:var(--ink2);font-size:2.1vh;margin-left:1.2vw;letter-spacing:-.01em;min-width:0}
+.top .sp{flex:1}
+.top .mid{flex:none;white-space:nowrap;text-decoration:none;color:inherit;font-family:var(--serif);font-weight:300;letter-spacing:-.04em;font-size:3.6vh;text-align:right;line-height:1.25}
+.top .mid b{font-weight:300;background:linear-gradient(transparent 62%,var(--y) 62%)}
+.top .mid i{font-style:normal}
+.qr{display:flex;align-items:center;gap:1.4vw;margin-left:2.4vw}
+.qrbox{background:#fff;padding:.8vh;border-radius:10px;border:1px solid var(--ink);width:11vh;height:11vh}
+.qrbox img,.qrbox canvas{width:100%!important;height:100%!important}
+/* 폰에서는 QR 이 쓸모없다. 대신 글쓰기로 가는 링크를 남기고 머리말을 납작하게 만든다 */
+@media(max-width:900px){
+  .top{gap:10px;padding:10px 18px}
+  .top .logo{height:28px}
+  .top .sub{font-size:12px;margin-left:0;line-height:1.35}
+  .top .sub .t{display:none}  /* 로고가 이미 GSRC 라 폰에서는 날짜만 */
+  .top .mid{font-size:14px;line-height:1.2}
+  .top .mid br,.top .mid i{display:none}  /* QR 이 없으니 'QR 찍고' 도 뺀다 */
+  .qr{display:none}
+}
+.wall{position:relative;padding:2.6vh 2.4vw;overflow-x:hidden;overflow-y:auto;min-height:0;scroll-behavior:smooth}
+.wallend{height:0}  /* 카드가 전부 absolute 라 높이를 대신 잡아준다 */
+.wall .note{font-size:calc(2vh*var(--sc,1));transform:rotate(calc(var(--r)*var(--rk,1)));animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(0)}to{opacity:1;transform:rotate(calc(var(--r)*var(--rk,1)))}}
+.wall .note .msg{display:-webkit-box;-webkit-line-clamp:var(--lc,6);-webkit-box-orient:vertical;overflow:hidden}
+/* layout 1: flow. 자리는 flowPage() 가 직접 잡는다 */
+.wall.L-flow{position:relative}
+.wall.L-flow .note{position:absolute;margin:0}
+.wall.L-flow .note .msg{display:block;overflow:visible} /* 글은 자르지 않는다 */
+/* layout 2: grid (even 5x3) */
+.wall.L-grid,.wall.L-bento,.wall.L-feat{display:grid;gap:2.2vh 1.4vw;--rk:.25}
+.wall.L-grid{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);--lc:5}
+/* layout 3: bento (mixed spans, dense) */
+.wall.L-bento{grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);grid-auto-rows:0;grid-auto-flow:dense;--lc:4}
+.wall.L-bento .note{font-size:1.8vh}
+.wall.L-bento .note.big{font-size:2.6vh;--lc:9}
+/* layout 4: feature (newest large + 3x3) */
+.wall.L-feat{grid-template-columns:1.55fr 1fr 1fr 1fr;grid-template-rows:repeat(3,1fr);--lc:4}
+.wall.L-feat .note{font-size:1.9vh}
+.wall.L-feat .note.big{font-size:3.6vh;--lc:12}
+.wall.L-grid .note,.wall.L-bento .note,.wall.L-feat .note{width:auto;height:100%;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.wall.L-grid .note .by,.wall.L-bento .note .by,.wall.L-feat .note .by{margin-top:auto;padding-top:1vh;flex:none}
+.wall.L-grid .note .msg,.wall.L-bento .note .msg,.wall.L-feat .note .msg{flex:1 1 0;min-height:0}
+.wall.L-grid .note .kw,.wall.L-bento .note .kw,.wall.L-feat .note .kw{flex:none}
+.wall.L-grid .note,.wall.L-bento .note,.wall.L-feat .note{padding:3.6vh 2.4vw 3.4vh}
+.wall.L-grid .note .kw,.wall.L-bento .note .kw,.wall.L-feat .note .kw{align-self:flex-start}
+.toast{position:fixed;right:2vw;bottom:2vh;background:var(--ink);color:#fff;font-size:1.8vh;padding:.8vh 1.2vw;border-radius:99px;opacity:0;transition:opacity .3s;z-index:20;pointer-events:none}
+.toast.on{opacity:.9}
+.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--g);font-family:var(--serif);font-weight:300;letter-spacing:-.04em;font-size:4vh;text-align:center;line-height:1.6}
+.empty b{font-weight:300;background:linear-gradient(transparent 62%,var(--y) 62%)}
+.spot{position:fixed;inset:0;background:rgba(255,255,255,.9);display:none;place-items:center;z-index:10}
+.spot.on{display:grid}
+.spot .cloud{width:50vw;padding:9vh 6vw;text-align:center;animation:big .8s cubic-bezier(.2,1.3,.4,1) both}
+.spot .cloud.out{animation:out .6s ease-in forwards}
+.spot .cloud .kw{font-size:2.2vh;border:1px solid currentColor;border-radius:99px;padding:.3vh 1.2vw;display:inline-block;margin-bottom:2.4vh}
+.spot .cloud .msg{font-family:var(--face,var(--serif));font-weight:300;font-size:calc(4.6vh*var(--fsc,1));line-height:var(--flh,1.4);letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+.spot .cloud .by{margin-top:3vh;font-size:2.4vh;font-weight:500}
+@keyframes big{from{opacity:0;transform:scale(.3) rotate(-8deg)}to{opacity:1;transform:rotate(-1.5deg)}}
+@keyframes out{to{opacity:0;transform:translate(-30vw,-30vh) scale(.2) rotate(-20deg)}}
+.spot .tag{position:absolute;top:5vh;color:var(--ink);font-size:2.6vh;letter-spacing:.3em;font-weight:500}
+/* 폰에서는 카드가 작아지니 글자와 여백도 같이 줄이고 기울기도 눕힌다 */
+@media(max-width:560px){
+  .wall{padding:12px 10px}
+  .wall .note{font-size:calc(13px*var(--sc,1));--rk:.45}
+  .wall .note{padding:12px 12px 10px}
+  .wall .note .by{margin-top:8px}
+}
+
+/* ── admin.html : 관리자 ── */
+.gb-admin{padding:20px;max-width:720px;margin:0 auto}
+.gb-admin h1{font-size:34px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--ink)}.gb-admin h1 span{background:linear-gradient(transparent 62%,var(--y) 62%)}
+.gb-admin input{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);font:inherit;font-size:16px;padding:12px;width:100%}
+.gb-admin button{font:inherit;font-weight:500;border-radius:99px;border:1px solid var(--ink);background:none;color:var(--ink);padding:9px 14px;cursor:pointer}
+.gb-admin button.fill{background:var(--y);color:var(--ink)}
+.gb-admin button.del{border-color:#d6382a;color:#d6382a}
+.gb-admin .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0;padding:14px 0;border-bottom:1px solid var(--line)}
+.gb-admin .bar .st{flex:1;min-width:140px;font-weight:700}
+.gb-admin .row{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.gb-admin .row.h{opacity:.45}
+.gb-admin .row .b{flex:1;min-width:0}
+.gb-admin .row .m{font-family:var(--face,var(--serif));font-size:calc(17px*var(--fsc,1));line-height:var(--flh,1.5);letter-spacing:-.03em;white-space:pre-wrap;overflow-wrap:anywhere}
+.gb-admin .row .i{font-size:12px;color:var(--g);margin-top:4px}
+.gb-admin .row .a{display:flex;flex-direction:column;gap:6px}
+.gb-admin .dot{width:14px;height:14px;border-radius:50%;margin-top:5px;flex:none;border:1px solid var(--ink)}
+.gb-admin .err{color:#d6382a;margin-top:8px;font-size:14px}

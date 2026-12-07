@@ -1,0 +1,54 @@
+<!-- @dsCard group="G-LAB" height=640 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Sheet</title>
+<style>.pv{padding:22px 0 30px}.cap{font:600 10px/1 var(--font-sans);letter-spacing:.14em;color:var(--dim);margin:0 0 14px}.pv .vt{flex-wrap:wrap}</style></head>
+<body class="glab" style="margin:0">
+<div class="pv"><div class="wrap" style="padding-bottom:0">
+  <p class="cap">시트 / 넓으면 오른쪽에서, 860px 아래는 아래에서 들어온다</p>
+  <div class="vt" id="go">
+    <button type="button" data-s="pick">내 조 선택</button>
+    <button type="button" data-s="vote">조 투표</button>
+    <button type="button" data-s="share">훈련표 공유</button>
+  </div>
+</div></div>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
+  <div class="sheet-hd"><h3 id="sheet-t"></h3><span class="wd" id="sheet-d"></span><button type="button" id="sheet-x">닫기</button></div>
+  <div class="sheet-bd" id="sheet-bd"></div>
+</aside>
+<script src="../../motion.js"></script>
+<script>
+const G = [['S조', '36분', '2:50'], ['1조', '39분', '서브3'], ['2조', '42분', '싱글'], ['3조', '44분', '3:30'], ['4조', '46분', '3:30~3:40'], ['5조', '49분', '3:50'], ['6조', '52분', '4:00'], ['7조', '55분', '4:20']];
+const S = BS.sheet(document.getElementById('sheet'), document.getElementById('scrim'));
+const bd = document.getElementById('sheet-bd');
+const BODY = {
+  pick: () => ['내 조 선택', '10km 기록 기준', G.map(([id, t, g], i) =>
+    `<button type="button" class="pick" data-pick="${i}" aria-pressed="${i === 3}"><b>${id}</b><span>10km ${t}</span><em>${g}</em></button>`).join('')
+    + '<p class="note" id="picknote">애매하면 아래 조에서 시작해 올라오기</p>'],
+  vote: () => ['18주차 조 투표', '12/10(목)', `
+    <div class="vote-top"><div class="vt mini vtabs"><button type="button" aria-pressed="true">목요일</button><button type="button" aria-pressed="false">일요일</button></div><span class="vote-n">5명</span></div>
+    <div class="vote-pick" style="--n:9;--m:5">${G.map(([id]) => `<button type="button" aria-pressed="${id === '3조'}">${id}</button>`).join('')}<button type="button" aria-pressed="false">조깅</button></div>
+    <p class="vote-msg"><b>3조</b>로 투표했습니다. 다시 누르면 취소됩니다.</p>
+    <table class="vres"><tbody>
+      <tr><th>S조<i>1</i></th><td><span>김영식</span></td></tr>
+      <tr class="none"><th>1조</th><td>-</td></tr>
+      <tr><th>2조<i>1</i></th><td><span>정현호</span></td></tr>
+      <tr><th>3조<i>3</i></th><td><span><em>노에</em></span><span>이재형</span><span>박서준</span></td></tr>
+      <tr class="none"><th>4조</th><td>-</td></tr>
+    </tbody></table>`],
+  share: () => ['18주차', '훈련표 공유', `
+    <label class="chk"><input type="checkbox" checked><b>목요일</b><span>역치 2000m</span></label>
+    <label class="chk"><input type="checkbox" checked><b>일요일</b><span>일요일 장거리 25km</span></label>
+    <label class="chk"><input type="checkbox" disabled><b>토요일</b><span>일정 없음</span></label>
+    <a class="go" id="shotgo" role="button" tabindex="0">내보내기</a>`],
+};
+document.getElementById('go').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) S.open(...BODY[b.dataset.s]()); });
+/* 고르기와 투표는 눌린 상태만 바꾼다. 원본은 저장하고 표를 다시 그린다 */
+bd.addEventListener('click', e => {
+  const b = e.target.closest('.pick, .vote-pick button, .vtabs button'); if (!b) return;
+  [...b.parentNode.children].forEach(x => x.tagName === 'BUTTON' && x.setAttribute('aria-pressed', x === b));
+});
+</script>
+</body>
+</html>

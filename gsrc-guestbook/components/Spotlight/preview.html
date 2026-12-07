@@ -1,0 +1,30 @@
+<!-- @dsCard group="Wall" height=560 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;600&family=Orbit&family=Black+Han+Sans&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Spotlight</title>
+<style>
+/* 머리말 없이 게시판만. 새 글이 들어오면 흰 막 위에 크게 떴다가(4.5초) 왼쪽 위로 날아가고, 게시판에 붙는다 */
+.gb-wall{grid-template-rows:1fr}
+.again{position:fixed;left:10px;bottom:10px;z-index:30;font:500 12px/1 var(--font-sans);padding:7px 10px;border-radius:99px;border:1px solid var(--ink);background:var(--y);color:var(--ink);cursor:pointer}
+</style></head>
+<body class="gsrc-gb gb-wall">
+<div class="wall L-flow" id="wall"><div class="wallend" id="wallend"></div></div>
+<div class="spot" id="spot"><div class="tag">NEW</div><div id="spotnote"></div></div>
+<button class="again" id="again">새 글 오게 하기</button>
+<script src="../../motion.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const W=GUEST.wall({wall:$('wall'),end:$('wallend'),spot:$('spot'),spotnote:$('spotnote')},{keys:false});
+const T=t=>'2026-12-04T20:'+String(t).padStart(2,'0')+':00Z';
+W.set([
+ {id:'b1',nickname:'노에',message:'올해 처음으로 하프를 끝까지 뛰었어요.',color:'yellow',font:'serif',created_at:T(1)},
+ {id:'b2',nickname:'토끼발',message:'새벽 한강 바람이 벌써 그리워요',color:'black',font:'black',created_at:T(2)},
+ {id:'b3',nickname:'민트',message:'비 오는 날 인터벌 한 거 평생 못 잊을 듯',color:'white',font:'cucumber',created_at:T(3)},
+ {id:'b4',nickname:'달리는곰',message:'내년엔 풀코스 같이 가요!',color:'gray',font:'dos',created_at:T(4)},
+]);
+const NEXT=[['하루','처음 나온 날 다들 반겨줘서 계속 나오게 됐어요. 고마워요.','yellow','gunham'],['밤','건배는 물로 했습니다','black','cucumber'],['파랑','오늘 처음 왔는데 다들 너무 반가워요','white','orbit'],['늘보','기록보다 같이 뛴 시간이 좋았어요','gray','serif']];
+let i=0; const send=()=>{const [nickname,message,color,font]=NEXT[i++%NEXT.length]; W.add({id:'n'+i+'-'+Date.now(),nickname,message,color,font,created_at:new Date().toISOString()});};
+$('again').onclick=send; setTimeout(send,900);
+</script>
+</body>
+</html>

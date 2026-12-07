@@ -236,7 +236,7 @@
     <div class="cover"><iframe src="components/Hero/preview.html" title="무대 미리보기" tabindex="-1"></iframe></div>
     <div class="eyebrow">DESIGN SYSTEM / GSRC RACE COUNTDOWN</div>
     <h1>D–Day</h1>
-    <p class="lede">다음 대회까지 남은 날을 세는 밤의 포스터. 어두운 무대에 큰 세리프 숫자 하나가 떠 있고, 대회가 다가올수록 뒤의 빛이 진해진다. 일정 목록은 카드 없이 어둠에 녹아 있다.</p>
+    <p class="lede">다음 대회까지 남은 날을 세는 밤의 포스터. 어두운 무대 한가운데 큰 숫자 하나가 떠 있고, 대회가 다가올수록 그 뒤의 빛이 짙어진다. 나머지 일정은 옆에서 어둠에 섞여 조용히 기다린다.</p>
     <dl class="meta">
       <div><dt>원본</dt><dd><a href="https://github.com/studio-noe/gsrc-race-dday">studio-noe/gsrc-race-dday</a></dd></div>
       <div><dt>기준</dt><dd class="mono" id="m-ref"></dd></div>
@@ -254,7 +254,7 @@
   &lt;div class="stage"&gt;
     &lt;!-- Hero 마크업 --&gt;
   &lt;/div&gt;</pre>
-        <p class="note" style="font-size:13px;margin-top:12px">남은 날 색은 <code>DDAY.bucket()</code>, 무대 빛은 <code>DDAY.stage()</code>, 유리와 점 원호와 숫자 돌리기는 <code>motion.js</code> 가 맡는다.</p>
+        <p class="note" style="font-size:13px;margin-top:12px">남은 날의 색은 <code>DDAY.bucket()</code>이, 무대 빛은 <code>DDAY.stage()</code>가 정한다. 유리 고리, 점 원호, 숫자 돌리기도 <code>motion.js</code>에 있다.</p>
       </div>
       <div class="box">
         <h4>파일</h4>
@@ -270,38 +270,38 @@
     </div>
     <h3 style="margin-top:40px">원칙</h3>
     <ol class="rules">
-      <li><b>숫자 하나가 주인공</b><span>D-day 는 세리프 500, 화면 폭의 11%. 다른 글자는 모두 작고 흐리다.</span></li>
-      <li><b>색이 아니라 빛</b><span>바탕은 거의 검정. 대회가 다가오면 뒤의 빛이 다섯 단계로 진해진다.</span></li>
-      <li><b>카드가 없다</b><span>목록은 상자 없이 어둠 위에 놓인다. 층은 흰색의 양으로 나눈다.</span></li>
-      <li><b>남은 날은 네 색</b><span>D-7 hot, D-30 warm, D-50 cool, 그 밖은 far. 목록 점과 숫자에만.</span></li>
-      <li><b>알약이 기본</b><span>탭, 칩, 단추가 모두 999px. 각진 것은 대화상자와 달력 칸뿐.</span></li>
-      <li><b>경기는 주말뿐</b><span>그래서 달력은 일 | 월~금 | 토 세 칸으로 접는다.</span></li>
+      <li><b>숫자 하나가 주인공</b><span>D-day만 화면 폭의 11%로 크게 쓴다. 나머지 글자는 모두 작고 흐리게 물러선다.</span></li>
+      <li><b>색이 아니라 빛</b><span>바탕은 거의 검정이다. 대회가 가까워지면 무대 뒤의 빛이 다섯 단계에 걸쳐 짙어진다.</span></li>
+      <li><b>카드가 없다</b><span>목록을 상자에 담지 않고 어둠 위에 바로 놓는다. 층은 흰색을 얼마나 얹느냐로 나눈다.</span></li>
+      <li><b>남은 날은 네 색</b><span>일주일 안은 빨강, 한 달 안은 주황, 50일 안은 초록, 그보다 멀면 회색. 목록의 점과 숫자에만 쓴다.</span></li>
+      <li><b>알약이 기본</b><span>탭, 칩, 단추가 모두 양끝이 둥글다. 모서리가 있는 것은 대화상자와 달력 칸뿐이다.</span></li>
+      <li><b>경기는 주말뿐</b><span>그래서 달력은 한 주를 일요일, 평일, 토요일 세 칸으로 접는다.</span></li>
     </ol>
     <div class="warn">
-      <h4>원본에서 확인할 점 (고치지 않고 그대로 옮겼다)</h4>
+      <h4>원본에서 확인할 점 : 고치지 않고 그대로 옮겼다</h4>
       <ul>
-        <li><code>--line</code> 을 쓰는데 정의가 없다. 대화상자 테두리와 구분선이 그려지지 않는다.</li>
-        <li><code>Bodoni Moda</code> 를 이름만 쓰고 불러오지 않는다. 맥과 아이폰은 Bodoni 72, 윈도우와 안드로이드는 Georgia 로 보인다.</li>
-        <li>참가자 칩(<code>.chip</code>)과 달력 대회 이름(<code>.cr</code>)은 길면 말줄임으로 잘린다.</li>
+        <li><code>--line</code>을 쓰는데 값이 정의돼 있지 않다. 그래서 대화상자 테두리와 구분선이 그려지지 않는다.</li>
+        <li><code>Bodoni Moda</code>를 이름만 적고 불러오지 않는다. 맥과 아이폰은 Bodoni 72로, 윈도우와 안드로이드는 Georgia로 보인다.</li>
+        <li>참가자 칩(<code>.chip</code>)과 달력의 대회 이름(<code>.cr</code>)은 길면 말줄임으로 잘린다.</li>
       </ul>
     </div>
   </section>
 
   <section class="doc" id="color">
-    <div class="sh"><i>01</i><h2>색</h2><p>바탕은 거의 검정이고 색은 둘로만 쓴다. 남은 날을 말하는 네 색, 그리고 무대 뒤의 빛.</p></div>
+    <div class="sh"><i>01</i><h2>색</h2><p>바탕은 거의 검정이고, 색은 두 가지 일에만 쓴다. 남은 날을 알려 주는 네 색과 무대 뒤를 밝히는 빛.</p></div>
     <h3>남은 날</h3>
     <div class="ramp" id="ramp"></div>
     <h3>무대 빛</h3>
     <div class="glows" id="glows"></div>
     <h3>바탕과 글자</h3>
     <div class="wrap"><table class="tbl stack" id="base"></table></div>
-    <h3>흰색 덮개</h3>
-    <p class="note" style="margin-bottom:12px">색 대신 흰색의 양으로 층을 나눈다. 같은 무대 위에 얹은 모습이다.</p>
+    <h3>흰색 농도</h3>
+    <p class="note" style="margin-bottom:12px">색을 바꾸는 대신 흰색을 얼마나 얹느냐로 층을 나눈다. 모두 같은 무대 위에 얹어 보았다.</p>
     <div class="whites" id="whites"></div>
   </section>
 
   <section class="doc" id="type">
-    <div class="sh"><i>02</i><h2>글자</h2><p>세리프와 UI 서체 둘. 세리프는 숫자에만 쓴다. 크기는 1440 폭에서 잡히는 값이고, 실제로는 옆의 clamp() 로 쓴다.</p></div>
+    <div class="sh"><i>02</i><h2>글자</h2><p>세리프 하나와 고딕 하나. 세리프는 숫자에만 쓴다. 표의 크기는 1440 화면 기준이고, 실제로는 옆에 적힌 <code>clamp()</code>를 그대로 쓴다.</p></div>
     <h3>서체</h3>
     <div class="fams">
       <div><b style="font-family:var(--font-serif)">D–25 0123</b><code>var(--font-serif) : "Bodoni Moda","Bodoni 72",Didot,Georgia,serif</code></div>
@@ -311,7 +311,7 @@
   </section>
 
   <section class="doc" id="stage">
-    <div class="sh"><i>03</i><h2>무대</h2><p>D-50 부터 10일마다 한 단계씩 빛의 진하기가 오른다. 같은 대회라도 남은 날이 줄면 화면이 달아오른다.</p></div>
+    <div class="sh"><i>03</i><h2>무대</h2><p>D-50부터 열흘마다 한 단계씩 빛이 짙어진다. 같은 대회라도 날이 다가올수록 화면이 점점 달아오른다.</p></div>
     <h3>단계 바꿔 보기</h3>
     <div class="layers">
       <div>
@@ -323,19 +323,19 @@
         <div class="wrap"><table class="tbl stack" id="stages"></table></div>
       </div>
     </div>
-    <h3>겹 (아래에서 위로)</h3>
+    <h3>레이어 : 아래에서 위로</h3>
     <ol class="layer-list">
-      <li><i>1</i><b>.hero-bg x 2</b><span>무대 빛. 두 장을 번갈아 900ms 로 바꾼다. 그라디언트는 트랜지션이 안 되기 때문이다.</span></li>
-      <li><i>2</i><b>canvas.fx</b><span>점 원호. 화면 밖에 중심을 둔 큰 원 넷을 따라 점 3,900개가 아주 느리게 돈다. 흰색 45%, 1px.</span></li>
-      <li><i>3</i><b>.grain</b><span>입자. SVG feTurbulence 0.62, overlay 80%.</span></li>
-      <li><i>4</i><b>canvas.shape</b><span>유리 고리(WebGL). 맞물린 고리 둘과 가운데 구슬. 굴절을 r/g/b 따로 꺾어 가장자리에 색이 갈린다.</span></li>
-      <li><i>5</i><b>.poster-grain</b><span>입자를 유리 위에 한 번 더(0.68, overlay 55%). 매끈한 렌더가 아니라 인쇄물처럼 보이게.</span></li>
-      <li><i>6</i><b>.content</b><span>글자. 숫자에는 0 10px 60px 검정 40% 그림자.</span></li>
+      <li><i>1</i><b>.hero-bg x 2</b><span>무대 빛. 그라디언트는 부드럽게 바뀌지 않아서, 두 장을 겹쳐 두고 0.9초에 걸쳐 번갈아 보여준다.</span></li>
+      <li><i>2</i><b>canvas.fx</b><span>점 원호. 화면 밖에 중심을 둔 큰 원 네 개를 따라 점 3,900개가 아주 느리게 돈다.</span></li>
+      <li><i>3</i><b>.grain</b><span>거친 입자를 화면 전체에 한 겹 덮는다.</span></li>
+      <li><i>4</i><b>canvas.shape</b><span>유리 고리. 맞물린 고리 두 개와 가운데 구슬이 돈다. 빛을 색마다 조금씩 다르게 꺾어서 가장자리에 무지갯빛이 번진다.</span></li>
+      <li><i>5</i><b>.poster-grain</b><span>유리 위에 입자를 한 번 더 덮는다. 매끈한 3D가 아니라 인쇄한 포스터처럼 보이게 하려는 것이다.</span></li>
+      <li><i>6</i><b>.content</b><span>글자. 큰 숫자에만 넓고 옅은 그림자를 깔아 빛 위에서도 떠 보이게 한다.</span></li>
     </ol>
   </section>
 
   <section class="doc" id="shape">
-    <div class="sh"><i>04</i><h2>모양과 그림자</h2><p>알약이 기본이다. 그림자는 숫자 글자에만 있고, 고른 목록 줄의 왼쪽 막대도 그림자 문법으로 그은 선이다.</p></div>
+    <div class="sh"><i>04</i><h2>모양과 그림자</h2><p>대부분 양끝이 둥근 알약이다. 그림자는 숫자에만 있다. 고른 목록 줄의 왼쪽 보라 막대는 그림자처럼 보이지만 사실 선이다.</p></div>
     <h3>모서리</h3>
     <div class="radii" id="radii"></div>
     <h3>그림자</h3>
@@ -343,7 +343,7 @@
   </section>
 
   <section class="doc" id="space">
-    <div class="sh"><i>05</i><h2>간격과 크기</h2><p>무대 쪽 여백은 화면 폭을 따라 22px 에서 50px 사이로 움직인다. 목록 열은 400px 로 고정이다.</p></div>
+    <div class="sh"><i>05</i><h2>간격과 크기</h2><p>무대 쪽 여백은 화면 폭에 따라 22px에서 50px 사이로 바뀐다. 목록 열만 400px로 고정이다.</p></div>
     <h3>고정</h3>
     <div class="wrap"><table class="tbl" id="spacing"></table></div>
     <h3>Fluid</h3>
@@ -351,24 +351,24 @@
   </section>
 
   <section class="doc" id="motion">
-    <div class="sh"><i>06</i><h2>움직임</h2><p>대회를 고르면 네 가지가 한 번에 일어난다. 빛이 바뀌고, 유리가 돌아서고, 제목이 떨어지고, 숫자가 돈다. 그 밖에는 아주 느리게 계속 돈다.</p></div>
+    <div class="sh"><i>06</i><h2>움직임</h2><p>대회를 고르면 네 가지가 동시에 일어난다. 빛이 바뀌고, 유리가 돌아서고, 제목이 떨어지고, 숫자가 돈다. 고르지 않는 동안에도 무대는 아주 느리게 움직인다.</p></div>
     <h3>대회를 고를 때</h3>
     <div class="demos">
-      <div class="demo"><div class="view"><span class="big-num" id="roll-n">D–25</span></div><h4>숫자 돌리기</h4><code>DDAY.roll(el, days) : 420ms</code><p>같은 자릿수 안에서 아무 숫자나 돌다가 진짜 값에 선다. 간격이 16ms 에서 86ms 로 벌어져 점점 느려진다.</p><button class="btn" id="roll-go">다시 돌리기</button></div>
-      <div class="demo"><div class="view"><span class="snap-t" id="snap-t">2027 동아마라톤</span></div><h4>제목 떨어지기</h4><code>DDAY.snap(el) : 400ms cubic-bezier(.2,.9,.2,1)</code><p>-0.55em 위에서 흐리게(3px) 시작해 72% 지점에서 0.07em 지나쳤다가 제자리에 선다.</p><button class="btn" id="snap-go">다시 떨어뜨리기</button></div>
-      <div class="demo"><div class="view"><canvas class="glass-cv" id="glass-demo"></canvas></div><h4>유리 새 방향</h4><code>glass.reseed() : 프레임마다 5%</code><p>세 축을 아무 각도로 새로 정하고 매 프레임 남은 거리의 5%씩 다가간다. 고리 둘은 그동안에도 0.32, 0.20 rad/s 로 돈다.</p><button class="btn" id="glass-go">새 방향</button></div>
+      <div class="demo"><div class="view"><span class="big-num" id="roll-n">D–25</span></div><h4>숫자 돌리기</h4><code>DDAY.roll(el, days) : 420ms</code><p>같은 자릿수의 아무 숫자나 빠르게 돌다가 진짜 남은 날에 멈춘다. 끝으로 갈수록 느려진다.</p><button class="btn" id="roll-go">다시 돌리기</button></div>
+      <div class="demo"><div class="view"><span class="snap-t" id="snap-t">2027 동아마라톤</span></div><h4>제목 떨어지기</h4><code>DDAY.snap(el) : 400ms cubic-bezier(.2,.9,.2,1)</code><p>살짝 위에서 흐릿하게 떨어지다가, 제자리를 아주 조금 지나쳤다 돌아와 선다.</p><button class="btn" id="snap-go">다시 떨어뜨리기</button></div>
+      <div class="demo"><div class="view"><canvas class="glass-cv" id="glass-demo"></canvas></div><h4>유리 새 방향</h4><code>glass.reseed() : 프레임마다 5%</code><p>새 방향을 아무렇게나 정하고 천천히 그쪽으로 돌아선다. 돌아서는 동안에도 두 고리는 계속 맞물려 돈다.</p><button class="btn" id="glass-go">새 방향</button></div>
     </div>
     <h3>계속 도는 것과 작은 움직임</h3>
     <div class="demos">
-      <div class="demo"><div class="view"><canvas class="arc-cv" id="arc-demo"></canvas></div><h4>점 원호</h4><code>DDAY.arcs(canvas)</code><p>원 넷이 서로 반대로 돈다. 한 바퀴에 약 58 ~ 79시간. 선 가까이 점이 몰리도록 난수 셋을 더해 흩뿌린다.</p></div>
-      <div class="demo"><div class="view"><div class="seg-demo" id="seg-demo"><i></i><button>리스트</button><button>달력</button></div></div><h4>보기 전환 손잡이</h4><code>.28s cubic-bezier(.34,1.25,.5,1)</code><p>손잡이가 옮겨가며 끝에서 살짝 넘친다. 누르면 바뀐다.</p></div>
-      <div class="demo"><div class="view"><span class="big-num" id="tick-n" style="font-size:36px;letter-spacing:.28em;font-family:var(--font-ui);font-weight:400;text-shadow:none">00 : 00 : 00</span></div><h4>시계</h4><code>setInterval(tick, 1000)</code><p>1초마다 시계, 남은 주, 단계를 다시 센다. 숫자를 돌리는 동안에는 D-day 를 덮어쓰지 않는다.</p></div>
+      <div class="demo"><div class="view"><canvas class="arc-cv" id="arc-demo"></canvas></div><h4>점 원호</h4><code>DDAY.arcs(canvas)</code><p>네 원이 둘씩 반대 방향으로 돈다. 한 바퀴에 58시간에서 79시간이 걸릴 만큼 느려서, 가만히 보면 겨우 흐르는 게 느껴진다.</p></div>
+      <div class="demo"><div class="view"><div class="seg-demo" id="seg-demo"><i></i><button>리스트</button><button>달력</button></div></div><h4>보기 전환 손잡이</h4><code>.28s cubic-bezier(.34,1.25,.5,1)</code><p>손잡이가 옆으로 옮겨가며 끝에서 살짝 튕긴다. 눌러서 바꿔 본다.</p></div>
+      <div class="demo"><div class="view"><span class="big-num" id="tick-n" style="font-size:36px;letter-spacing:.28em;font-family:var(--font-ui);font-weight:400;text-shadow:none">00 : 00 : 00</span></div><h4>시계</h4><code>setInterval(tick, 1000)</code><p>1초마다 시계와 남은 주와 무대 단계를 다시 센다. 숫자가 돌고 있을 때는 끝날 때까지 기다린다.</p></div>
     </div>
     <h3>시간과 곡선</h3>
     <div class="wrap"><table class="tbl stack" id="m-table"></table></div>
     <h3>움직임 줄이기</h3>
     <div class="box rm">
-      <div><b>prefers-reduced-motion : reduce</b><p>모든 애니메이션과 트랜지션을 끈다. 유리는 시간 1.4초 장면 하나로 멈춰 그리고, 점 원호는 첫 프레임만 그린다. 숫자는 돌지 않고 바로 값이 나온다.</p></div>
+      <div><b>prefers-reduced-motion : reduce</b><p>기기에서 움직임 줄이기를 켜면 모두 멈춘다. 유리는 한 장면으로 멈춰 그리고, 점 원호는 처음 모습 그대로 두고, 숫자는 돌지 않고 바로 나온다.</p></div>
 <pre>@media (prefers-reduced-motion:reduce){
   .gsrc-rc *{animation:none!important;
              transition:none!important}
@@ -377,7 +377,7 @@
   </section>
 
   <section class="doc" id="responsive">
-    <div class="sh"><i>07</i><h2>화면 폭</h2><p>760px 이 유일한 경계다. 그 아래에서는 목록이 무대 아래로 내려오고, 숫자가 위에 붙어 따라온다.</p></div>
+    <div class="sh"><i>07</i><h2>화면 폭</h2><p>경계는 760px 하나다. 그보다 좁으면 목록이 무대 아래로 내려가고, 스크롤해도 숫자가 화면 위에 붙어 따라온다.</p></div>
     <div class="resp">
       <div class="wrap"><table class="tbl stack" id="m-resp"></table></div>
       <div class="phone"><iframe src="https://studio-noe.github.io/gsrc-race-dday/" title="폰 폭의 실제 화면" loading="lazy"></iframe></div>
@@ -385,7 +385,7 @@
   </section>
 
   <section class="doc" id="assets">
-    <div class="sh"><i>08</i><h2>에셋</h2><p>로고 마크 하나와 앱 아이콘 하나. 아이콘 세트는 없고, 단추 아이콘 넷(공유, 연필, 목록, 달력)은 선 2px 둥근 끝이다.</p></div>
+    <div class="sh"><i>08</i><h2>에셋</h2><p>로고 마크 하나와 앱 아이콘 하나가 전부다. 아이콘 세트는 따로 없고, 단추에 쓰는 아이콘 네 개만 같은 굵기의 선으로 그렸다.</p></div>
     <div class="assets">
       <figure><div class="art"><img src="assets/Logos/mark.svg" alt="GSRC 마크"></div><figcaption><a href="assets/Logos/mark.svg">mark.svg</a><span>흰색, 300x233</span></figcaption></figure>
       <figure><div class="art"><img src="assets/Logos/icon.svg" alt="앱 아이콘" style="border-radius:16px"></div><figcaption><a href="assets/Logos/icon.svg">icon.svg</a><span>탭과 홈 화면</span></figcaption></figure>
@@ -399,7 +399,7 @@
   </section>
 
   <section class="doc" id="components">
-    <div class="sh"><i>09</i><h2>컴포넌트</h2><p>원본 클래스 이름 그대로다. 원본 마크업을 옮겨 붙이면 같은 모양이 나온다. 각 README 에 쓰는 법이 있다.</p></div>
+    <div class="sh"><i>09</i><h2>컴포넌트</h2><p>클래스 이름이 원본과 같아서 원본 마크업을 옮겨 붙이면 같은 모양이 나온다. 쓰는 법은 컴포넌트마다 README에 있다.</p></div>
     <div id="comps"></div>
   </section>
 </main>
@@ -410,16 +410,16 @@ const $ = id => document.getElementById(id);
 const GH = 'https://github.com/studio-noe/noe-design-systems/blob/main/gsrc-race-dday/';
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const COMPS = [
-  ['Poster', [['Hero', 640, '무대 한 장. 누를 때마다 다음 대회로 넘어가며 빛, 유리, 제목, 숫자가 같이 바뀐다.'],
-    ['Stages', 430, '무대 빛 다섯 단계. 위가 로드, 아래가 트레일.'],
-    ['StageStrip', 220, '단계 띠, 남은 주, 시계.'],
-    ['ShareCard', 560, '공유 단추가 만드는 1080x1440 PNG.'],
-    ['Lockup', 280, '로고 마크와 대회 이름, 앱 아이콘, 폰의 위쪽 D-day, 워터마크.']]],
-  ['List', [['RaceList', 620, '오른쪽 일정 목록. 탭과 줄을 누를 수 있다.'],
-    ['Calendar', 560, '달력 보기. 일 | 월~금 | 토 세 칸.']]],
-  ['Controls', [['People', 320, '참가자 칩, 참가 단추, 목록 참가 수.'],
-    ['Dialogs', 560, '닉네임 묻기와 대회 편집 대화상자.'],
-    ['Buttons', 300, '공유, 편집, 보기 전환, 탭, 편집 단추, 접기.']]],
+  ['Poster', [['Hero', 640, '무대 한 장. 누를 때마다 다음 대회로 넘어가며 빛과 유리와 제목과 숫자가 함께 바뀐다.'],
+    ['Stages', 430, '무대 빛 다섯 단계. 위 줄이 로드, 아래 줄이 트레일 대회다.'],
+    ['StageStrip', 220, '무대 아래의 단계 띠와 남은 주, 숫자 밑의 시계.'],
+    ['ShareCard', 560, '공유 단추를 누르면 만들어지는 세로 이미지.'],
+    ['Lockup', 280, '로고와 대회 이름 묶음, 앱 아이콘, 폰에서 위에 붙는 작은 D-day.']]],
+  ['List', [['RaceList', 620, '오른쪽 일정 목록. 탭과 대회 줄을 직접 눌러 볼 수 있다.'],
+    ['Calendar', 560, '달력 보기. 한 주를 일요일, 평일, 토요일 세 칸으로 접었다.']]],
+  ['Controls', [['People', 320, '누가 가는지 보여주는 칩과 참가 단추.'],
+    ['Dialogs', 560, '이름을 묻는 창과 대회를 고치는 창.'],
+    ['Buttons', 300, '페이지에 나오는 단추를 한자리에 모았다.']]],
 ];
 const SECS = [['overview', '개요'], ['color', '색'], ['type', '글자'], ['stage', '무대'], ['shape', '모양과 그림자'], ['space', '간격과 크기'], ['motion', '움직임'], ['responsive', '화면 폭'], ['assets', '에셋'], ['components', '컴포넌트']];
 const rows = (cols, list, f) => `<thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${list.map(f).join('')}</tbody>`;
@@ -485,14 +485,14 @@ $('m-table').innerHTML = tr(['대상', '어디', '시간과 곡선', '설명'], 
   ['단계 띠', '.st', 'opacity 260ms ease', '지금 단계만 불투명, 막대 3px.'],
   ['보기 전환', '.seg-thumb', '.28s cubic-bezier(.34,1.25,.5,1)', '끝에서 살짝 넘친다.'],
   ['접기 화살표', '.past-tg .arw', 'transform .18s', '펼치면 90도.'],
-  ['목록 줄, 탭', 'li, .tab', '.12s', 'hover 와 선택 바탕.'],
-  ['공유 단추', '.share', 'background .15s, 누르면 scale .94', '흰색 6% 에서 14% 로.'],
+  ['목록 줄, 탭', 'li, .tab', '.12s', 'hover와 선택 바탕.'],
+  ['공유 단추', '.share', 'background .15s, 누르면 scale .94', '흰색 6%에서 14%로.'],
   ['폰 위 D-day', '.mday', 'opacity .2s ease', '가운데 숫자가 화면 위에 닿으면 나타나고, 목록이 올라오면 같이 밀려 올라간다.'],
 ]);
 $('m-resp').innerHTML = tr(['무엇', '어디', '760px 아래', '설명'], [
   ['배치', '.content', '한 열', '목록 400px 열이 무대 아래로 내려온다.'],
   ['무대 높이', '.poster', '78vh', '무대 아래로 목록 머리가 보이게.'],
-  ['목록 바탕', '.list-col', '위에서 12% 까지 투명 → 검정 90%', '오른쪽 dim 대신 위에서 아래로 어두워진다.'],
+  ['목록 바탕', '.list-col', '위에서 12%까지 투명 → 검정 90%', '오른쪽 dim 대신 위에서 아래로 어두워진다.'],
   ['스크롤', '.scroll', '목록 안 스크롤 없음', '페이지 전체가 스크롤된다.'],
   ['대회 이름', '.lockup', 'sticky top 14px', '왼쪽 위에 붙어 따라온다.'],
   ['D-day', '.mday', 'fixed 오른쪽 위 26px', '가운데 숫자가 위에 닿으면 나타난다.'],
@@ -504,7 +504,7 @@ $('comps').innerHTML = COMPS.map(([g, list]) => `<h3>${g}</h3>` + list.map(([n, 
   <article class="comp" id="c-${n}"><header><div><h4>${n}</h4><p>${d}</p></div>
     <nav><a href="components/${n}/preview.html">미리보기 열기</a><a href="${GH}components/${n}/README.md">README</a></nav></header>
     <div class="canvas"><iframe src="components/${n}/preview.html" style="height:${h}px" data-h="${h}" title="${n}" loading="lazy"></iframe></div></article>`).join('')).join('');
-/* 미리보기 높이는 PC 기준이라 폰에서 접히면 넘친다. 불러온 뒤 한 번만 내용 높이에 맞춘다(무대는 vh 를 따라서 계속 따라가면 끝없이 커진다) */
+/* 미리보기 높이는 PC 기준이라 폰에서 접히면 넘친다. 불러온 뒤 한 번만 내용 높이에 맞춘다(무대는 vh를 따라서 계속 따라가면 끝없이 커진다) */
 const fit = f => { const d = f.contentDocument; if (!d) return; d.fonts.ready.then(() => { f.style.height = Math.max(+f.dataset.h, d.documentElement.scrollHeight) + 'px'; }); };
 const frames = document.querySelectorAll('.canvas iframe');
 frames.forEach(f => f.addEventListener('load', () => { if (f.title !== 'Hero') fit(f); }));

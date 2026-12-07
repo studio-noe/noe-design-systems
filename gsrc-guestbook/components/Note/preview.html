@@ -1,0 +1,35 @@
+<!-- @dsCard group="Wall" height=760 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;600&family=Orbit&family=Black+Han+Sans&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Note</title>
+<style>
+.pad{padding:24px}
+h4{font:500 12px/1.4 var(--font-sans);margin:0 0 12px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 18px;align-items:start;margin-bottom:30px}
+.grid .note{transform:rotate(var(--r))}
+.cell{display:grid;gap:8px}
+.cell>span{font:400 11px/1.4 ui-monospace,Menlo,monospace;color:var(--g);letter-spacing:0}
+</style></head>
+<body class="gsrc-gb">
+<div class="pad">
+  <h4>색 네 가지 : 물결 쪽지 (cloudNote, 기울기는 글 id로 정한다)</h4>
+  <div class="grid" id="colors"></div>
+  <h4>글씨 여섯 가지 : 같은 글이라도 서체마다 크기 배율과 줄 간격이 다르다</h4>
+  <div class="grid" id="faces"></div>
+  <h4>물결을 그리기 전 쪽지 : 6px 모서리, 1px 선. 원본 화면은 모든 쪽지에 물결을 입혀서 이 모습은 나오지 않는다</h4>
+  <div class="grid" id="flat"></div>
+</div>
+<script src="../../motion.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const mk=(p,cloud=true)=>{const d=document.createElement('div'); d.className='cell';
+  d.innerHTML=GUEST.noteHTML(p,`style="--r:${GUEST.rot(p.id)}"`)+`<span>.c-${p.color} .f-${p.font}${cloud?' / rotate '+GUEST.rot(p.id):''}</span>`; return d;};
+const add=(box,p,cloud)=>{const d=mk(p,cloud); box.append(d); if(cloud) GUEST.cloudNote(d.firstChild); else d.firstChild.style.removeProperty('--r');};
+[['yellow','올해 처음으로 하프를 끝까지 뛰었어요.','노에','n1'],['black','새벽 한강 바람이 벌써 그리워요','토끼발','n2'],['white','비 오는 날 인터벌 한 거 평생 못 잊을 듯','민트','n7'],['gray','내년엔 풀코스 같이 가요!','달리는곰','n4']]
+  .forEach(([color,message,nickname,id])=>add($('colors'),{id,color,message,nickname,font:'serif'},true));
+const F={serif:'기본',orbit:'궤도',black:'검은',cucumber:'오이',dos:'도스',gunham:'군함'};
+GUEST.FONTS.forEach((f,i)=>add($('faces'),{id:'f'+i,color:['yellow','white','gray','yellow','white','gray'][i],font:f,message:'함께 달린 한 해, 고마웠어요 ('+F[f]+')',nickname:'GSRC'},true));
+['yellow','black','white','gray'].forEach((c,i)=>add($('flat'),{id:'x'+i,color:c,font:'serif',message:'물결 없이 c-* 색만 입힌 쪽지',nickname:'GSRC'},false));
+</script>
+</body>
+</html>

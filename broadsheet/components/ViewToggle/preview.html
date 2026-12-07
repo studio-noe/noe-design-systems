@@ -1,0 +1,27 @@
+<!-- @dsCard group="Navigation" height=360 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>ViewToggle</title>
+<style>body{margin:0}.pv{padding:22px 0 26px}.pv+.pv{border-top:1px dashed var(--hair)}.cap{font:600 10px/1 var(--font-sans);letter-spacing:.14em;color:var(--dim);margin:0 0 14px}.v{font-size:13.5px;color:var(--dim)}.row{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}</style></head>
+<body>
+<div class="jtr pv"><div class="wrap" style="padding-bottom:0">
+  <p class="cap">JTR 40J / 패널 안의 데이터 기준 바꾸기</p>
+  <div class="vt" role="group" aria-label="데이터 기준 선택" id="jv">
+    <button type="button" data-v="meas" aria-pressed="true">실측 / 코로스</button>
+    <button type="button" data-v="gpx" aria-pressed="false">GPX / 5 m 임계</button>
+  </div>
+  <p class="v" data-view="meas">실측 패널. 2026-08-14 코로스 32.62 km.</p>
+  <p class="v" data-view="gpx" hidden>GPX 패널. 29.13 km.</p>
+</div></div>
+<div class="glab pv"><div class="wrap" style="padding-bottom:0">
+  <p class="cap">G-LAB / 기본, mini, 투표 요일</p>
+  <div class="row">
+    <div class="vt" style="margin:0" id="gv"><button type="button" data-v="cal" aria-pressed="true">달력</button><button type="button" data-v="list" aria-pressed="false">주차별</button></div>
+    <div class="vt mini" id="gm"><button type="button" data-v="all" aria-pressed="false">전체</button><button type="button" data-v="pick" aria-pressed="true"><b>S조/2조</b><i>&#9656;</i></button></div>
+    <div class="vt mini vtabs" id="gd"><button type="button" data-v="thu" aria-pressed="true">목요일</button><button type="button" data-v="sun" aria-pressed="false">일요일</button></div>
+  </div>
+</div></div>
+<script src="../../motion.js"></script>
+<script>for (const id of ['jv', 'gv', 'gm', 'gd']) BS.views(document.getElementById(id), document.body);</script>
+</body>
+</html>

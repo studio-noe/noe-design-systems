@@ -1,0 +1,42 @@
+<!-- @dsCard group="Admin" height=620 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;600&family=Orbit&family=Black+Han+Sans&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Admin</title></head>
+<body class="gsrc-gb gb-admin">
+<img src="../../assets/Logos/logo-dark.svg" alt="GSRC" style="height:26px;display:block;margin-bottom:14px"><h1 class="serif">방명록 <span>관리자</span></h1>
+<div id="main">
+  <div class="bar"><div class="st" id="st"></div><button id="lock"></button><button id="csv">CSV 내보내기</button><button id="reload">새로고침</button></div>
+  <div id="list"></div>
+</div>
+<script src="../../motion.js"></script>
+<script>
+/* 원본은 비밀번호로 들어가 admin_list를 부른다. 여기서는 로그인과 서버를 빼고 보기 글로 목록만 그린다.
+   숨기기와 마감은 화면에서만 바뀌고, 삭제는 원본처럼 확인을 묻는다. CSV는 원본처럼 내려받는다 */
+const $=id=>document.getElementById(id);
+const COL={yellow:'#FFD600',black:'#0f0f02',white:'#ffffff',gray:'#e9e8e0'};
+let locked=false;
+let rows=[
+ ['노에','올해 처음으로 하프를 끝까지 뛰었어요. 옆에서 같이 달려준 덕분이에요.','yellow','serif',false],
+ ['토끼발','새벽 한강 바람이 벌써 그리워요','black','black',false],
+ ['민트','비 오는 날 인터벌 한 거\n평생 못 잊을 듯','white','cucumber',false],
+ ['광고봇','지금 바로 클릭하세요','gray','serif',true],
+ ['하루','처음 나온 날 다들 반겨줘서 계속 나오게 됐어요.','yellow','gunham',false],
+].map(([nickname,message,color,font,hidden],i)=>({id:'r'+i,nickname,message,color,font,hidden,created_at:`2026-12-04T${11+i}:2${i}:00Z`}));
+function draw(){
+  $('st').textContent=`전체 ${rows.length}개 / 숨김 ${rows.filter(r=>r.hidden).length}개 / 작성 ${locked?'마감':'열림'}`;
+  $('lock').textContent=locked?'작성 다시 열기':'작성 마감하기';
+  $('list').innerHTML=rows.map(r=>`<div class="row f-${r.font||'serif'} ${r.hidden?'h':''}"><div class="dot" style="background:${COL[r.color]||'#fff'}"></div><div class="b"><div class="m">${GUEST.esc(r.message)}</div><div class="i">${GUEST.esc(r.nickname)} / ${new Date(r.created_at).toLocaleString('ko-KR')}</div></div><div class="a"><button data-a="hide" data-id="${r.id}">${r.hidden?'보이기':'숨기기'}</button><button class="del" data-a="del" data-id="${r.id}">삭제</button></div></div>`).join('')||'<p style="color:var(--g);padding:20px 0">아직 글이 없어요</p>';
+}
+$('reload').onclick=draw;
+$('lock').onclick=()=>{locked=!locked;draw()};
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;
+  if(b.dataset.a==='hide'){const r=rows.find(x=>x.id===id);r.hidden=!r.hidden}
+  else if(confirm('삭제하면 복구할 수 없어요. 삭제할까요?')){rows=rows.filter(x=>x.id!==id)}
+  draw()});
+$('csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const t=['시각,닉네임,한마디,색,숨김',...rows.map(r=>[r.created_at,r.nickname,r.message,r.color,r.hidden].map(q).join(','))].join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/csv'}));a.download='gsrc_guestbook.csv';a.click()};
+draw();
+</script>
+</body>
+</html>

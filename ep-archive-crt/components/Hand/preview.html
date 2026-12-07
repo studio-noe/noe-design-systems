@@ -1,0 +1,47 @@
+<!-- @dsCard group="Controls" height=300 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK&family=Press+Start+2P&family=DM+Mono:wght@400;500&family=Gasoek+One&family=Gothic+A1:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Hand</title>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+<style>
+  /* 미리보기 전용 : 원본은 왼쪽 아래 bottom:176px. 여기서는 위로 올리고 HUD 를 늘 깨워 둔다 */
+  .bl{top:22px;bottom:auto}
+  .demo-ctl{position:absolute;left:18px;bottom:18px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .demo-ctl button{font:400 9.5px var(--font-mono);letter-spacing:.16em;color:var(--mist);background:rgba(0,0,0,.5);border:1px solid #8a8378;padding:8px 12px;cursor:pointer}
+  .demo-ctl button:hover{border-color:var(--red);color:var(--red)}
+  .demo-ctl span{font-size:10px;color:var(--mist)}
+</style></head>
+<body class="ep-crt">
+<div id="stage">
+  <div class="hud wake" id="hud">
+    <div class="pan bl" id="hand">
+      <div class="ph">03 손 추적</div>
+      <div class="hgrid">
+        <div id="hbox"><video id="hprev" muted playsinline></video><canvas id="hcv"></canvas><div id="osd"><span><b>PAUSE</b></span></div><div class="ln"><i class="r"></i><i class="w"></i><i class="g"></i></div></div>
+        <div>
+          <div id="hstatus">카메라 대기</div>
+          <div id="gauge"><div id="gmeter"><div id="gfill"></div></div><div id="gsegs"></div><div id="glab">0 / 1</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="demo-ctl"><button id="go">카메라 켜기</button><button id="sw">젓기 한 번 흉내</button><span id="at">지금 컷 1 / 249</span></div>
+</div>
+<script src="../../assets/data.js"></script>
+<script src="../../motion.js"></script>
+<script>
+/* hand.js를 그대로 붙였다. 카메라는 클릭 안에서만 연다(iOS). 거부해도 멈추지 않는다.
+   카메라 없이 보려면 젓기 흉내 단추 : HAND._test(1). PER 2 라 두 번 눌러야 다음 자리로 간다.
+   ?debug를 붙이면 진단 다섯 줄이 나온다 */
+const PH = window.D.photos.slice().sort((a, b) => a.km - b.km);
+let cur = 0;
+const api = { PH, get cur() { return cur; }, flyNear: 0, stopAuto() {}, hideHint() {},
+  setPhoto(i) { cur = i; document.getElementById('at').textContent = '지금 컷 ' + (i + 1) + ' / ' + PH.length + ' (' + PH[i].km.toFixed(2) + ' km)'; } };
+const H = EPCRT.hand(api);
+document.getElementById('sw').onclick = () => { H.HAND._test(1); H.gaugeUpdate(H.HAND.AMP); };
+</script>
+</body>
+</html>

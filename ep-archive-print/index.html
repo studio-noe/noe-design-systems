@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>Eunpyeong Mountain Archive Print 디자인 시스템</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK&family=DM+Mono:wght@500&family=Gasoek+One&family=Gothic+A1:wght@400;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root{--doc-bg:#fff;--panel:#fff;--panel-2:#f6f6f4;--line:rgba(20,20,20,.12);--line-2:rgba(20,20,20,.22);
+    --mute:var(--dim);--accent:var(--red);--accent-ink:#fff;--side:248px;--ui:"Gothic A1","Apple SD Gothic Neo",sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:24px}
+  body{margin:0;background:var(--doc-bg);color:var(--ink);font-family:var(--ui);word-break:keep-all;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+  a{color:inherit}
+  code,.mono{font-family:var(--font-mono);font-size:.86em}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .side{position:fixed;inset:0 auto 0 0;width:var(--side);border-right:1px solid var(--red);background:var(--panel);padding:28px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:24px}
+  .side .home{font-size:13px;font-weight:800;color:var(--mute);text-decoration:none}
+  .side .id{display:flex;align-items:center;gap:10px}
+  .side .id i{width:32px;height:32px;flex:none;border:1px solid var(--red);display:grid;place-items:center;font:400 13px var(--font-display);color:var(--red);font-style:normal}
+  .side .id b{font-weight:800;font-size:15px;display:block}
+  .side .id span{font-family:var(--font-mono);font-size:11px;color:var(--mute)}
+  .toc{display:flex;flex-direction:column;gap:1px;margin:0;padding:0;list-style:none}
+  .toc a{display:flex;gap:10px;padding:7px 10px;font-size:14px;font-weight:800;text-decoration:none;color:var(--mute)}
+  .toc a i{font-style:normal;font-family:var(--font-mono);font-size:11px;width:16px;padding-top:2px}
+  .toc a:hover{background:rgba(255,0,0,.06);color:var(--ink)}
+  .toc a.on{background:var(--accent);color:var(--accent-ink)}
+  .toc .sub a{padding:4px 10px 4px 36px;font-size:13px;font-weight:400}
+  .toc .sub a.on{background:none;color:var(--red);font-weight:800}
+
+  main{margin-left:var(--side);padding:0 56px 120px;max-width:calc(var(--side) + 1080px)}
+  section.doc{padding-top:72px}
+  .sh{display:grid;grid-template-columns:52px 1fr;gap:0 8px;border-top:1px solid var(--red);padding-top:14px;margin-bottom:28px}
+  .sh i{font-style:normal;font-family:var(--font-mono);font-size:13px;padding-top:7px;color:var(--red)}
+  .sh h2{margin:0;font-weight:900;font-size:28px;letter-spacing:-.03em}
+  .sh p{grid-column:2;margin:8px 0 0;color:var(--mute);line-height:1.6;max-width:64ch}
+  h3{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin:40px 0 12px;color:var(--red)}
+  .sh + h3{margin-top:0}
+  .note{margin:0;font-size:14px;color:var(--mute);line-height:1.6}
+
+  .hero{padding-top:0}
+  .cover{position:relative;height:600px;margin:0 -56px;overflow:hidden;border-bottom:1px solid var(--red)}
+  .cover iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .hero .eyebrow{font-family:var(--font-mono);font-size:12px;color:var(--red);margin-top:40px;letter-spacing:.1em}
+  .hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(40px,7vw,84px);line-height:.92;margin:14px 0 18px;letter-spacing:-.025em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px var(--red)}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .hero .lede{font-family:var(--font-body);font-size:clamp(16px,1.8vw,19px);line-height:1.85;letter-spacing:-.015em;max-width:46ch;margin:0}
+  .status{margin-top:22px;border:1px solid var(--red);padding:14px 18px;font-size:14px;line-height:1.6}
+  .status b{color:var(--red)}
+  .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 0;border:1px solid var(--line)}
+  .meta div{padding:16px 18px;border-left:1px solid var(--line);min-width:0}
+  .meta div:first-child{border-left:0}
+  .meta dt{font-size:12px;color:var(--mute);margin-bottom:6px}
+  .meta dd{margin:0;font-weight:800;font-size:15px;overflow-wrap:anywhere}
+  .start{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+  .box{border:1px solid var(--line);background:var(--panel);padding:20px;min-width:0}
+  .box h4{margin:0 0 12px;font-size:14px;font-weight:800}
+  pre{margin:0;background:var(--panel-2);color:var(--ink);border:1px solid var(--line);padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.7;font-family:var(--font-mono)}
+  .files{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+  .files li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+  .files li:first-child{border-top:0;padding-top:0}
+  .files li span{color:var(--mute);font-size:13px;text-align:right}
+  .rules{counter-reset:r;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--red);border:1px solid var(--red);margin:0;padding:0;list-style:none}
+  .rules li{background:var(--panel);padding:20px;counter-increment:r}
+  .rules li::before{content:counter(r,decimal-leading-zero);font-family:var(--font-mono);font-size:12px;color:var(--red);display:block;margin-bottom:10px}
+  .rules b{display:block;font-weight:800;font-size:16px;margin-bottom:6px}
+  .rules span{font-size:14px;line-height:1.6;color:var(--mute)}
+  .warn{margin-top:16px;border:1px solid var(--red);padding:18px 20px}
+  .warn h4{margin:0 0 8px;font-size:14px;color:var(--red)}
+  .warn ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
+
+  .tbl{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);font-size:14px}
+  .tbl th{text-align:left;font-size:12px;font-weight:800;color:var(--mute);padding:12px 16px;border-bottom:1px solid var(--line-2);background:var(--panel-2)}
+  .tbl td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top;line-height:1.55}
+  .tbl tr:first-child td{border-top:0}
+  .tbl .name{font-weight:800;white-space:nowrap}
+  .tbl .use{color:var(--mute)}
+  .wrap{overflow-x:auto}
+  .chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .chip i{width:22px;height:22px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);flex:none}
+
+  /* 색 */
+  .sw2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sw2 figure{margin:0;border:1px solid var(--line);min-width:0}
+  .sw2 .art{height:150px;display:flex;align-items:flex-end;padding:16px;font:400 48px/1 var(--font-display);letter-spacing:-.025em}
+  .sw2 figcaption{padding:12px 16px;font-size:13px;line-height:1.55;color:var(--mute)}
+  .sw2 figcaption b{display:block;color:var(--ink)}
+  .duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .duo figure{margin:0;border:1px solid var(--line);min-width:0}
+  .duo .f{position:relative;isolation:isolate;height:220px;overflow:hidden}
+  .duo img{width:100%;height:100%;object-fit:cover;display:block}
+  .duo .f.ink::after{content:"";position:absolute;inset:0;background:var(--red);mix-blend-mode:screen}
+  .duo figcaption{padding:10px 14px;font-size:13px;color:var(--mute);line-height:1.5}
+  .duo figcaption b{display:block;color:var(--ink)}
+
+  /* 글자 */
+  .fams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fams div{border:1px solid var(--line);padding:20px;min-width:0}
+  .fams b{display:block;font-size:40px;line-height:1.1;font-weight:400;margin-bottom:10px;overflow-wrap:anywhere}
+  .fams code{color:var(--mute);font-size:11.5px;overflow-wrap:anywhere}
+  .scale{border:1px solid var(--line)}
+  .scale .ts{display:grid;grid-template-columns:220px minmax(0,1fr);border-top:1px solid var(--line)}
+  .scale .ts:first-child{border-top:0}
+  .scale .ts > div:first-child{padding:16px 18px;border-right:1px solid var(--line);font-size:13px;line-height:1.6;min-width:0}
+  .scale .ts b{display:block;font-size:14px}
+  .scale .ts .mono{color:var(--mute);font-size:11.5px;display:block;overflow-wrap:anywhere}
+  .scale .sample{padding:16px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;overflow:hidden}
+  .scale .sample p{margin:0;overflow-wrap:anywhere}
+  .scale .sample small{font-size:12.5px;color:var(--mute);line-height:1.5;font-family:var(--ui)}
+  .track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line)}
+  .track div{padding:16px;border-left:1px solid var(--line);min-width:0}
+  .track div:first-child{border-left:0}
+  .track p{margin:0 0 8px;overflow-wrap:anywhere}
+  .track span{font-size:12.5px;color:var(--mute)}
+
+  /* 판 */
+  .gridmap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-bottom:1px solid var(--red)}
+  .gridmap div{border-top:1px solid var(--red);padding:18px 20px 24px;min-height:96px;font-size:13px;color:var(--mute);min-width:0}
+  .gridmap div:nth-child(even){border-left:1px solid var(--red)}
+  .gridmap div.full{grid-column:1/-1}
+  .gridmap b{display:block;font:500 11px var(--font-mono);letter-spacing:.1em;color:var(--red);margin-bottom:8px}
+
+  /* 모양 */
+  .shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .shapes figure{margin:0;border:1px solid var(--line);padding:16px;font-size:13px;min-width:0}
+  .shapes .sw{height:90px;display:grid;place-items:center;margin-bottom:12px;background:var(--panel-2)}
+  .shapes b{display:block;font-weight:800}
+  .shapes code{color:var(--mute);font-size:11px;overflow-wrap:anywhere}
+  .shapes p{margin:6px 0 0;color:var(--mute);line-height:1.5}
+  .bar{display:block;height:12px;background:var(--accent)}
+
+  /* 움직임 */
+  .btn{font:inherit;font-size:13px;font-weight:800;padding:8px 14px;border:1px solid var(--red);background:transparent;color:var(--red);cursor:pointer;white-space:nowrap}
+  .btn:hover{background:var(--red);color:#fff}
+  .demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .demo{border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .demo .view{height:150px;background:var(--panel-2);display:grid;place-items:center;overflow:hidden;position:relative}
+  .demo h4{margin:0;font-size:15px;font-weight:800}
+  .demo code{color:var(--mute);font-size:11.5px;overflow-wrap:anywhere}
+  .demo p{margin:0;font-size:13px;color:var(--mute);line-height:1.55}
+  .demo .btn{align-self:flex-start}
+  .rise{font:400 44px/.96 var(--font-display);letter-spacing:-.025em;color:var(--red);white-space:nowrap;overflow:hidden}
+  .rise span{display:inline-block;vertical-align:top;transform:translateY(105%);opacity:0}
+  .rise.go span{animation:rise 1.25s cubic-bezier(.16,.84,.24,1) forwards}
+  @keyframes rise{40%{opacity:1}to{opacity:1;transform:none}}
+  .fill{font:400 44px/.96 var(--font-display);letter-spacing:-.025em;text-transform:uppercase;color:color-mix(in srgb,var(--red) calc(var(--p,0)*100%),transparent);-webkit-text-stroke:1.5px var(--red)}
+  .demo input[type=range]{width:100%;accent-color:#FF0000}
+  .num{font:400 60px/.86 var(--font-display);letter-spacing:-.025em;color:var(--red)}
+  .rm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+  .rm b{font-family:var(--font-mono);font-size:14px}
+  .rm p{margin:8px 0 0;font-size:14px;color:var(--mute);line-height:1.6}
+
+  /* 화면 폭 */
+  .resp{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+  .phone{border:1px solid var(--line-2);border-radius:28px;overflow:hidden;height:540px;background:#000;padding:8px}
+  /* 폰 틀 안은 실제 폰 크기(375 x 812)로 그리고 틀에 맞게 줄인다. 242px 로 그리면 실제 폰에 없는 넘침이 생긴다 */
+  .phone{position:relative}
+  .phone iframe{position:absolute;left:8px;top:8px;width:375px;height:812px;border:0;border-radius:31px;transform:scale(calc(242 / 375));transform-origin:0 0;background:#fff}
+
+  /* 에셋 */
+  .assets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .assets figure{margin:0;border:1px solid var(--line);overflow:hidden;min-width:0}
+  .assets .art{height:180px;display:grid;place-items:center;background:var(--panel-2);overflow:hidden;position:relative}
+  .assets .art img{width:100%;height:100%;object-fit:contain}
+  .assets .art video{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.35) contrast(.8)}
+  .assets figcaption{padding:12px 16px;border-top:1px solid var(--line);font-size:13px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .assets figcaption span{color:var(--mute)}
+
+  /* 컴포넌트 */
+  .comp{border:1px solid var(--line);overflow:hidden;margin-bottom:16px}
+  .comp header{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px;padding:18px 20px}
+  .comp header div{flex:1 1 320px;min-width:0}
+  .comp h4{margin:0 0 4px;font-size:17px;font-weight:800}
+  .comp header p{margin:0;font-size:14px;line-height:1.6;color:var(--mute)}
+  .comp nav{display:flex;gap:6px}
+  .comp nav a{font-size:12.5px;font-weight:800;padding:7px 12px;border:1px solid var(--red);color:var(--red);text-decoration:none;white-space:nowrap}
+  .comp nav a:hover{background:var(--red);color:#fff}
+  .canvas{border-top:1px solid var(--line);background:var(--red);overflow:hidden}
+  .canvas iframe{display:block;width:100%;border:0}
+
+  @media (max-width:1023px){
+    .side{inset:auto;position:sticky;top:0;width:auto;height:auto;flex-direction:row;align-items:center;gap:14px;padding:10px 16px;border-right:0;border-bottom:1px solid var(--red);z-index:5;overflow:visible}
+    .side .home,.side .toc .sub,.side .id span{display:none}
+    .side .id i{width:26px;height:26px}
+    .side .id b{font-size:14px;white-space:nowrap}
+    .toc{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px;flex:1;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+    .toc a{white-space:nowrap;padding:6px 10px;font-size:13px}
+    .toc a i{display:none}
+    html{scroll-padding-top:64px}
+    main{margin-left:0;padding:0 20px 80px}
+    .cover{margin:0 -20px}
+  }
+  @media (max-width:760px){
+    section.doc{padding-top:56px}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere}
+    section.doc.hero{padding-top:0}
+    .sh{grid-template-columns:36px 1fr}
+    .sh h2{font-size:23px}
+    .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .meta div:nth-child(3){border-left:0}
+    .meta div:nth-child(n+3){border-top:1px solid var(--line)}
+    .start,.rules,.shapes,.assets,.fams,.demos,.rm,.resp,.sw2,.duo,.gridmap{grid-template-columns:minmax(0,1fr)}
+    .gridmap div:nth-child(even){border-left:0}
+    .track{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .track div:nth-child(3){border-left:0}
+    .track div:nth-child(n+3){border-top:1px solid var(--line)}
+    .fams b{font-size:32px}
+    .scale .ts{grid-template-columns:minmax(0,1fr)}
+    .scale .ts > div:first-child{border-right:0;border-bottom:1px dashed var(--line)}
+    .phone{width:260px;margin:0 auto}
+    .tbl.stack thead{display:none}
+    .tbl.stack,.tbl.stack tbody,.tbl.stack tr,.tbl.stack td{display:block}
+    .tbl.stack tr{border-top:1px solid var(--line);padding:10px 0}
+    .tbl.stack tr:first-child{border-top:0}
+    .tbl.stack td{border:0;padding:3px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){.rise.go span{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <a class="home" href="../">← 디자인 시스템 목록</a>
+  <div class="id"><i>EP</i><div><b>EP Archive Print</b><span>v1 / 인쇄 진행 중</span></div></div>
+  <ul class="toc" id="toc"></ul>
+</aside>
+
+<main>
+  <section class="doc hero" id="overview">
+    <div class="cover"><iframe src="components/Page/preview.html" title="웹판 미리보기" tabindex="-1"></iframe></div>
+    <div class="eyebrow">DESIGN SYSTEM / EUNPYEONG MOUNTAIN ARCHIVE / PRINT</div>
+    <h1>Red <em>1&nbsp;Colour</em></h1>
+    <p class="lede">은평둘레길 기록집의 QR이 데려가는 웹판. 흰 종이에 빨강 1도로 찍은 판처럼, 거대한 외곽선 글자와 아주 작은 모노 글자 사이에 중간이 없고, 1px 빨강 괘선이 화면을 셀로 나눈다.</p>
+    <div class="status"><b>인쇄물이 아직 진행 중이다.</b> 잉크, 본문 서체, 지면 배분, 문구가 인쇄 쪽 결정에 따라 바뀔 수 있다. 이 문서는 2026-12-07 원본 기준이고, 원본이 바뀌면 다시 뽑는다.</div>
+    <dl class="meta">
+      <div><dt>원본</dt><dd><a href="https://github.com/studio-noe/ep_mt_archive">studio-noe/ep_mt_archive</a></dd></div>
+      <div><dt>기준</dt><dd class="mono" id="m-ref"></dd></div>
+      <div><dt>글꼴</dt><dd>Gasoek One + Chiron Hei HK + DM Mono</dd></div>
+      <div><dt>구성</dt><dd id="m-count"></dd></div>
+    </dl>
+    <div class="start">
+      <div class="box">
+        <h4>쓰는 법</h4>
+<pre>&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;link rel="stylesheet" href="components/bundle.css"&gt;
+&lt;body class="ep-print"&gt;
+  &lt;!-- Page 마크업 (원본 id 그대로) --&gt;
+&lt;script src="assets/data.js"&gt;&lt;/script&gt;
+&lt;script src="motion.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const api = EPPRINT.mount({ D, media, boundary });
+&lt;/script&gt;</pre>
+        <p class="note" style="font-size:13px;margin-top:12px">진행 막대, 머리글자 맞춤과 채움, 고도 그래프, 사진 띠, 트랙 전도, 확대 보기, 드러나기가 <code>mount()</code> 한 번에 붙는다. 없는 요소는 건너뛴다.</p>
+      </div>
+      <div class="box">
+        <h4>파일</h4>
+        <ul class="files">
+          <li><a href="https://github.com/studio-noe/noe-design-systems/blob/main/ep-archive-print/README.md">README.md</a><span>원칙, 색, 글자, 움직임</span></li>
+          <li><a href="tokens.json">tokens.json</a><span>토큰 원본</span></li>
+          <li><a href="tokens.css">tokens.css</a><span>CSS 변수</span></li>
+          <li><a href="components/bundle.css">components/bundle.css</a><span>index.html의 style</span></li>
+          <li><a href="motion.js">motion.js</a><span>스크롤, 그래프, 띠, 지도, 확대 보기</span></li>
+          <li><a href="https://studio-noe.github.io/ep_mt_archive/">웹판</a><span>실제 화면</span></li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:40px">원칙</h3>
+    <ol class="rules">
+      <li><b>유채색은 빨강 하나</b><span>빨강 면을 만들지 않는다. 빨강은 큰 글자, 선, 점에만. 작은 글자는 ink와 dim.</span></li>
+      <li><b>중간 크기가 없다</b><span>화면 폭만 한 디스플레이 글자와 11~12px 모노. 그 사이가 없는 게 이 판의 힘이다.</span></li>
+      <li><b>머리글자는 외곽선</b><span>채움은 시간이 아니라 스크롤 값이 직접 몬다. 빠르게 넘겨도 손가락을 따라온다.</span></li>
+      <li><b>괘선이 판을 나눈다</b><span>1px 빨강 가로줄과 세로 가운뎃줄. 상자, 그림자, 둥근 모서리가 없다.</span></li>
+      <li><b>사진은 빨강 1도</b><span>흑백을 밝혀 빨강을 screen으로 얹는다. 손을 대면 원본 색이 돌아온다.</span></li>
+      <li><b>자간은 세 단계</b><span>타이틀 -.025em, 한글 본문 -.015em, 수치 .03em, 대문자 라벨 .1em. 섞지 않는다.</span></li>
+    </ol>
+    <div class="warn">
+      <h4>원본에서 확인할 점 (고치지 않고 그대로 옮겼다)</h4>
+      <ul>
+        <li>02 본문은 점의 농도가 심박을 나타낸다고 적었지만, 실제 점은 농도가 같고 크기(고심박 r 3.6)와 채움(7월)으로만 나뉜다.</li>
+        <li>그래프 읽기 상자의 고도는 커서 자리 값, 심박은 가장 가까운 컷 값이다. 컷이 먼 자리(9.56km 불광천)에서는 서로 다른 자리의 값이 한 상자에 뜬다.</li>
+        <li>컷 수 249가 마크업 다섯 군데에 박혀 있다. 데이터에서 세지 않는다.</li>
+        <li><code>.ch</code>와 <code>.rv.d3</code>은 CSS에만 있고 마크업에서 쓰지 않는다.</li>
+        <li>print/PRINT.md의 미결 항목은 웹 서체를 아직 Gasoek One / Space Mono / Gowun Batang으로 적고 있다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="doc" id="color">
+    <div class="sh"><i>01</i><h2>색</h2><p>빨강 하나, 흰 종이, 검은 글자. 화면의 빨강과 종이의 빨강은 일부러 다르다.</p></div>
+    <h3>빨강 두 벌</h3>
+    <div class="sw2">
+      <figure><div class="art" style="background:#FF0000;color:#fff">#FF0000</div><figcaption><b>red : 화면</b>참조 사이트 실측값. 흰 바탕 대비 4.0:1이라 큰 글자(19px 굵게 이상), 선, 점에만 쓴다.</figcaption></figure>
+      <figure><div class="art" style="background:#CD4E37;color:#fff">#CD4E37</div><figcaption><b>print-ink : 종이</b>C3 M82 Y88 K5. #FF0000은 CMYK 색역 밖이라 종이에 그대로 안 찍힌다. 인쇄 진행 중이라 바뀔 수 있다.</figcaption></figure>
+    </div>
+    <h3>종이와 글자</h3>
+    <div class="wrap"><table class="tbl stack" id="base"></table></div>
+    <h3>빨강 1도 사진</h3>
+    <p class="note" style="margin-bottom:12px">screen(회색, 빨강) = (1, 회색, 회색). 검정은 빨강이 되고 흰색은 흰색으로 남는다. 앞에서 밝혀 두지 않으면 어두운 숲 사진이 통째로 빨개진다.</p>
+    <div class="duo">
+      <figure><div class="f"><img src="assets/media/IMG_8920.jpg" alt=""></div><figcaption><b>원본</b>마우스를 올렸을 때, 확대 보기</figcaption></figure>
+      <figure><div class="f"><img src="assets/media/IMG_8920.jpg" alt="" style="filter:grayscale(1) brightness(1.55) contrast(.78)"></div><figcaption><b>+ duotone 필터</b>grayscale(1) brightness(1.55) contrast(.78)</figcaption></figure>
+      <figure><div class="f ink"><img src="assets/media/IMG_8920.jpg" alt="" style="filter:grayscale(1) brightness(1.55) contrast(.78)"></div><figcaption><b>+ 빨강 screen</b>isolation:isolate 안에 가둔다</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="doc" id="type">
+    <div class="sh"><i>02</i><h2>글자</h2><p>거대한 디스플레이와 아주 작은 모노. 크기는 1440 폭 값이고, 실제로는 옆의 clamp()로 쓴다. 머리글자는 JS가 판면 폭에 맞춘다.</p></div>
+    <h3>서체</h3>
+    <div class="fams">
+      <div><b style="font-family:var(--font-display);color:var(--red)">MOUNTAINS 249</b><code>var(--font-display) : "Gasoek One",sans-serif</code></div>
+      <div><b style="font-family:var(--font-body);font-size:30px">산에는 경계가 없다</b><code>var(--font-body) : "Chiron Hei HK","Gothic A1",sans-serif</code></div>
+      <div><b style="font-family:var(--font-head);font-weight:900;font-size:32px">249컷 전체보기</b><code>var(--font-head) : "Gothic A1",sans-serif (800, 900)</code></div>
+      <div><b style="font-family:var(--font-mono);font-weight:500;font-size:22px;color:var(--dim)">21.25 km / 141 bpm</b><code>var(--font-mono) : "DM Mono",monospace (500)</code></div>
+    </div>
+    <h3>자간 세 단계</h3>
+    <div class="track">
+      <div><p style="font:400 34px/1 var(--font-display);letter-spacing:-.025em;color:var(--red)">21.25</p><span>-.025em : 타이틀, 큰 숫자</span></div>
+      <div><p style="font:400 17px/1.5 var(--font-body);letter-spacing:-.015em">능선은 이어진다</p><span>-.015em : 한글 본문</span></div>
+      <div><p style="font:500 13px/1.5 var(--font-mono);letter-spacing:.03em;color:var(--dim)">18-233 m</p><span>.03em : 수치, 캡션</span></div>
+      <div><p style="font:500 11px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--red)">02 / THE RUN</p><span>.1em : 대문자 라벨</span></div>
+    </div>
+    <div id="scale"></div>
+  </section>
+
+  <section class="doc" id="grid">
+    <div class="sh"><i>03</i><h2>판</h2><p>1px 빨강 괘선이 화면을 셀로 나눈다. 가로줄은 셀의 위 테두리, 세로 가운뎃줄은 둘째 칸의 왼쪽 테두리다. 900px 아래에서는 한 칸으로 접힌다.</p></div>
+    <div class="gridmap">
+      <div><b>01 / COURSE</b>.g2u 첫 칸(1.5). 제목과 두 단 본문.</div>
+      <div><b>02 / THE RUN</b>둘째 칸(1). 큰 숫자와 명세.</div>
+      <div class="full"><b>03 / ELEVATION PROFILE</b>.full은 두 칸을 다 쓴다. 고도 그래프는 좌우 여백 없이.</div>
+    </div>
+    <p class="note" style="margin-top:12px">셀 안쪽 여백은 위 26px, 아래 34px, 좌우 --pad(clamp(18px,3.4vw,44px)). 모든 셀 어깨에 번호표 <code>.tag</code>가 붙는다 : 번호 / 영문 이름.</p>
+  </section>
+
+  <section class="doc" id="shape">
+    <div class="sh"><i>04</i><h2>모양과 효과</h2><p>각진 판이다. 둥근 것은 작은 점 셋뿐이고 그림자는 하나도 없다. 효과는 사진 필터와 외곽선 굵기 둘이다.</p></div>
+    <div class="shapes" id="shapes"></div>
+  </section>
+
+  <section class="doc" id="space">
+    <div class="sh"><i>05</i><h2>간격과 크기</h2><p>판면 여백 하나가 화면 폭을 따라 18px에서 44px 사이로 움직인다. 나머지는 고정이다.</p></div>
+    <h3>고정</h3>
+    <div class="wrap"><table class="tbl stack" id="spacing"></table></div>
+    <h3>Fluid</h3>
+    <div class="wrap"><table class="tbl stack" id="fluid"></table></div>
+    <h3>투명도</h3>
+    <div class="wrap"><table class="tbl stack" id="opacity"></table></div>
+  </section>
+
+  <section class="doc" id="motion">
+    <div class="sh"><i>06</i><h2>움직임</h2><p>처음에는 줄이 가림막 뒤에서 올라오고, 스크롤하면 외곽선이 채워지고, 보이면 숫자가 오른다. 시간보다 스크롤이 모는 움직임이 많다.</p></div>
+    <div class="demos">
+      <div class="demo"><div class="view"><div class="rise" id="rise"><span>THROUGH</span></div></div><h4>가림막 올라오기</h4><code>rise 1.25s cubic-bezier(.16,.84,.24,1)</code><p>제 줄 높이(105%)만큼 아래에서 올라오고 넘치는 부분은 잘린다. 줄마다 110ms 늦게.</p><button class="btn" id="rise-go">다시</button></div>
+      <div class="demo"><div class="view"><div class="fill" id="fill">A TRAIL</div></div><h4>스크롤 채움</h4><code>color-mix(in srgb, red calc(var(--p)*100%), transparent)</code><p>--p가 0에서 1로 가면 외곽선 속이 찬다. 트랜지션 없이 스크롤 값에 그대로 붙는다.</p><input type="range" id="fill-p" min="0" max="1" step="0.01" value="0.4" aria-label="채움 정도"></div>
+      <div class="demo"><div class="view"><span class="num" id="cnt">0</span></div><h4>숫자 오르기</h4><code>1100ms, 1 - (1 - k)³</code><p>보이면 0에서 오른다. 소수 자리와 천 단위 쉼표를 지킨다.</p><button class="btn" id="cnt-go">다시</button></div>
+    </div>
+    <h3>시간과 곡선</h3>
+    <div class="wrap"><table class="tbl stack" id="m-table"></table></div>
+    <h3>움직임 줄이기</h3>
+    <div class="box rm">
+      <div><b>prefers-reduced-motion : reduce</b><p>모든 애니메이션과 트랜지션을 .01ms로 줄이고 드러나기를 끈다. 머리글자는 처음부터 보인다. 부드러운 스크롤도 끈다.</p></div>
+<pre>@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.01ms;
+    animation-iteration-count:1;
+    transition-duration:.01ms}
+  .rv,.rv.seen{opacity:1;transform:none}
+}</pre>
+    </div>
+  </section>
+
+  <section class="doc" id="responsive">
+    <div class="sh"><i>07</i><h2>화면 폭</h2><p>900px이 경계다. 그 아래에서는 화면 둘레에 빨간 테두리가 생기고 셀이 한 칸으로 접힌다. 테두리와 바닥 띠는 사파리 툴바 색을 위해 진짜 고정 요소로 그린다.</p></div>
+    <div class="resp">
+      <div class="wrap"><table class="tbl stack" id="m-resp"></table></div>
+      <div class="phone"><iframe src="components/Page/preview.html" title="폰 폭의 웹판" loading="lazy"></iframe></div>
+    </div>
+  </section>
+
+  <section class="doc" id="assets">
+    <div class="sh"><i>08</i><h2>에셋</h2><p>데이터, 인쇄용 경계 지도, 바탕 지형, 사진 열 장, 플라이오버. 경계 지도는 인쇄 잉크값으로 들어 있고 웹판이 색을 떼어 끼운다.</p></div>
+    <div class="assets">
+      <figure><div class="art"><img src="assets/boundary.svg" alt="경계 지도"></div><figcaption><a href="assets/boundary.svg">boundary.svg</a><span>78 x 120mm, 레이어 다섯</span></figcaption></figure>
+      <figure><div class="art"><img src="assets/basemap_web.jpg" alt="바탕 지형"></div><figcaption><a href="assets/basemap_web.jpg">basemap_web.jpg</a><span>OpenTopoMap, 1280px</span></figcaption></figure>
+      <figure><div class="art"><video src="assets/media/flyover.mp4" muted loop playsinline autoplay></video></div><figcaption><a href="assets/media/flyover.mp4">flyover.mp4</a><span>여는 면 바탕</span></figcaption></figure>
+    </div>
+    <h3>사진 열 장</h3>
+    <p class="note">사진 띠의 열 장(IMG_8828 / 8841 / 8888 / 8905 / 8920 / 8979 / 9025 / 9064 / 9081 / 9113)을 900px로 줄여 <code>assets/media/</code>에 넣었다. 그래프 썸네일과 확대 보기의 나머지 컷은 배포본에서 읽는다. 데이터는 <a href="assets/data.js">assets/data.js</a>(249컷, 능선 464점, 지도 두 선).</p>
+  </section>
+
+  <section class="doc" id="components">
+    <div class="sh"><i>09</i><h2>컴포넌트</h2><p>원본 마크업을 줄째로 잘라 왔다. 각 미리보기는 motion.js의 같은 mount()를 부르고, 없는 부분은 건너뛴다. 각 README에 쓰는 법이 있다.</p></div>
+    <div id="comps"></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const GH = 'https://github.com/studio-noe/noe-design-systems/blob/main/ep-archive-print/';
+const COMPS = [
+  ['Page', [['Page', 760, '웹판 한 장 전체. 스크롤하면 머리글자가 채워지고 바닥 능선이 찬다.'],
+    ['Cascade', 640, '여는 면. 여섯 줄 머리글자, 고정 머리, 섹션 점, 바닥 능선 막대.']]],
+  ['Cells', [['Grid', 620, '셀 격자, 번호표, 제목 올라오기, 큰 숫자.'],
+    ['Profile', 540, '고도 그래프. 위를 움직이고 점을 눌러 본다.'],
+    ['Strip', 820, '빨강 1도 사진 띠. 끌고 올리고 누른다.'],
+    ['TrackMap', 960, '경계 지도와 트랙, 컷 점, 지형 스위치.'],
+    ['Index', 780, '컷 수, 명세, 전체보기 링크, 크레딧.'],
+    ['Lightbox', 560, '확대 보기. 사진을 누른다.']]],
+];
+const SECS = [['overview', '개요'], ['color', '색'], ['type', '글자'], ['grid', '판'], ['shape', '모양과 효과'], ['space', '간격과 크기'], ['motion', '움직임'], ['responsive', '화면 폭'], ['assets', '에셋'], ['components', '컴포넌트']];
+const rows = (cols, list, f) => `<thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${list.map(f).join('')}</tbody>`;
+const chip = (v, label) => `<span class="chip"><i style="background:${v}"></i><code>${label}</code></span>`;
+const pad = n => String(n).padStart(2, '0');
+const td3 = x => `<tr><td class="name"><code>${x.name}</code></td><td><code>${x.value}</code></td><td class="use">${x.usage}</td></tr>`;
+
+fetch('tokens.json').then(r => r.json()).then(t => {
+  const nType = t.type.groups.reduce((n, g) => n + g.styles.length, 0);
+  $('m-ref').textContent = t.meta.ref;
+  $('m-count').textContent = `토큰 ${t.color.tokens.length + nType + t.spacing.tokens.length + t.radius.tokens.length + t.shadow.tokens.length + t.opacity.tokens.length + t.fluid.tokens.length}개, 컴포넌트 ${COMPS.flatMap(g => g[1]).length}개`;
+  $('base').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.color.tokens.filter(c => !/^(red|print-ink)$/.test(c.name)),
+    c => `<tr><td class="name">${chip(c.value, c.name)}</td><td><code>${c.value}</code></td><td class="use">${c.usage}</td></tr>`);
+  $('scale').innerHTML = t.type.groups.map(g => `<h3>${g.name}</h3><div class="scale">${g.styles.map(s => {
+    const clamp = (s.usage.match(/clamp\(.*\)/) || [''])[0], use = s.usage.replace(clamp, '').replace(/\s*\.\s*$/, '');
+    const red = g.family === 'display' || s.name === 'cell-head' || s.name === 'tag';
+    return `<div class="ts"><div><b>${s.name}</b><span class="mono">${s.fontSize} / ${s.lineHeight} / ${s.fontWeight}${s.letterSpacing ? ' / ' + s.letterSpacing : ''}</span>${clamp ? `<span class="mono">${clamp}</span>` : ''}</div>
+      <div class="sample"><p style="font-family:var(--font-${g.family});font-size:min(${s.fontSize}, 13vw);line-height:${s.lineHeight};font-weight:${s.fontWeight};letter-spacing:${s.letterSpacing || 'normal'}${red ? ';color:var(--red)' : ''}${g.family === 'display' && s.name !== 'cascade-kr' && s.name !== 'title' && s.name !== 'title-body' && s.name !== 'title-map' ? ';text-transform:uppercase' : ''}">${s.sample}</p><small>${use}</small></div></div>`; }).join('')}</div>`).join('');
+  const SH = {
+    'radius-none': '<i style="width:70%;height:50px;border:1px solid var(--red)"></i>',
+    'radius-dot': '<span style="display:flex;gap:14px;align-items:center"><i style="width:7px;height:7px;border:1px solid var(--red);border-radius:50%"></i><i style="width:10px;height:10px;background:var(--red);border-radius:50%"></i><i style="width:8px;height:8px;background:var(--red);border-radius:50%"></i></span>',
+    'radius-switch': '<i style="position:relative;width:36px;height:20px;border:1px solid var(--red);border-radius:10px;background:var(--red)"><i style="position:absolute;top:2px;left:18px;width:14px;height:14px;border-radius:50%;background:#fff"></i></i>',
+    'duotone': '<span style="position:relative;isolation:isolate;display:block;width:100%;height:100%"><img src="assets/media/IMG_9025.jpg" alt="" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.55) contrast(.78)"><i style="position:absolute;inset:0;background:var(--red);mix-blend-mode:screen"></i></span>',
+    'stroke': '<span style="font:400 44px/1 var(--font-display);color:transparent;-webkit-text-stroke:1.5px var(--red)">MTN</span>',
+  };
+  $('shapes').innerHTML = [...t.radius.tokens, ...t.shadow.tokens].map(x => `<figure><div class="sw">${SH[x.name] || ''}</div><b>${x.name}</b><code>${x.value}</code><p>${x.usage}</p></figure>`).join('');
+  $('spacing').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.spacing.tokens, td3);
+  $('fluid').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.fluid.tokens, td3);
+  $('opacity').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.opacity.tokens, td3);
+});
+
+/* ── 움직임 데모 ── */
+$('rise-go').onclick = () => { const r = $('rise'); r.classList.remove('go'); void r.offsetWidth; r.classList.add('go'); };
+$('rise').classList.add('go');
+const fp = $('fill-p'); const setP = () => $('fill').style.setProperty('--p', fp.value); fp.oninput = setP; setP();
+function count(el, to, dp) {      /* 원본 count()와 같은 식 */
+  const t0 = performance.now(), dur = 1100;
+  (function run(t) { const k = Math.min(1, (t - t0) / dur); el.textContent = (to * (1 - Math.pow(1 - k, 3))).toFixed(dp); if (k < 1) requestAnimationFrame(run); else el.textContent = to.toFixed(dp); })(t0);
+}
+$('cnt-go').onclick = () => count($('cnt'), 21.25, 2); count($('cnt'), 21.25, 2);
+const tr = (cols, list) => rows(cols, list, r => `<tr><td class="name">${r[0]}</td><td><code>${r[1]}</code></td><td>${r[2]}</td><td class="use">${r[3]}</td></tr>`);
+$('m-table').innerHTML = tr(['대상', '어디', '시간과 곡선', '설명'], [
+  ['머리글자 올라오기', '.cascade .cl .ln', '1.25s cubic-bezier(.16,.84,.24,1), 줄마다 110ms', '서체가 온 뒤 body.lit가 붙으면.'],
+  ['머리글자 채움', '--p', '스크롤 값 그대로', '데스크톱 줄당 화면 .045, 폰 .022. 한 줄은 그 1.6배 동안 찬다.'],
+  ['섹션 제목', '.ttl .ln', 'transform 1.5s, opacity .7s linear, 줄마다 150ms', '보이면.'],
+  ['드러나기', '.rv', 'opacity, transform 2.2s cubic-bezier(.17,.84,.26,1)', '26px 아래에서. d1 d2 d3은 .26s 씩 늦게.'],
+  ['숫자', '[data-cu]', '1100ms, 1 - (1 - k)³', '보이면 0에서 오른다.'],
+  ['트랙 그리기', '#track path', 'stroke-dashoffset 2.6s cubic-bezier(.3,.7,.2,1)', '지도가 25% 보이면. .9초 뒤 컷 점.'],
+  ['사진 띠', '.pcell img', 'filter .45s, transform .7s cubic-bezier(.2,.8,.2,1)', '빨강이 걷히고 1.06 확대.'],
+  ['그래프 읽기', '#cur, #read, #peep', 'opacity .2s / .25s', '위를 움직이는 동안.'],
+  ['섹션 점', '#nav a i', 'background, transform .25s', '지금 섹션 점이 1.5배로 찬다. 여는 면에서는 숨긴다(.4s).'],
+  ['확대 보기', '#lb', 'opacity .3s', '열 때 display 먼저, 닫힌 뒤 .32초에 display:none.'],
+  ['전체보기 링크', '#go', 'background, color .35s / 화살표 7px', '올리면 빨강 바탕.'],
+  ['지형 스위치', '#bmtog .sw', '.22s', '알맹이가 16px 옮긴다.'],
+]);
+$('m-resp').innerHTML = tr(['무엇', '어디', '900px 아래', '설명'], [
+  ['테두리', '#ceil, .frs', '14px 빨강', 'body와 고정 요소를 같은 폭만큼 들인다. 바닥 띠(#floor)는 폭 그대로.'],
+  ['셀', '.g2, .g2u', '한 칸', '세로 가운뎃줄을 지운다. 04 BODY는 제목과 본문 사이 괘선도 지운다.'],
+  ['본문', '.lede .cols', '한 단', 'body 15px.'],
+  ['섹션 점', '#nav', '숨김', ''],
+  ['외곽선', '.out', '1px', '1.5px에서.'],
+  ['머리', '#top', '위아래 10px, 워드마크 9px', '두 줄로 접히지 않게.'],
+  ['진행 막대', '#bar', '60px', '100px에서.'],
+  ['사진 띠', '.pcell', '54vh', '썸네일 92 x 118.'],
+  ['지도', '#map .hold', '100%', '460px에서.'],
+]);
+
+/* ── 컴포넌트 ── */
+$('comps').innerHTML = COMPS.map(([g, list]) => `<h3>${g}</h3>` + list.map(([n, h, d]) => `
+  <article class="comp" id="c-${n}"><header><div><h4>${n}</h4><p>${d}</p></div>
+    <nav><a href="components/${n}/preview.html">미리보기 열기</a><a href="${GH}components/${n}/README.md">README</a></nav></header>
+    <div class="canvas"><iframe src="components/${n}/preview.html" style="height:${h}px" data-h="${h}" title="${n}" loading="lazy"></iframe></div></article>`).join('')).join('');
+/* 미리보기 높이는 PC 기준이라 폰에서 접히면 넘친다. 불러온 뒤 한 번만 내용 높이에 맞춘다(Page와 Cascade는 화면 높이를 따라서 계속 따라가면 끝없이 커진다) */
+const FIXED = new Set(['Page', 'Cascade']);
+const fit = f => { const d = f.contentDocument; if (!d) return; d.fonts.ready.then(() => { f.style.height = Math.max(+f.dataset.h, d.documentElement.scrollHeight) + 'px'; }); };
+const frames = document.querySelectorAll('.canvas iframe');
+frames.forEach(f => f.addEventListener('load', () => { if (!FIXED.has(f.title)) fit(f); }));
+let rw = innerWidth; addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth;
+  frames.forEach(f => { if (!FIXED.has(f.title)) { f.style.height = f.dataset.h + 'px'; fit(f); } }); });
+
+/* ── 목차 ── */
+const toc = $('toc');
+toc.innerHTML = SECS.map(([id, ko], i) => `<li><a href="#${id}"><i>${pad(i)}</i>${ko}</a></li>`).join('') +
+  `<li class="sub">${COMPS.flatMap(g => g[1]).map(([n]) => `<a href="#c-${n}">${n}</a>`).join('')}</li>`;
+const watch = (targets, links, onMark) => { const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+  links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); onMark?.(links.find(a => a.hash === '#' + e.target.id)); }),
+  { rootMargin: '-30% 0px -65% 0px' }); targets.forEach(t => io.observe(t)); };
+watch(document.querySelectorAll('section.doc'), [...toc.querySelectorAll(':scope > li > a')],
+  a => { if (a && innerWidth < 1024) toc.scrollTo({ left: a.offsetLeft - toc.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); });
+watch(document.querySelectorAll('.comp'), [...toc.querySelectorAll('.sub a')]);
+</script>
+</body>
+</html>

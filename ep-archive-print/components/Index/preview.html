@@ -1,0 +1,49 @@
+<!-- @dsCard group="Cells" height=780 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK&family=DM+Mono:wght@500&family=Gasoek+One&family=Gothic+A1:wght@400;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Index</title></head>
+<body class="ep-print">
+<section id="s4">
+  <div class="grid g2">
+    <div class="cell">
+      <span class="tag">07 / INDEX</span>
+      <div class="cnt rv"><span class="n"><span data-cu="249">0</span></span><span class="hd">CUTS</span></div>
+      <div class="mono" id="cutline" style="letter-spacing:.1em"></div>
+      <div id="spec" class="rv d1"></div>
+    </div>
+    <div class="cell rv d1">
+      <span class="tag">08 / ONLINE</span>
+      <a id="go" href="https://studio-noe.github.io/ep_mt_archive/archive.html">
+        <div class="k">INTERACTIVE ARCHIVE</div>
+        <div class="t">249컷 전체보기</div>
+        <div class="a">&rarr;</div>
+      </a>
+      <div class="body guide" style="margin-top:22px">
+        <p><b>화면 아래에는 코스 전체의 고도 그래프가 놓여 있다.</b> 그래프를 드래그하면 해당 지점에서 촬영한 사진과 영상이 나타난다. 심박이 높았던 구간일수록 화면의 흔들림도 커지도록 했다.</p>
+        <p>카메라 사용을 허용하면 손동작으로도 사진을 넘길 수 있다. 카메라 앞에 손바닥을 펴고 달리듯 위아래로 움직이면 사진이 한 컷씩 넘어간다. 내가 달리며 마주한 풍경을 화면 너머에서도 달리는 몸으로 경험할 수 있기를 바랐다.</p>
+        <p class="note">* 손동작 인식에 사용되는 카메라 영상은 기기 내부에서 처리되며 외부로 전송되지 않는다.<br>
+        인쇄물에 담은 사진은 249컷 가운데 열 장이다. 나머지는 전체 기록에 있다.</p>
+      </div>
+    </div>
+  </div>
+  <div id="cr">
+    <span>행정구역 경계 : 통계청, 2018년 자료</span>
+    <span>바탕 지도 : &copy; OpenTopoMap</span>
+    <span>지도 데이터 : &copy; OpenStreetMap contributors</span>
+    <span>지형 데이터 : SRTM</span>
+  </div>
+</section>
+<script src="../../assets/data.js"></script>
+<script src="../../motion.js"></script>
+<script>
+/* 07 INDEX와 08 ONLINE, 크레딧.
+   사진 열 장과 플라이오버만 assets에 있고, 나머지 컷은 배포본(studio-noe.github.io/ep_mt_archive/web/)에서 읽는다 */
+const LOCAL = new Set(['IMG_8828', 'IMG_8841', 'IMG_8888', 'IMG_8905', 'IMG_8920', 'IMG_8979', 'IMG_9025', 'IMG_9064', 'IMG_9081', 'IMG_9113']);
+const media = p => (LOCAL.has(p.n) ? '../../assets/media/' : 'https://studio-noe.github.io/ep_mt_archive/web/') + p.n + (p.t === 'v' ? '.mp4' : '.jpg');
+const api = EPPRINT.mount({ D: window.D, media, boundary: '../../assets/boundary.svg' });
+</script>
+</body>
+</html>

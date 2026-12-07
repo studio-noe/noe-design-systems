@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Broadsheet 디자인 시스템</title>
+<link rel="icon" href="assets/Logos/icon-32.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root{--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--side:248px}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:24px}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:1.5;
+    word-break:keep-all;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+  a{color:inherit}
+  code,.mono{font-family:var(--mono);font-size:.86em}
+  :focus-visible{outline:2px solid #000;outline-offset:2px}
+
+  .side{position:fixed;inset:0 auto 0 0;width:var(--side);border-right:2px solid #000;background:var(--paper);padding:28px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:24px}
+  .side .home{font-size:12px;font-weight:600;color:var(--dim);text-decoration:none;letter-spacing:.02em}
+  .side .home:hover{color:#000}
+  .side .id{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #000}
+  .side .id img{width:32px;height:32px}
+  .side .id b{font-weight:800;font-size:15px;display:block;letter-spacing:-.01em}
+  .side .id span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .toc{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+  .toc a{display:flex;gap:10px;padding:7px 4px;font-size:14px;font-weight:600;text-decoration:none;color:var(--dim);border-bottom:1px solid var(--hair)}
+  .toc a i{font-style:normal;font-size:11px;width:18px;padding-top:2px;letter-spacing:.04em}
+  .toc a:hover{color:#000}
+  .toc a.on{background:var(--acc);color:#000}
+  .toc .sub a{padding:4px 4px 4px 32px;font-size:12.5px;font-weight:500;border-bottom:0}
+  .toc .sub a.on{background:none;color:#000;font-weight:800}
+
+  main{margin-left:var(--side);padding:0 56px 120px;max-width:calc(var(--side) + 1080px)}
+  section.doc{padding-top:72px}
+  .sh{display:grid;grid-template-columns:52px 1fr;gap:0 8px;border-top:2px solid #000;padding-top:14px;margin-bottom:28px}
+  .sh i{font-style:normal;font-size:12px;letter-spacing:.1em;padding-top:9px;color:var(--dim)}
+  .sh h2{margin:0;font-weight:800;font-size:30px;letter-spacing:-.035em}
+  .sh p{grid-column:2;margin:8px 0 0;color:#333;line-height:1.65;max-width:64ch}
+  h3{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:44px 0 12px;color:var(--dim);padding-bottom:8px;border-bottom:1px solid #000}
+  .sh + h3{margin-top:0}
+  .note{margin:0;font-size:13.5px;color:#333;line-height:1.65}
+  .lead-note{border-left:3px solid var(--acc);padding:2px 0 2px 16px;margin:16px 0 0;font-size:13.5px;color:#333;max-width:74ch}
+  .lead-note.warn{border-left-color:#000}
+
+  .hero{padding-top:0}
+  .cover{margin:0 -56px;overflow:hidden;border-bottom:2px solid #000}
+  .cover iframe{display:block;width:100%;height:560px;border:0}
+  .hero .eyebrow{font-size:11px;letter-spacing:.16em;color:var(--dim);margin-top:40px;padding-bottom:10px;border-bottom:2px solid #000;text-transform:uppercase}
+  .hero h1{font-weight:800;font-size:clamp(48px,8vw,104px);line-height:.86;letter-spacing:-.045em;margin:22px 0 18px}
+  .hero h1 em{font-style:normal;background:var(--acc);padding:0 .06em}
+  .hero .lede{font-size:clamp(15px,1.8vw,19px);font-weight:500;letter-spacing:-.01em;line-height:1.6;max-width:52ch;margin:0}
+  .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:34px 0 0;border-top:1px solid #000;border-bottom:1px solid #000}
+  .meta div{padding:16px 16px 18px 0;border-right:1px solid var(--hair);min-width:0}
+  .meta div+div{padding-left:16px}
+  .meta div:last-child{border-right:0}
+  .meta dt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+  .meta dd{margin:0;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+  .start{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 44px;margin-top:34px}
+  .col h4{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.04em;padding-bottom:8px;border-bottom:1px solid #000}
+  pre{margin:0;background:#fafafa;color:#000;border:1px solid var(--hair);padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.7}
+  .files{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+  .files li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--hair);font-size:14px}
+  .files li:last-child{border-bottom:1px solid #000}
+  .files li a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--acc)}
+  .files li a:hover{background:var(--acc)}
+  .files li span{color:var(--dim);font-size:13px;text-align:right}
+  .rules{counter-reset:r;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid #000;border-bottom:1px solid #000}
+  .rules li{padding:20px 20px 22px 0;counter-increment:r;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .rules li:nth-child(3n){border-right:0}
+  .rules li:nth-child(3n+2),.rules li:nth-child(3n){padding-left:20px}
+  .rules li:nth-last-child(-n+3){border-bottom:0}
+  .rules li::before{content:counter(r,decimal-leading-zero);font-size:11px;letter-spacing:.1em;color:var(--dim);display:block;margin-bottom:10px}
+  .rules b{display:block;font-weight:800;font-size:17px;letter-spacing:-.02em;margin-bottom:6px}
+  .rules span{font-size:13.5px;line-height:1.6;color:#333}
+  .warn-list{margin:0;padding:0;list-style:none;border-top:1px solid #000}
+  .warn-list li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:13.5px;line-height:1.6}
+  .warn-list li:last-child{border-bottom:1px solid #000}
+  .warn-list li em{font-style:normal;font-size:10px;letter-spacing:.12em;color:var(--dim);padding-top:3px}
+
+  .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+  .tbl th{text-align:left;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:0 14px 8px 0;border-bottom:1px solid #000;white-space:nowrap}
+  .tbl td{padding:11px 14px 11px 0;border-bottom:1px solid var(--hair);vertical-align:top;line-height:1.55}
+  .tbl tbody tr:last-child td{border-bottom:1px solid #000}
+  .tbl .name{font-weight:800;white-space:nowrap}
+  .tbl .use{color:#333}
+  .wrap{overflow-x:auto}
+  .chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .chip i{width:22px;height:22px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);flex:none}
+
+  /* 색 */
+  .base5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #000;border-bottom:1px solid #000}
+  .base5 div{padding:0 16px 16px 0;border-right:1px solid var(--hair);min-width:0}
+  .base5 div+div{padding-left:16px}
+  .base5 div:last-child{border-right:0}
+  .base5 i{display:block;height:92px;margin:16px 0 12px;box-shadow:inset 0 0 0 1px var(--hair)}
+  .base5 b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .base5 code{color:var(--dim)}
+  .base5 p{margin:6px 0 0;font-size:12.5px;color:#333;line-height:1.55}
+  .contrast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #000;border-bottom:1px solid #000}
+  .contrast div{padding:18px 16px 18px 0;border-right:1px solid var(--hair);min-width:0}
+  .contrast div+div{padding-left:16px}
+  .contrast div:last-child{border-right:0}
+  .contrast .s{display:inline-block;font-size:28px;font-weight:800;letter-spacing:-.035em;line-height:1.1;padding:0 6px}
+  .contrast b{display:block;margin-top:10px;font-size:24px;font-weight:700;letter-spacing:-.035em}
+  .contrast span{display:block;font-size:12.5px;color:var(--dim)}
+
+  /* 글자 */
+  .fams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+  .fams div{border-top:1px solid #000;padding-top:16px}
+  .fams b{display:block;font-size:56px;line-height:1;margin-bottom:12px;letter-spacing:-.035em}
+  .fams code{color:var(--dim);font-size:11.5px;overflow-wrap:anywhere}
+  .fams p{margin:8px 0 0;font-size:13.5px;color:#333}
+  .scale .ts{display:grid;grid-template-columns:220px minmax(0,1fr);border-bottom:1px solid var(--hair)}
+  .scale .ts:last-child{border-bottom:1px solid #000}
+  .scale .ts > div:first-child{padding:14px 16px 14px 0;font-size:13px;line-height:1.6}
+  .scale .ts b{display:block;font-size:14px;font-weight:800}
+  .scale .ts .mono{color:var(--dim);font-size:11px;display:block}
+  .scale .sample{padding:14px 0;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+  .scale .sample p{margin:0;overflow-wrap:anywhere}
+  .scale .sample p em{font-style:normal;background:var(--acc);padding:0 .06em}
+  .scale .sample p mark{background:var(--acc);color:#000;padding:0 .12em}
+  .scale .sample p s{text-decoration:none;font-size:.45em;font-weight:500;letter-spacing:0;margin-left:.15em}
+  .scale .sample p span{color:var(--dim);font-weight:400}
+  .scale .sample p b{background:var(--acc);padding:2px 7px}
+  .scale .sample p u{text-decoration:none;font-weight:800;margin-right:5px}
+  .scale .sample small{font-size:12.5px;color:var(--dim);line-height:1.5}
+
+  /* 선 */
+  .lines .row{display:grid;grid-template-columns:140px 240px minmax(0,1fr);gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--hair)}
+  .lines .row:last-child{border-bottom:1px solid #000}
+  .lines .row b{font-size:14px;font-weight:800}
+  .lines .row i{display:block}
+  .lines .row span{font-size:13.5px;color:#333;line-height:1.55}
+  .anatomy{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 44px;align-items:start}
+  .anatomy .stage{border-top:1px solid #000;padding-top:16px}
+  .anatomy ol{margin:0;padding:0;list-style:none;counter-reset:a;border-top:1px solid #000}
+  .anatomy li{counter-increment:a;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:13.5px;line-height:1.55;color:#333}
+  .anatomy li::before{content:counter(a);display:inline-grid;place-items:center;width:20px;height:20px;background:#000;color:#fff;font-size:11px;font-weight:700}
+
+  /* 노랑 */
+  .uses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #000;border-bottom:1px solid #000}
+  .uses div{padding:18px 16px 20px 0;border-right:1px solid var(--hair);min-width:0}
+  .uses div+div{padding-left:16px}
+  .uses div:last-child{border-right:0}
+  .uses .v{height:56px;display:flex;align-items:center;margin-bottom:12px}
+  .uses b{display:block;font-size:14px;font-weight:800}
+  .uses span{font-size:12.5px;color:#333;line-height:1.55;display:block;margin-top:4px}
+  .ox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+  .ox > div{border-top:2px solid #000;padding-top:12px}
+  .ox h4{margin:0 0 16px;font-size:13px;font-weight:800;letter-spacing:.04em}
+  .ox p{margin:0 0 12px}
+  .ox .cap{font-size:12.5px;color:var(--dim);margin-top:14px}
+
+  /* 움직임 */
+  .btn{font:inherit;font-size:12px;font-weight:700;letter-spacing:.02em;padding:7px 16px;border:1px solid #000;background:none;color:#000;cursor:pointer}
+  .btn:hover{background:var(--acc)}
+  .demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+  .demo{border-top:1px solid #000;padding-top:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .demo h4{margin:0;font-size:15px;font-weight:800}
+  .demo code{color:var(--dim);font-size:11.5px}
+  .demo p{margin:0;font-size:13.5px;color:#333;line-height:1.6}
+  .demo .view{border:1px solid var(--hair);background:#fff;overflow:hidden}
+  .demo .view iframe{width:100%;height:240px;border:0;display:block}
+  .demo .btn{align-self:flex-start}
+  .rm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px;align-items:start;border-top:1px solid #000;padding-top:14px}
+  .rm b{font-family:var(--mono);font-size:13px}
+  .rm p{margin:8px 0 0;font-size:13.5px;color:#333;line-height:1.6}
+
+  /* 화면 폭 */
+  .resp{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:0 32px;align-items:start}
+  .phone{border:2px solid #000;height:560px;background:#fff}
+  .phone iframe{width:100%;height:100%;border:0;display:block}
+  .phone + p{font-size:12px;color:var(--dim);margin:8px 0 0}
+
+  /* 에셋 */
+  .assets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+  .assets figure{margin:0 0 28px;border-top:1px solid #000;min-width:0}
+  .assets .art{height:150px;display:grid;place-items:center;padding:18px;background:#fafafa;border-bottom:1px solid var(--hair);overflow:hidden}
+  .assets .art img{max-height:100%;max-width:100%;display:block}
+  .assets figcaption{padding:10px 0;font-size:13px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .assets figcaption a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--acc)}
+  .assets figcaption span{color:var(--dim)}
+
+  /* 컴포넌트 */
+  .comp{border-top:2px solid #000;margin-bottom:40px}
+  .comp header{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px;padding:14px 0 16px}
+  .comp header div{flex:1 1 320px}
+  .comp h4{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:-.025em}
+  .comp header p{margin:0;font-size:13.5px;line-height:1.6;color:#333}
+  .comp nav{display:flex;border:1px solid #000}
+  .comp nav a{font-size:12px;font-weight:700;letter-spacing:.02em;padding:7px 14px;text-decoration:none;white-space:nowrap}
+  .comp nav a+a{border-left:1px solid #000}
+  .comp nav a:hover{background:var(--acc)}
+  .canvas{border:1px solid var(--hair);background:#fff;overflow:hidden}
+  .canvas iframe{display:block;width:100%;border:0}
+
+  @media (max-width:1023px){
+    .side{inset:auto;position:sticky;top:0;width:auto;height:auto;flex-direction:row;align-items:center;gap:14px;padding:10px 16px;border-right:0;border-bottom:2px solid #000;z-index:5;overflow:visible}
+    .side .home,.side .toc .sub,.side .id span{display:none}
+    .side .id{padding:0;border:0}
+    .side .id img{width:26px;height:26px}
+    .side .id b{font-size:14px;white-space:nowrap}
+    .toc{flex-direction:row;overflow-x:auto;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+    .toc a{white-space:nowrap;padding:6px 10px;font-size:13px;border-bottom:0}
+    .toc a i{display:none}
+    html{scroll-padding-top:64px}
+    main{margin-left:0;padding:0 20px 80px}
+    .cover{margin:0 -20px}
+  }
+  @media (max-width:760px){
+    section.doc{padding-top:56px}
+    .sh{grid-template-columns:36px 1fr}
+    .sh h2{font-size:24px}
+    .meta,.contrast{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .meta div:nth-child(3),.contrast div:nth-child(3){padding-left:0}
+    .meta div:nth-child(2n),.contrast div:nth-child(2n){border-right:0}
+    .meta div:nth-child(-n+2),.contrast div:nth-child(-n+2){border-bottom:1px solid var(--hair)}
+    .start,.fams,.anatomy,.ox,.demos,.rm,.resp,.assets{grid-template-columns:minmax(0,1fr)}
+    .start .col+.col,.fams div+div,.ox div+div,.demo+.demo{margin-top:28px}
+    .rules{grid-template-columns:minmax(0,1fr)}
+    .rules li{padding:16px 0!important;border-right:0}
+    .rules li:nth-last-child(-n+3){border-bottom:1px solid var(--hair)}
+    .rules li:last-child{border-bottom:0}
+    .base5,.uses{grid-template-columns:minmax(0,1fr)}
+    .base5 div,.uses div{padding:0 0 14px!important;border-right:0;border-bottom:1px solid var(--hair)}
+    .base5 div:last-child,.uses div:last-child{border-bottom:0}
+    .base5 i{height:56px}
+    .fams b{font-size:40px}
+    .lines .row{grid-template-columns:minmax(0,1fr);gap:8px}
+    .scale .ts{grid-template-columns:minmax(0,1fr)}
+    .scale .ts > div:first-child{padding-bottom:0}
+    .phone{max-width:280px;margin:0 auto}
+    .warn-list li{grid-template-columns:minmax(0,1fr);gap:2px}
+    .tbl.stack thead{display:none}
+    .tbl.stack,.tbl.stack tbody,.tbl.stack tr,.tbl.stack td{display:block}
+    .tbl.stack tr{border-bottom:1px solid var(--hair);padding:10px 0}
+    .tbl.stack tbody tr:last-child{border-bottom:1px solid #000}
+    .tbl.stack td,.tbl.stack tbody tr:last-child td{border:0;padding:2px 0}
+  }
+</style>
+</head>
+<body>
+<aside class="side">
+  <a class="home" href="../">&larr; 디자인 시스템 목록</a>
+  <div class="id"><img src="assets/Logos/icon-180.png" alt=""><div><b>Broadsheet</b><span>v1 / JTR + G-LAB</span></div></div>
+  <ul class="toc" id="toc"></ul>
+</aside>
+
+<main>
+  <section class="doc hero" id="overview">
+    <div class="cover"><iframe src="components/Masthead/preview.html" title="마스트헤드 미리보기" tabindex="-1" data-h="420" id="cover"></iframe></div>
+    <div class="eyebrow">Design system / Broadsheet</div>
+    <h1>Broad<em>sheet</em></h1>
+    <p class="lede">신문 조판이다. 카드도 그림자도 둥근 모서리도 없다. 구조는 상자가 아니라 선이 만들고, 색은 흑백에 노란 형광펜 하나, 서체는 Pretendard 하나다. 숫자가 빽빽할수록 강해지는 경기 결과지와 시간표의 언어다.</p>
+    <dl class="meta">
+      <div><dt>원본</dt><dd><a href="https://github.com/studio-noe/jtr-40j-course">jtr-40j-course</a><br><a href="https://github.com/studio-noe/g-lab-v2">g-lab-v2</a></dd></div>
+      <div><dt>기준</dt><dd class="mono" id="m-ref"></dd></div>
+      <div><dt>글꼴</dt><dd>Pretendard + LINE Seed JP(워드마크)</dd></div>
+      <div><dt>구성</dt><dd id="m-count"></dd></div>
+    </dl>
+    <div class="start">
+      <div class="col">
+        <h4>쓰는 법</h4>
+<pre>&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;link rel="stylesheet" href="components/bundle.css"&gt;
+&lt;script src="motion.js"&gt;&lt;/script&gt;
+
+&lt;body class="jtr"&gt;   &lt;!-- 또는 class="glab" --&gt;
+  &lt;div class="wrap"&gt;
+    &lt;header class="mast"&gt;...&lt;/header&gt;
+  &lt;/div&gt;</pre>
+        <p class="note" style="margin-top:12px">두 페이지는 같은 클래스 이름을 쓰지만 값이 조금씩 다르다. 그래서 bundle.css는 원본 둘을 각자 그대로 담고, body 클래스로 어느 쪽을 쓸지 고른다. 움직임과 그림은 <code>motion.js</code>의 <code>BS</code>가 맡는다.</p>
+      </div>
+      <div class="col">
+        <h4>파일</h4>
+        <ul class="files">
+          <li><a href="https://github.com/studio-noe/noe-design-systems/blob/main/broadsheet/README.md">README.md</a><span>원칙, 선, 노랑, 원본에서 확인할 점</span></li>
+          <li><a href="tokens.json">tokens.json</a><span>토큰 원본</span></li>
+          <li><a href="tokens.css">tokens.css</a><span>CSS 변수</span></li>
+          <li><a href="components/bundle.css">components/bundle.css</a><span>.jtr과 .glab 두 벌</span></li>
+          <li><a href="motion.js">motion.js</a><span>탭, 시트, 아코디언, 달력, 환산표, 지도, 공유 이미지</span></li>
+          <li><a href="https://github.com/studio-noe/g-lab-v2/blob/main/DESIGN.md">g-lab-v2/DESIGN.md</a><span>이 시스템의 뼈대가 된 기준 문서</span></li>
+          <li><a href="https://studio-noe.github.io/jtr-40j-course/">JTR 40J 코스 페이지</a><span>실제 화면</span></li>
+        </ul>
+      </div>
+    </div>
+    <h3>원칙</h3>
+    <ol class="rules">
+      <li><b>상자 대신 선</b><span>카드도 그림자도 쓰지 않는다. 구역을 나눌 때는 위아래로 선을 긋는다. 선은 세 단계뿐이다.</span></li>
+      <li><b>반경 0</b><span>모서리는 전부 각지게 둔다. 스크롤 막대 손잡이까지 둥글리지 않는다.</span></li>
+      <li><b>노랑은 형광펜</b><span>검은 글자 뒤에 까는 채움이다. 글자색으로는 쓰지 않는다. 흰 바탕 위 노란 글자는 1.55:1이다.</span></li>
+      <li><b>크면 조이고 작으면 벌린다</b><span>큰 제목은 자간 -.045em로 밀도를, 작은 라벨은 .16em로 여백을 만든다.</span></li>
+      <li><b>숫자는 고정폭</b><span>본문 전체에 tnum. 표의 세로줄이 맞는다. 단위는 본문보다 작게 붙인다.</span></li>
+      <li><b>표는 접지 않는다</b><span>좁은 화면에서도 표는 700px 그대로 두고 가로로 스크롤한다. 한 조만 볼 때만 표를 세운다.</span></li>
+    </ol>
+    <h3>원본에서 확인할 점 (고치지 않고 그대로 옮겼다)</h3>
+    <ul class="warn-list" id="warns"></ul>
+    <h3>기준 문서와 실제가 다른 곳</h3>
+    <p class="note" style="margin-bottom:14px">g-lab-v2의 DESIGN.md를 뼈대로 삼고 실제 두 페이지의 값과 맞춰 봤다. 어긋나는 곳은 실제 값을 따랐다.</p>
+    <div class="wrap"><table class="tbl stack" id="drift"></table></div>
+  </section>
+
+  <section class="doc" id="color">
+    <div class="sh"><i>01</i><h2>색</h2><p>순흑과 순백, 회색 둘, 노랑 하나. 인쇄물을 흉내 내는 조판이라 순흑과 순백은 일부러 고른 것이다. 다크 모드는 없다. 종이는 한 장뿐이다.</p></div>
+    <h3>기본 다섯</h3>
+    <div class="base5" id="base5"></div>
+    <h3>대비</h3>
+    <div class="contrast">
+      <div><span class="s" style="background:var(--acc)">18주차</span><b>13.51:1</b><span>노랑 위 검정. 형광펜</span></div>
+      <div><span class="s" style="background:var(--acc-soft)">일요일</span><b>17.59:1</b><span>옅은 노랑 위 검정</span></div>
+      <div><span class="s" style="color:var(--dim);padding-left:0">TOTAL</span><b>4.54:1</b><span>흰 바탕 위 dim. 글자로 쓸 수 있는 가장 옅은 회색</span></div>
+      <div><span class="s" style="color:var(--acc);padding-left:0">18주차</span><b>1.55:1</b><span>흰 바탕 위 노란 글자. 읽히지 않아서 금지</span></div>
+    </div>
+    <h3>나머지 회색과 바깥 색</h3>
+    <p class="note" style="margin-bottom:12px">기준 문서는 회색을 두 단계로만 쓴다고 하지만 실제로는 선 안쪽의 지면, 눈금, 지난 날짜에 옅은 회색이 열 개 넘게 있다. 흑백과 노랑 밖의 색도 셋 있다(테이퍼 초록, 카카오 노랑, 빨강).</p>
+    <div class="wrap"><table class="tbl stack" id="others"></table></div>
+  </section>
+
+  <section class="doc" id="type">
+    <div class="sh"><i>02</i><h2>글자</h2><p>Pretendard Variable 하나로 거의 다 쓴다. 숫자는 전역 tnum이라 표의 세로줄이 맞는다. 크기는 1440 폭에서 잡히는 값이고, 실제로는 옆의 clamp()로 쓴다.</p></div>
+    <h3>서체</h3>
+    <div class="fams">
+      <div><b style="font-family:var(--font-sans);font-weight:800">40.5 km 고도</b><code>var(--font-sans) : "Pretendard Variable",Pretendard,"Helvetica Neue",Arial,sans-serif</code><p>본문, 표, 라벨, 숫자 전부. 200 ~ 800을 쓴다.</p></div>
+      <div><b style="font-family:var(--font-wordmark);font-weight:700;letter-spacing:-.03em">G&#xFF65;LAB</b><code>var(--font-wordmark) : "LINE Seed JP",...</code><p>G-LAB 워드마크에만. 기준 문서의 단일 서체 원칙에서 벗어난 유일한 곳이다.</p></div>
+    </div>
+    <div class="scale" id="scale"></div>
+  </section>
+
+  <section class="doc" id="lines">
+    <div class="sh"><i>03</i><h2>선</h2><p>이 디자인의 전부다. 위계는 선의 굵기와 색 세 단계로만 만든다. 표의 마지막 행만 1px 검정으로 닫아서 합계라는 신호를 준다.</p></div>
+    <h3>세 단계와 노란 선</h3>
+    <div class="lines">
+      <div class="row"><b>2px 검정</b><i style="height:2px;background:#000"></i><span>최상위 경계. 아이브라우 아래, 탭 줄 아래, 푸터 위, 이번 주 블록 아래, 시트 가장자리.</span></div>
+      <div class="row"><b>1px 검정</b><i style="height:1px;background:#000"></i><span>섹션 머리 아래, 표 머리 아래, 표의 마지막 행, 요약 수치 위아래, 뷰 토글 테두리.</span></div>
+      <div class="row"><b>1px hair</b><i style="height:1px;background:var(--hair)"></i><span>표의 행 사이, 칸 사이 세로선, 목록 행. 가장 약한 구분.</span></div>
+      <div class="row"><b>4px 노랑</b><i style="height:4px;background:var(--acc)"></i><span>고른 탭 밑줄. 진행 막대와 밀도 막대도 같은 4px다.</span></div>
+      <div class="row"><b>2px 노랑</b><i style="height:2px;background:var(--acc)"></i><span>링크 밑줄. hover에 통째로 노랑으로 채운다.</span></div>
+      <div class="row"><b>3px 노랑 세로</b><i style="height:28px;width:3px;background:var(--acc)"></i><span>주석 왼쪽 선. 경고 주석은 같은 자리를 검정으로.</span></div>
+    </div>
+    <h3>한 지면에서</h3>
+    <div class="anatomy">
+      <div class="stage"><iframe src="components/SectionHead/preview.html" title="섹션 머리" data-h="330" class="fitme" style="width:100%;height:330px;border:0;display:block" loading="lazy"></iframe></div>
+      <ol>
+        <li>아이브라우 아래 2px 검정이 지면의 머리를 끊는다.</li>
+        <li>섹션 머리는 제목, 오른쪽 라벨, 아래 1px 검정 한 줄이다. 섹션 사이는 58px.</li>
+        <li>요약 수치는 위아래 1px 검정 사이에 칸을 두고 칸 사이만 hair.</li>
+        <li>표는 머리 아래 1px 검정, 행 사이 hair, 마지막 행 1px 검정.</li>
+        <li>푸터 위 2px 검정이 지면을 닫는다.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="doc" id="yellow">
+    <div class="sh"><i>04</i><h2>노랑 쓰는 법</h2><p>노랑은 절대 글자색이 아니다. 늘 검은 글자 뒤에 깔린다. 용법은 다섯뿐이고 그 밖으로 나가지 않는다. 미학이 아니라 대비라는 물리 때문이다.</p></div>
+    <h3>다섯 용법</h3>
+    <div class="uses">
+      <div><div class="v"><span style="font-size:34px;font-weight:800;letter-spacing:-.045em">JTR <em style="font-style:normal;background:var(--acc);padding:0 .06em">40J</em></span></div><b>형광펜</b><span>제목 한 단어, 블록 제목의 요일, 사슬의 보급소, 요약 수치 하나.</span></div>
+      <div><div class="v"><span style="font-size:14px;font-weight:600;border-bottom:2px solid var(--acc);padding-bottom:3px">구글 지도에서 코스 보기 &rarr;</span></div><b>밑줄</b><span>링크 2px, 고른 탭 4px. hover에 통째로 채움.</span></div>
+      <div><div class="v"><span style="display:flex;border:1px solid #000;font-size:12px;font-weight:700"><span style="padding:7px 14px;background:var(--acc)">실측</span><span style="padding:7px 14px;border-left:1px solid #000;color:var(--dim)">GPX</span></span></div><b>채움</b><span>눌린 토글, 고른 조 행, 이번 주 배지, 내 조 행(옅은 노랑).</span></div>
+      <div><div class="v"><span style="border-left:3px solid var(--acc);padding:2px 0 2px 12px;font-size:13px;color:#333"><b style="color:#000">컷오프는 출발 기준</b></span></div><b>왼쪽 선</b><span>주석. 경고는 검정.</span></div>
+      <div><div class="v" style="align-items:flex-end"><svg viewBox="0 0 120 50" width="100%" height="50" preserveAspectRatio="none"><path d="M0 50 L0 40 L20 30 L35 12 L55 26 L75 8 L95 30 L120 36 L120 50 Z" fill="var(--acc)"/><path d="M0 40 L20 30 L35 12 L55 26 L75 8 L95 30 L120 36" fill="none" stroke="#000" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div><b>그래프 면</b><span>고도 프로파일 아래 면, 밀도 막대, 진행 막대, 지도 위 선.</span></div>
+    </div>
+    <h3>이렇게, 이렇게 하지 않는다</h3>
+    <div class="ox">
+      <div><h4>O</h4>
+        <p><span style="background:var(--acc);padding:2px 7px;font-size:26px;font-weight:800;letter-spacing:-.035em">12주차</span></p>
+        <p><span style="background:var(--acc-soft);padding:4px 7px;font-size:15px;font-weight:700">일요일 장거리</span></p>
+        <p class="cap">검정 글자 뒤 바탕으로만. 옅은 쪽(acc-soft)은 같은 노랑을 묽힌 것이지 다른 노랑이 아니다.</p></div>
+      <div><h4>X</h4>
+        <p><span style="font-size:26px;font-weight:800;letter-spacing:-.035em;color:var(--acc)">12주차</span></p>
+        <p><span style="display:block;height:34px;width:190px;border-radius:17px;background:linear-gradient(90deg,#ffc800,#ff6b00)"></span></p>
+        <p class="cap">노란 글자, 그라디언트, 둥근 모서리. 셋 다 쓰지 않는다. G-LAB 공유 카드(og.png)는 노란 글자와 둥근 막대를 쓴다. 에셋에서 볼 수 있다.</p></div>
+    </div>
+  </section>
+
+  <section class="doc" id="space">
+    <div class="sh"><i>05</i><h2>간격과 크기</h2><p>표 안은 좁게, 섹션 사이는 크게 벌린다. 신문 지면처럼 덩어리가 먼저 나뉘고 그 안에서 줄이 읽힌다. 모서리는 0, 그림자도 0이다.</p></div>
+    <h3>고정</h3>
+    <div class="wrap"><table class="tbl stack" id="spacing"></table></div>
+    <h3>Fluid</h3>
+    <div class="wrap"><table class="tbl stack" id="fluid"></table></div>
+    <h3>모서리, 그림자, 투명도</h3>
+    <div class="wrap"><table class="tbl stack" id="shape"></table></div>
+  </section>
+
+  <section class="doc" id="motion">
+    <div class="sh"><i>06</i><h2>움직임</h2><p>JTR은 움직임이 0이다. hover는 배경이 노랗게 차고, 포커스는 2px 검은 외곽선이 붙는다. G-LAB은 덮이고 열리는 것 둘에만 움직임을 허용한다. 색이나 자리가 그냥 바뀌는 것은 움직이지 않는다.</p></div>
+    <h3>허용한 둘</h3>
+    <div class="demos">
+      <div class="demo"><div class="view"><iframe src="components/Sheet/preview.html" title="시트" data-h="380" style="height:380px" class="fitme" loading="lazy"></iframe></div><h4>시트</h4><code>.sheet 200ms cubic-bezier(.2,.8,.2,1) / .scrim 160ms linear</code><p>화면 밖에서 들어오는 요소라 어디서 왔는지 보여줘야 방향을 잃지 않는다. 넓으면 오른쪽에서, 860px 아래는 아래에서 들어온다. 위 단추를 눌러 본다.</p></div>
+      <div class="demo"><div class="view"><iframe src="components/WeekList/preview.html" title="아코디언" data-h="380" style="height:380px" class="fitme" loading="lazy"></iframe></div><h4>아코디언</h4><code>BS.accordion(details) : height 200ms cubic-bezier(.2,.8,.2,1)</code><p>누른 자리 아래로 내용이 밀려나서, 바로 뛰면 눈이 위치를 잃는다. details는 높이 전환을 못 해서 Web Animations로 높이를 직접 움직인다.</p></div>
+    </div>
+    <h3>시간과 곡선</h3>
+    <div class="wrap"><table class="tbl stack" id="m-table"></table></div>
+    <h3>움직임 줄이기</h3>
+    <div class="rm">
+      <div><b>prefers-reduced-motion : reduce</b><p>아코디언은 바로 열고 닫는다. 투표 칸 화살표와 게이트 단추는 멈추고, 게이트 영상은 숨긴다. 시트는 원본에 줄이기 처리가 없어 그대로 움직인다.</p></div>
+<pre>@media (prefers-reduced-motion:reduce){
+  .glab .gatevid{display:none}
+  .glab .fact.tap.todo dd .arr{animation:none}
+}</pre>
+    </div>
+  </section>
+
+  <section class="doc" id="dataviz">
+    <div class="sh"><i>07</i><h2>데이터 그림</h2><p>SVG를 직접 그린다. 차트 라이브러리는 없다. 면은 노랑, 선은 검정 1.5px, 보조선은 2 3 점선. 지도까지 흑백으로 끌고 온다.</p></div>
+    <h3>고도 프로파일</h3>
+    <div class="anatomy">
+      <div class="stage"><iframe src="components/Profile/preview.html" title="고도 프로파일" data-h="440" class="fitme" style="width:100%;height:440px;border:0;display:block" loading="lazy"></iframe></div>
+      <ol>
+        <li><code>.grid</code> 200m 눈금 #e6e6e6, 숫자 9px #9a9a9a.</li>
+        <li><code>.area</code> 고도 아래 면, 노랑.</li>
+        <li><code>.line</code> 고도 선, 검정 1.5px round.</li>
+        <li><code>.cpline</code> CP 세로선, 2 3 점선, 투명도 .45. 위에 CP 이름 11px 800, 컷오프 10px #555.</li>
+        <li><code>.cpdot</code> r=4 검은 점. 모든 선은 non-scaling-stroke 라 늘려도 굵기가 그대로다.</li>
+      </ol>
+    </div>
+    <h3>표 안의 눈금</h3>
+    <div class="lines">
+      <div class="row"><b>밀도 막대</b><span style="white-space:nowrap"><b style="display:inline-block;width:2.6em;text-align:right">104</b><span style="display:inline-block;width:62px;height:4px;background:#ededed;vertical-align:middle;margin-left:12px"><span style="display:block;height:4px;width:65%;background:var(--acc)"></span></span></span><span>62x4px 트랙 안의 노란 막대. 0~160 m/km를 0~100%로. 대시보드 게이지가 아니라 표 안의 눈금이다. 마지막 행(합계)은 검정.</span></div>
+      <div class="row"><b>시즌 진행</b><span style="display:block;height:4px;background:transparent"><span style="display:block;height:4px;width:95%;background:var(--acc)"></span></span><span>G-LAB 요약 수치 바로 아래. 같은 4px. 트랙 없이 막대만.</span></div>
+    </div>
+    <h3>지도</h3>
+    <p class="note">타일은 grayscale(1) contrast(.92) brightness(1.06). 경로는 검정 3.5px 위에 노랑 1.6px를 겹친다. 핀은 흰 바탕 검은 테두리, 출발은 검정, 봉우리와 보급소는 노랑. SVG 글자에는 paint-order:stroke로 #fafafa 3px 테두리를 둘러 바탕 위에서 뜨게 한다. 컴포넌트의 RouteMap에서 원본 경로로 그려 볼 수 있다.</p>
+  </section>
+
+  <section class="doc" id="responsive">
+    <div class="sh"><i>08</i><h2>화면 폭</h2><p>기준 문서는 860px과 430px 둘을 말한다. G-LAB은 600px(달력)과 861px 이상(보조 목록 두 단)이 더 있다. 표는 어느 폭에서도 접지 않는다.</p></div>
+    <div class="resp">
+      <div class="wrap"><table class="tbl stack" id="m-resp"></table></div>
+      <div><div class="phone"><iframe src="https://studio-noe.github.io/jtr-40j-course/" title="폰 폭의 JTR 실제 화면" loading="lazy"></iframe></div><p>JTR 실제 화면, 폰 폭</p></div>
+    </div>
+  </section>
+
+  <section class="doc" id="assets">
+    <div class="sh"><i>09</i><h2>에셋</h2><p>로고는 G-LAB 앱 아이콘 하나다. JTR은 이미지가 없다. 아이콘은 선 1.2 ~ 2px의 작은 SVG 몇 개, 데이터는 원본 경로와 원본 프로파일 SVG를 그대로 옮겼다.</p></div>
+    <div class="assets">
+      <figure><div class="art"><img src="assets/Logos/icon-512.png" alt="G-LAB 앱 아이콘" style="height:110px"></div><figcaption><a href="assets/Logos/icon-512.png">icon-512.png</a><span>32 / 180 / 512</span></figcaption></figure>
+      <figure><div class="art" style="padding:0"><img src="assets/Images/gate.jpg" alt="게이트 영상 첫 장면" style="width:100%;height:100%;object-fit:cover;max-height:none"></div><figcaption><a href="assets/Images/gate.jpg">gate.jpg</a><span>게이트 영상 포스터, gate.mp4</span></figcaption></figure>
+      <figure><div class="art" style="padding:0;background:#000"><img src="assets/Images/og.png" alt="G-LAB 공유 카드" style="width:100%"></div><figcaption><a href="assets/Images/og.png">og.png</a><span>1200x630 공유 카드</span></figcaption></figure>
+      <figure><div class="art" style="gap:22px;grid-auto-flow:column">
+        <img src="assets/Icons/share.svg" alt="공유" width="22"><img src="assets/Icons/arrow-out.svg" alt="바깥 링크" width="18"><img src="assets/Icons/instagram.svg" alt="인스타그램" width="22"><img src="assets/Icons/refresh.svg" alt="다시" width="20"><img src="assets/Icons/kakao.svg" alt="카카오" width="22"><img src="assets/Icons/arrow-long.svg" alt="긴 화살표" width="46">
+      </div><figcaption><span>assets/Icons 여섯</span><span>선 1.2 ~ 2px</span></figcaption></figure>
+      <figure><div class="art"><img src="assets/Data/profile-jtr40j.svg" alt="JTR 40J 고도 프로파일 원본 SVG" style="width:100%;height:100%;background:#fafafa"></div><figcaption><a href="assets/Data/profile-jtr40j.svg">profile-jtr40j.svg</a><span>원본 그대로, CSS 없이</span></figcaption></figure>
+      <figure><div class="art"><span style="font-size:13px;color:#333;line-height:1.6;text-align:center">점 654개, 핀 4개<br><code>{ line, mk }</code></span></div><figcaption><a href="assets/Data/route-jtr40j.json">route-jtr40j.json</a><span>JTR 대회 코스 경로</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="doc" id="components">
+    <div class="sh"><i>10</i><h2>컴포넌트</h2><p>원본 클래스 이름 그대로다. 원본 마크업을 옮겨 붙이면 같은 모양이 나온다. 두 페이지에서 다르게 쓰인 것은 한 미리보기에 둘 다 보인다. 각 README에 쓰는 법이 있다.</p></div>
+    <div id="comps"></div>
+  </section>
+</main>
+
+<script src="motion.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const GH = 'https://github.com/studio-noe/noe-design-systems/blob/main/broadsheet/';
+const COMPS = [
+  ['Masthead', [['Masthead', 560, '지면 맨 위. 대문자 한 줄, 2px 검은 선, 형광펜 제목.'],
+    ['Facts', 620, '요약 수치. 위아래 1px 검은 선 사이의 칸. 시즌 진행 막대, 누를 수 있는 칸.'],
+    ['SectionHead', 330, '섹션 머리 한 줄과 G-LAB의 한 줄 설명.']]],
+  ['Navigation', [['Tabs', 420, '밑줄 탭. JTR은 화살표 키로, G-LAB은 탭마다 보조 토글이 바뀐다.'],
+    ['ViewToggle', 360, '테두리 상자 토글. 눌린 칸만 노랑.']]],
+  ['Data', [['DataTable', 760, '숫자 표. 밀도 막대, 두 줄 값, 첫 열 고정, 내 조 행.'],
+    ['Profile', 760, '고도 프로파일 SVG와 2단 대조. 원본 SVG 그대로.'],
+    ['RouteMap', 640, '흑백 지도 위 검정과 노랑 두 겹 경로.']]],
+  ['Text', [['Chain', 330, '순서 목록. 중요한 것만 노랑.'],
+    ['InfoList', 520, '라벨 목록. 표를 세울 때도 쓴다.'],
+    ['Notes', 640, '주석, 보조 목록, 노란 밑줄 링크.'],
+    ['Footer', 300, '출처와 계정 링크.']]],
+  ['G-LAB', [['ThisWeek', 1180, '이번 주 훈련. 전체 보기와 내 조 카드.'],
+    ['WeekList', 560, '주차별 목록. 누르면 200ms로 펼쳐진다.'],
+    ['Calendar', 620, '시즌 달력. 훈련일을 누르면 시트.'],
+    ['Sheet', 640, '조 고르기, 투표, 공유가 쓰는 시트 하나.'],
+    ['PaceTools', 820, '레인 계산기와 환산표 둘.'],
+    ['ShareImage', 640, '화면 밖 지면을 PNG로 굽는다.'],
+    ['Gate', 720, '검은 입장 화면. 지면을 뒤집은 판.']]],
+];
+const SECS = [['overview', '개요'], ['color', '색'], ['type', '글자'], ['lines', '선'], ['yellow', '노랑 쓰는 법'], ['space', '간격과 크기'], ['motion', '움직임'], ['dataviz', '데이터 그림'], ['responsive', '화면 폭'], ['assets', '에셋'], ['components', '컴포넌트']];
+const rows = (cols, list, f) => `<thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${list.map(f).join('')}</tbody>`;
+const chip = (v, label) => `<span class="chip"><i style="background:${v}"></i><code>${label}</code></span>`;
+const pad = n => String(n).padStart(2, '0');
+
+const WARNS = [
+  ['JTR', '마지막 표(러너블 / 하강 대조) tbody 끝에 빈 <code>&lt;tr&gt;&lt;/tr&gt;</code>가 있어서 표를 닫는 1px 검은 선이 그려지지 않는다.'],
+  ['JTR', '고도 프로파일 SVG가 <code>preserveAspectRatio="none"</code>이라 폭이 바뀌면 SVG 안 글자와 CP 점까지 가로로 늘어나거나 눌린다. 폰에서 글자가 홀쭉해지고 점이 타원이 된다.'],
+  ['JTR', '프로파일 SVG를 만든 스크립트가 저장소에 없다. 다 그려진 SVG만 있어서 그리는 함수는 옮기지 못했고 SVG를 그대로 옮겼다.'],
+  ['JTR', '하강 표의 마지막 열을 밀도 칸으로 그리는데 막대가 없어 빈 트랙만 남는다. 역방향 표 첫 행은 <code>.dens</code> 안에 <code>.dens</code>가 또 있다.'],
+  ['JTR', '860px 아래 요약 수치 둘째 열 칸은 왼쪽 여백이 0이라 글자가 칸 사이 선에 붙는다.'],
+  ['JTR', '쓰이지 않는 CSS : <code>.rmap</code> 계열 여덟, <code>.meta</code>, <code>.bold</code>, <code>.two h3 b</code>. 지도 핀 종류 <code>e</code>는 쓰는데 스타일이 없다.'],
+  ['JTR', '페이지 제목, 탭 이름, 표 값, 지도 핀 이름에 가운뎃점과 em dash를 쓴다. 기준 문서도 이것을 가져오지 않는다고 적었다. 미리보기 문구는 / 와 - 로 바꿨고, 경로 데이터만 원본 그대로다.'],
+  ['JTR', 'Leaflet 확대 단추가 둥근 모서리와 회색 테두리를 그대로 쓴다. 지면에서 유일하게 둥근 것이다.'],
+  ['G-LAB', '환산표의 30초 구분선(<code>tr.half</code>)이 정의되지 않은 <code>--line</code>을 읽어서 보이지 않는다. design.html에만 <code>--line:#93979b</code>가 있다.'],
+  ['G-LAB', '시트가 <code>aria-modal="true"</code> 인데 포커스를 안에 가두지 않는다. 탭 줄에는 화살표 키 처리와 <code>aria-controls</code>가 없다.'],
+  ['G-LAB', '인쇄 스타일이 숨은 탭 패널을 펼치지 않는다. 이번 주 탭만 인쇄되고 전체 일정은 빠진다.'],
+  ['G-LAB', '<code>.more b</code> 스타일이 있는데 단추 글자에 <code>&lt;b&gt;</code>가 없다.'],
+  ['G-LAB', '원본 훈련 데이터(plan.enc)는 암호화돼 있어 읽지 않았다. 미리보기의 조, 페이스, 주차는 design.html 견본과 calc.js로 만든 예시다.'],
+];
+const DRIFT = [
+  ['노랑 대비', '검정 위 12.6:1', '13.51:1. G-LAB 주석과 design.html은 13.5:1'],
+  ['노란 글자', '흰 바탕 위 1.6:1', '1.55:1. design.html은 1.5:1'],
+  ['노랑 색', 'G-LAB은 GSRC 앰버 #f9a825로 바꾼다(9.58:1)', 'G-LAB v2도 #ffc800 그대로다. 앰버를 계산하면 10.66:1'],
+  ['서체', 'Pretendard Variable 하나만', 'G-LAB 워드마크는 LINE Seed JP 700. design.html은 글꼴 둘이라고 적는다'],
+  ['회색', '#767676과 #dcdcdc 두 단계, 중간값을 늘리지 않는다', '#fafafa #f2f2f2 #e6e6e6 #ededed #f4f4f4 #c4c4c4 #b6b6b6 #b4b4b4 #9a9a9a #555 #333이 더 있다'],
+  ['흑백', '흑백에 노랑 하나', '테이퍼 초록 #eef4ec, 카카오 #fee500, 로그아웃 빨강 #e00'],
+  ['반경', 'border-radius 0개', '로그인 사진 50%, og.png 막대 999px, Leaflet 확대 단추'],
+  ['모션', '시트와 아코디언 둘. design.html은 바텀시트 하나뿐', '투표 칸 화살표 무한 반복(1.8s), 요약 칸 바탕 .12s, 게이트 단추 이동 .18s, 게이트 영상'],
+  ['움직임 줄이기', '시트, 덮개, 아코디언 셋 다 바로 바뀐다', '아코디언만 바로 바뀐다. 시트와 덮개의 transition에는 줄이기 처리가 없다'],
+  ['노랑 용법', '다섯 밖으로 나가지 않는다. design.html은 선으로 쓰는 곳이 탭 밑줄 하나라고 한다', '링크 2px 밑줄과 주석 3px 선도 노랑 선이다. 입력 포커스 밑줄, 체크박스, og.png의 노란 글자'],
+  ['노랑 예시', '<code>.two h3 b</code>를 소제목 강조로 든다', 'JTR 마크업은 이것을 쓰지 않는다. G-LAB의 <code>.blk h3 b</code>가 쓴다'],
+  ['선 체계', '표의 마지막 행만 1px 검정으로 닫는다', 'JTR 마지막 표는 빈 행 때문에 닫히지 않는다'],
+  ['브레이크포인트', '860px과 430px 둘', 'G-LAB은 600px(달력), 861px 이상(보조 목록 두 단)이 더 있다'],
+  ['접근성', '탭은 role=tablist와 aria-selected', 'JTR만 화살표 키가 있다. G-LAB 탭은 data 속성으로만 패널을 잇는다'],
+  ['인쇄', '탭을 숨기고 숨은 패널을 모두 펼친다', 'JTR은 그렇다. G-LAB은 탭을 숨기지 않고 숨은 탭 패널도 펼치지 않는다'],
+  ['문서 순서', '0 ~ 10 절', '8 다음에 10, 그다음 9가 온다'],
+];
+
+fetch('tokens.json').then(r => r.json()).then(t => {
+  const C = Object.fromEntries(t.color.tokens.map(c => [c.name, c]));
+  const nType = t.type.groups.reduce((n, g) => n + g.styles.length, 0);
+  $('m-ref').textContent = t.meta.ref;
+  $('m-count').textContent = `토큰 ${t.color.tokens.length + nType + t.spacing.tokens.length + t.radius.tokens.length + t.shadow.tokens.length + t.opacity.tokens.length + t.fluid.tokens.length}개, 컴포넌트 ${COMPS.flatMap(g => g[1]).length}개`;
+  const BASE = ['ink', 'paper', 'dim', 'hair', 'acc'];
+  $('base5').innerHTML = BASE.map(k => `<div><i style="background:${C[k].value}"></i><b>${k}</b><code>${C[k].value}</code><p>${C[k].usage}</p></div>`).join('');
+  $('others').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.color.tokens.filter(c => !BASE.includes(c.name)),
+    c => `<tr><td class="name">${chip(c.value, c.name)}</td><td><code>${c.value}</code></td><td class="use">${c.usage}</td></tr>`);
+
+  $('scale').innerHTML = t.type.groups.map(g => `<h3>${g.name}</h3><div class="scale">${g.styles.map(s => {
+    const clamp = (s.usage.match(/clamp\(.*\)/) || [''])[0], use = s.usage.replace(clamp, '').replace(/\s*\.\s*$/, '');
+    const up = /^(eyebrow|shead-tag|dt|th|info-dt|block)$/.test(s.name) ? 'text-transform:uppercase;' : '';
+    const col = /^(eyebrow|shead-tag|dt|th|info-dt|axis|footer)$/.test(s.name) ? 'color:var(--dim);' : '';
+    return `<div class="ts"><div><b>${s.name}</b><span class="mono">${s.fontSize} / ${s.lineHeight} / ${s.fontWeight}${s.letterSpacing ? ' / ' + s.letterSpacing : ''}</span>${clamp ? `<span class="mono">${clamp}</span>` : ''}</div>
+      <div class="sample"><p style="font-family:var(--font-${g.family});font-size:min(${s.fontSize}, 18vw);line-height:${s.lineHeight};font-weight:${s.fontWeight};letter-spacing:${s.letterSpacing || 'normal'};${up}${col}">${s.sample}</p><small>${use}</small></div></div>`; }).join('')}</div>`).join('');
+
+  $('spacing').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.spacing.tokens, x => `<tr><td class="name"><code>${x.name}</code></td><td><code>${x.value}</code></td><td class="use">${x.usage}</td></tr>`);
+  $('fluid').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.fluid.tokens, x => `<tr><td class="name"><code>${x.name}</code></td><td><code>${x.value}</code></td><td class="use">${x.usage}</td></tr>`);
+  $('shape').innerHTML = rows(['토큰', '값', '쓰는 곳'], [...t.radius.tokens, { name: 'shadow', value: 'none', usage: t.shadow.note }, ...t.opacity.tokens],
+    x => `<tr><td class="name"><code>${x.name}</code></td><td><code>${x.value}</code></td><td class="use">${x.usage}</td></tr>`);
+});
+
+$('warns').innerHTML = WARNS.map(([k, s]) => `<li><em>${k}</em><span>${s}</span></li>`).join('');
+$('drift').innerHTML = rows(['무엇', '기준 문서(DESIGN.md)', '실제'], DRIFT, r => `<tr><td class="name">${r[0]}</td><td class="use">${r[1]}</td><td>${r[2]}</td></tr>`);
+
+const tr = (cols, list) => rows(cols, list, r => `<tr><td class="name">${r[0]}</td><td><code>${r[1]}</code></td><td>${r[2]}</td><td class="use">${r[3]}</td></tr>`);
+$('m-table').innerHTML = tr(['대상', '어디', '시간과 곡선', '설명'], [
+  ['시트', '.sheet', 'transform 200ms cubic-bezier(.2,.8,.2,1)', '열리고 닫힌다. 닫힐 때 visibility는 움직임이 끝난 뒤에.'],
+  ['덮개', '.scrim', 'opacity 160ms linear', '검정 42%.'],
+  ['아코디언', 'BS.accordion', 'height 200ms cubic-bezier(.2,.8,.2,1)', 'Web Animations. 도는 동안만 overflow:hidden.'],
+  ['투표 칸 화살표', '.fact.tap.todo .arr', 'nudge 1.8s cubic-bezier(.35,0,.25,1) 무한', '오른쪽으로 7px, 4px 두 번 밀린다. 기준 문서 밖.'],
+  ['요약 칸 누르기', '.fact.tap', 'background .12s', '누르는 동안 #f4f4f4. 기준 문서 밖.'],
+  ['게이트 단추', '.gate button', 'transform .18s ease', 'hover에 오른쪽 4px. 기준 문서 밖.'],
+  ['hover', '링크, 토글, 공유 단추', '없음', '바로 노랗게 찬다.'],
+  ['포커스', ':focus-visible', '없음', '2px 검은 외곽선, 2 ~ 3px 띄움.'],
+]);
+$('m-resp').innerHTML = tr(['폭', '어디', '바뀌는 것', '설명'], [
+  ['860px 아래', '두 페이지', '여백 28 → 18, 요약 4칸 → 2칸', '2단 본문은 1단. JTR 아이브라우는 두 줄로 다시 놓인다.'],
+  ['860px 아래', 'JTR', '프로파일 280 → 200px, 탭 13px', '표는 그대로 700px에 가로 스크롤.'],
+  ['860px 아래', 'G-LAB', '시트가 아래에서 올라온다', '주차 목록의 대회 이름이 빠지고 펼친 줄은 메모를 다음 줄에 보인다.'],
+  ['861px 이상', 'G-LAB', '보조 목록 두 단', '꼭지 줄은 두 단을 가로지른다.'],
+  ['600px 아래', 'G-LAB', '달력 칸 52px, 마커는 주차 번호만', '대회 마커와 범례가 빠진다. 투표 단추 5 + 4.'],
+  ['430px 아래', '두 페이지', '아이브라우 10px', 'JTR은 Created by, G-LAB은 오른쪽 칸이 빠진다.'],
+  ['인쇄', '두 페이지', '표 min-width 해제, 스크롤 해제', 'JTR은 탭을 숨기고 모든 패널을 펼친다.'],
+]);
+
+/* ── 컴포넌트 ── */
+$('comps').innerHTML = COMPS.map(([g, list]) => `<h3>${g}</h3>` + list.map(([n, h, d]) => `
+  <article class="comp" id="c-${n}"><header><div><h4>${n}</h4><p>${d}</p></div>
+    <nav><a href="components/${n}/preview.html">미리보기 열기</a><a href="${GH}components/${n}/README.md">README</a></nav></header>
+    <div class="canvas"><iframe src="components/${n}/preview.html" style="height:${h}px" data-h="${h}" title="${n}" loading="lazy"></iframe></div></article>`).join('')).join('');
+/* 미리보기 높이는 PC 기준이라 폰에서 접히면 넘친다. 불러온 뒤 내용 높이에 맞춘다.
+   게이트는 100vh 라 내용 높이가 틀 높이를 따라가므로 맞추지 않는다 */
+const FIXED = ['Gate'];
+/* 아코디언을 펼치면 내용이 길어지므로 body 크기를 계속 지켜본다. body 높이는 틀 높이를 따르지 않아 되먹임이 없다 */
+const fit = f => { const d = f.contentDocument; if (!d || !d.body) return;
+  /* html 상자는 body로 빠져나간 첫 문단의 바깥 여백까지 품는다. 넘친 글자는 body.scrollHeight가 잡는다 */
+  const set = () => { const cs = getComputedStyle(d.body);
+    f.style.height = Math.max(+f.dataset.h, Math.ceil(d.documentElement.getBoundingClientRect().height),
+      Math.ceil(d.body.scrollHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom))) + 'px'; };
+  d.fonts.ready.then(set); new ResizeObserver(set).observe(d.body); };
+const frames = document.querySelectorAll('.canvas iframe, #cover, iframe.fitme');
+frames.forEach(f => f.addEventListener('load', () => { if (!FIXED.includes(f.title)) fit(f); }));
+
+/* ── 목차 ── */
+const toc = $('toc');
+toc.innerHTML = SECS.map(([id, ko], i) => `<li><a href="#${id}"><i>${pad(i)}</i>${ko}</a></li>`).join('') +
+  `<li class="sub">${COMPS.flatMap(g => g[1]).map(([n]) => `<a href="#c-${n}">${n}</a>`).join('')}</li>`;
+const watch = (targets, links, onMark) => { const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+  links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); onMark?.(links.find(a => a.hash === '#' + e.target.id)); }),
+  { rootMargin: '-30% 0px -65% 0px' }); targets.forEach(t => io.observe(t)); };
+watch(document.querySelectorAll('section.doc'), [...toc.querySelectorAll(':scope > li > a')],
+  a => { if (a && innerWidth < 1024) toc.scrollTo({ left: a.offsetLeft - toc.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); });
+watch(document.querySelectorAll('.comp'), [...toc.querySelectorAll('.sub a')]);
+</script>
+</body>
+</html>

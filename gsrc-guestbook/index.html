@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>GSRC Guestbook 디자인 시스템</title>
+<link rel="icon" href="assets/Logos/logo-dark.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;600&family=Orbit&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+  :root{--doc-bg:#f7f7f2;--panel:#ffffff;--panel-2:#f0f0ea;--rule:#e2e2da;--rule-2:#cfcfc6;
+    --mute:#6b6b63;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--side:248px}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:24px}
+  body{margin:0;background:var(--doc-bg);color:var(--ink);font-family:var(--font-sans);letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  code,.mono{font-family:var(--mono);font-size:.86em;letter-spacing:0}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+  .side{position:fixed;inset:0 auto 0 0;width:var(--side);border-right:1px solid var(--ink);background:var(--panel);padding:28px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:24px}
+  .side .home{font-size:13px;font-weight:500;color:var(--mute);text-decoration:none}
+  .side .id{display:flex;flex-direction:column;gap:8px}
+  .side .id img{height:24px;width:auto;align-self:flex-start}
+  .side .id b{font-weight:600;font-size:15px;display:block}
+  .side .id span{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:0}
+  .toc{display:flex;flex-direction:column;gap:1px;margin:0;padding:0;list-style:none}
+  .toc a{display:flex;gap:10px;padding:7px 10px;border-radius:99px;font-size:14px;font-weight:500;text-decoration:none;color:var(--mute)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:11px;width:16px;padding-top:2px;letter-spacing:0}
+  .toc a:hover{background:var(--panel-2);color:var(--ink)}
+  .toc a.on{background:var(--y);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .toc .sub a{padding:4px 10px 4px 36px;font-size:13px;font-weight:400}
+  .toc .sub a.on{background:none;box-shadow:none;color:var(--ink);font-weight:600}
+
+  main{margin-left:var(--side);padding:0 56px 120px;max-width:calc(var(--side) + 1080px)}
+  section.doc{padding-top:72px}
+  .sh{display:grid;grid-template-columns:52px 1fr;gap:0 8px;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:28px}
+  .sh i{font-style:normal;font-family:var(--mono);font-size:13px;padding-top:9px;color:var(--mute)}
+  .sh h2{margin:0;font-family:var(--font-serif);font-weight:300;font-size:32px;letter-spacing:-.04em}
+  .sh p{grid-column:2;margin:8px 0 0;color:var(--mute);line-height:1.65;max-width:64ch}
+  h3{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:40px 0 12px;color:var(--mute)}
+  .sh + h3{margin-top:0}
+  .note-t{margin:0;font-size:14px;color:var(--mute);line-height:1.6}
+  .mk{background:var(--marker)}
+
+  .hero-d{padding-top:0}
+  .cover{position:relative;height:680px;margin:0 -56px;overflow:hidden;border-bottom:1px solid var(--ink);background:#f4f4ef}
+  .cover iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .hero-d .eyebrow{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:40px;letter-spacing:0}
+  .hero-d h1{font-family:var(--font-serif);font-weight:300;font-size:clamp(44px,7vw,88px);line-height:1.1;margin:14px 0 18px;letter-spacing:-.05em}
+  .hero-d .lede{font-family:var(--font-serif);font-weight:300;font-size:clamp(17px,1.9vw,21px);line-height:1.65;max-width:42ch;margin:0;letter-spacing:-.04em}
+  .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:36px 0 0;border:1px solid var(--ink);border-radius:6px;background:var(--panel);overflow:hidden}
+  .meta div{padding:16px 18px;border-left:1px solid var(--rule)}
+  .meta div:first-child{border-left:0}
+  .meta dt{font-size:12px;color:var(--mute);margin-bottom:6px}
+  .meta dd{margin:0;font-weight:600;font-size:15px;overflow-wrap:anywhere}
+  .start{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+  .box{border:1px solid var(--rule-2);border-radius:6px;background:var(--panel);padding:20px}
+  .box h4{margin:0 0 12px;font-size:14px;font-weight:600}
+  pre{margin:0;background:var(--panel-2);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.7;letter-spacing:0}
+  .files{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+  .files li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--rule);font-size:14px}
+  .files li:first-child{border-top:0;padding-top:0}
+  .files li span{color:var(--mute);font-size:13px;text-align:right}
+  .rules{counter-reset:r;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule-2);border:1px solid var(--rule-2);border-radius:6px;overflow:hidden;margin:0;padding:0;list-style:none}
+  .rules li{background:var(--panel);padding:20px;counter-increment:r}
+  .rules li::before{content:counter(r,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--mute);display:block;margin-bottom:10px}
+  .rules b{display:block;font-weight:600;font-size:16px;margin-bottom:6px}
+  .rules span{font-size:14px;line-height:1.6;color:var(--mute)}
+  .warn{margin-top:16px;border:1px solid var(--ink);background:#fffbe0;border-radius:6px;padding:18px 20px}
+  .warn h4{margin:0 0 8px;font-size:14px}
+  .warn ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
+
+  .tbl{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--rule-2);font-size:14px}
+  .tbl th{text-align:left;font-size:12px;font-weight:500;color:var(--mute);padding:12px 16px;border-bottom:1px solid var(--ink);background:var(--panel)}
+  .tbl td{padding:12px 16px;border-top:1px solid var(--rule);vertical-align:top;line-height:1.55}
+  .tbl tr:first-child td{border-top:0}
+  .tbl .name{font-weight:600;white-space:nowrap}
+  .tbl .use{color:var(--mute)}
+  .wrap{border-radius:6px;overflow-x:auto}
+  .chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .chip i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ink);flex:none}
+
+  /* 색 */
+  .pals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .pals figure{margin:0;display:grid;gap:10px}
+  .pals .note{min-height:150px;display:flex;flex-direction:column;justify-content:center}
+  .pals figcaption{font-size:13px;line-height:1.6}
+  .pals figcaption code{display:block;color:var(--mute)}
+  .markers{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;background:var(--panel);border:1px solid var(--rule-2);border-radius:6px;padding:22px 24px}
+  .markers span{font-family:var(--font-serif);font-weight:300;font-size:28px;letter-spacing:-.04em}
+
+  /* 글자 */
+  .fams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fams div{background:var(--panel);border:1px solid var(--rule-2);border-radius:6px;padding:20px}
+  .fams b{display:block;font-size:48px;line-height:1.15;margin-bottom:10px;letter-spacing:-.04em}
+  .fams code{color:var(--mute);font-size:11.5px;overflow-wrap:anywhere}
+  .faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .faces div{background:var(--panel);border:1px solid var(--rule-2);border-radius:6px;padding:18px 20px;display:grid;gap:8px;min-width:0}
+  .faces p{margin:0;font-family:var(--face);font-size:calc(22px*var(--fsc));line-height:var(--flh);letter-spacing:-.03em;overflow-wrap:anywhere}
+  .faces small{font-size:12px;color:var(--mute);line-height:1.5}
+  .scale{border:1px solid var(--rule-2);border-radius:6px;background:var(--panel);overflow:hidden}
+  .scale .ts{display:grid;grid-template-columns:220px minmax(0,1fr);border-top:1px solid var(--rule)}
+  .scale .ts:first-child{border-top:0}
+  .scale .ts > div:first-child{padding:16px 18px;border-right:1px solid var(--rule);font-size:13px;line-height:1.6}
+  .scale .ts b{display:block;font-size:14px;font-weight:600}
+  .scale .ts .mono{color:var(--mute);font-size:11.5px;display:block}
+  .scale .sample{padding:16px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+  .scale .sample p{margin:0;overflow-wrap:anywhere}
+  .scale .sample small{font-size:12.5px;color:var(--mute);line-height:1.5}
+
+  /* 물결 */
+  .sc-lab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+  .sc-demo{background:var(--panel);border:1px solid var(--rule-2);border-radius:6px;padding:28px;display:grid;gap:18px}
+  .sc-box{height:160px;display:grid;place-items:center;font-family:var(--font-serif);font-weight:300;font-size:20px;letter-spacing:-.04em}
+  .sc-ctl{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center;font-size:13px}
+  .sc-ctl input{width:100%;accent-color:var(--ink)}
+  .sc-ctl output{font-family:var(--mono);font-size:12px;min-width:44px;text-align:right}
+  .sc-path{font-family:var(--mono);font-size:11.5px;color:var(--mute);overflow-wrap:anywhere;line-height:1.6;letter-spacing:0}
+
+  /* 모양 */
+  .radii{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .radii figure,.shadows figure{margin:0;background:var(--panel);border:1px solid var(--rule-2);border-radius:6px;padding:16px;font-size:13px}
+  .radii i{display:block;height:80px;background:var(--y);box-shadow:inset 0 0 0 1px var(--ink);margin-bottom:12px}
+  .radii b,.shadows b{display:block;font-weight:600}
+  .radii span,.shadows span{color:var(--mute)}
+  .shadows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .shadows .sw-d{height:110px;border-radius:4px;display:grid;place-items:center;margin-bottom:14px;background:var(--panel-2)}
+  .shadows p{margin:6px 0 0;color:var(--mute);line-height:1.5}
+  .bar-s{display:block;height:12px;background:var(--y);box-shadow:inset 0 0 0 1px var(--ink);border-radius:2px}
+
+  /* 움직임 */
+  .btn{font:inherit;font-size:13px;font-weight:500;padding:8px 14px;border-radius:99px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+  .btn:hover{background:var(--panel-2)}
+  .btn.y{background:var(--y)}
+  .demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .demo{background:var(--panel);border:1px solid var(--rule-2);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .demo .view{height:170px;border-radius:4px;background:var(--panel-2);display:grid;place-items:center;overflow:hidden;position:relative}
+  .demo h4{margin:0;font-size:15px;font-weight:600}
+  .demo code{color:var(--mute);font-size:11.5px;overflow-wrap:anywhere}
+  .demo p{margin:0;font-size:13px;color:var(--mute);line-height:1.55}
+  .demo .btn{align-self:flex-start}
+  .demo .note{width:150px;font-size:13px}
+  .pop-n{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both;transform:rotate(var(--r))}
+  .spot-v .cloud{width:180px;padding:22px 18px;text-align:center;font-family:var(--font-serif);font-weight:300;font-size:17px;letter-spacing:-.04em}
+  .spot-v .cloud.in{animation:big .8s cubic-bezier(.2,1.3,.4,1) both}
+  .spot-v .cloud.out{animation:out-s .6s ease-in forwards}
+  @keyframes out-s{to{opacity:0;transform:translate(-90px,-70px) scale(.2) rotate(-20deg)}}
+  .sw-v{display:flex;gap:14px}
+  .go-v{width:200px}
+
+  /* 화면 폭 */
+  .resp{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+  .phone{border:1px solid var(--ink);border-radius:28px;overflow:hidden;height:560px;background:#fff;padding:8px}
+  .phone iframe{width:100%;height:100%;border:0;border-radius:20px}
+
+  /* 에셋 */
+  .assets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .assets figure{margin:0;border:1px solid var(--rule-2);border-radius:6px;overflow:hidden;background:var(--panel)}
+  .assets .art{height:140px;display:grid;place-items:center;padding:24px}
+  .assets .art.dk{background:var(--ink)}
+  .assets .art img{max-height:56px;max-width:100%}
+  .assets figcaption{padding:12px 16px;border-top:1px solid var(--rule);font-size:13px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .assets figcaption span{color:var(--mute)}
+
+  /* 컴포넌트 */
+  .comp{background:var(--panel);border:1px solid var(--ink);border-radius:6px;overflow:hidden;margin-bottom:16px}
+  .comp header{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px;padding:18px 20px}
+  .comp header div{flex:1 1 320px}
+  .comp h4{margin:0 0 4px;font-size:17px;font-weight:600}
+  .comp header p{margin:0;font-size:14px;line-height:1.6;color:var(--mute)}
+  .comp nav{display:flex;gap:6px}
+  .comp nav a{font-size:12.5px;font-weight:500;padding:7px 12px;border:1px solid var(--ink);border-radius:99px;text-decoration:none;white-space:nowrap}
+  .comp nav a:hover{background:var(--y)}
+  .canvas{border-top:1px solid var(--ink);background:var(--bg);overflow:hidden}
+  .canvas iframe{display:block;width:100%;border:0}
+
+  @media (max-width:1023px){
+    .side{inset:auto;position:sticky;top:0;width:auto;height:auto;flex-direction:row;align-items:center;gap:14px;padding:10px 16px;border-right:0;border-bottom:1px solid var(--ink);z-index:5;overflow:visible}
+    .side .home,.side .toc .sub,.side .id span,.side .id b{display:none}
+    .side .id img{height:20px}
+    .toc{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px;flex:1;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+    .toc a{white-space:nowrap;padding:6px 10px;font-size:13px}
+    .toc a i{display:none}
+    html{scroll-padding-top:64px}
+    main{margin-left:0;padding:0 20px 80px}
+    .cover{margin:0 -20px}
+  }
+  @media (max-width:760px){
+    section.doc{padding-top:56px}
+    .sh{grid-template-columns:36px 1fr}
+    .sh h2{font-size:26px}
+    .cover{height:1040px}
+    .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .meta div:nth-child(3){border-left:0}
+    .meta div:nth-child(n+3){border-top:1px solid var(--rule)}
+    .start,.rules,.shadows,.assets,.fams,.demos,.resp,.sc-lab,.faces{grid-template-columns:minmax(0,1fr)}
+    .pals{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fams b{font-size:38px}
+    .scale .ts{grid-template-columns:minmax(0,1fr)}
+    .scale .ts > div:first-child{border-right:0;border-bottom:1px dashed var(--rule)}
+    .phone{max-width:280px;margin:0 auto}
+    .tbl.stack thead{display:none}
+    .tbl.stack,.tbl.stack tbody,.tbl.stack tr,.tbl.stack td{display:block}
+    .tbl.stack tr{border-top:1px solid var(--rule);padding:10px 0}
+    .tbl.stack tr:first-child{border-top:0}
+    .tbl.stack td{border:0;padding:3px 16px}
+  }
+</style>
+</head>
+<body>
+<aside class="side">
+  <a class="home" href="../">← 디자인 시스템 목록</a>
+  <div class="id"><img src="assets/Logos/logo-dark.svg" alt="GSRC"><div><b>GSRC Guestbook</b><span>v1 / 2026 송년회</span></div></div>
+  <ul class="toc" id="toc"></ul>
+</aside>
+
+<main>
+  <section class="doc hero-d" id="overview">
+    <div class="cover"><iframe src="components/PostFlow/preview.html" title="붙이기 흐름 미리보기"></iframe></div>
+    <div class="eyebrow">DESIGN SYSTEM / GSRC GUESTBOOK</div>
+    <h1>한마디 <span class="mk">남기기</span></h1>
+    <p class="lede">흰 종이에 붙이는 노란 쪽지. 폰으로 한마디를 쓰고 색과 글씨를 골라 붙이면, 행사장 큰 화면에 물결 테두리 쪽지로 붙는다. 위 화면 왼쪽 폰에서 직접 붙여 볼 수 있다.</p>
+    <dl class="meta">
+      <div><dt>원본</dt><dd><a href="https://github.com/studio-noe/gsrc-guestbook">studio-noe/gsrc-guestbook</a></dd></div>
+      <div><dt>기준</dt><dd class="mono" id="m-ref"></dd></div>
+      <div><dt>글꼴</dt><dd>Noto Serif KR + Inter, 쪽지 글씨 여섯</dd></div>
+      <div><dt>구성</dt><dd id="m-count"></dd></div>
+    </dl>
+    <div class="start">
+      <div class="box">
+        <h4>쓰는 법</h4>
+<pre>&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;link rel="stylesheet" href="components/bundle.css"&gt;
+&lt;script src="motion.js"&gt;&lt;/script&gt;
+
+&lt;body class="gsrc-gb gb-write"&gt;
+  &lt;div class="hero f-serif" id="hero"&gt;...&lt;/div&gt;
+&lt;script&gt;GUEST.composer(hero).paint('yellow')&lt;/script&gt;</pre>
+        <p class="note-t" style="font-size:13px;margin-top:12px">Google Fonts 다섯(Inter, Noto Sans KR, Noto Serif KR, Orbit, Black Han Sans)을 먼저 불러온다. 눈누 서체 셋은 <code>tokens.css</code>가 jsdelivr에서 받는다. 페이지 클래스는 <code>gb-write</code>, <code>gb-wall</code>, <code>gb-admin</code> 중 하나다.</p>
+      </div>
+      <div class="box">
+        <h4>파일</h4>
+        <ul class="files">
+          <li><a href="https://github.com/studio-noe/noe-design-systems/blob/main/gsrc-guestbook/README.md">README.md</a><span>원칙, 색, 글자, 움직임</span></li>
+          <li><a href="tokens.json">tokens.json</a><span>토큰 원본</span></li>
+          <li><a href="tokens.css">tokens.css</a><span>CSS 변수와 서체</span></li>
+          <li><a href="components/bundle.css">components/bundle.css</a><span>컴포넌트 스타일</span></li>
+          <li><a href="motion.js">motion.js</a><span>물결, 글쓰기 카드, 게시판</span></li>
+          <li><a href="https://studio-noe.github.io/gsrc-guestbook/">방명록 사이트</a><span>실제 화면</span></li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:40px">원칙</h3>
+    <ol class="rules">
+      <li><b>노랑 하나</b><span>흰 바탕에 검은 글자, 색은 #FFD600 하나뿐이다. 쪽지도 노랑, 검정, 흰색, 회색 넷이다.</span></li>
+      <li><b>물결이 얼굴</b><span>글쓰기 카드와 모든 쪽지를 SVG 물결 선으로 두른다. 모서리 대신 물결 높이를 정한다.</span></li>
+      <li><b>가는 선, 그림자 없음</b><span>머리말 아래, 입력 밑줄, 칩 테두리가 모두 1px이다.</span></li>
+      <li><b>강조는 형광펜</b><span>중요한 말 아래쪽 38%를 노랑으로 칠한다.</span></li>
+      <li><b>글씨는 손님이 고른다</b><span>기본은 가는 명조, 다섯 가지를 더 고른다. 서체마다 크기 배율을 따로 둔다.</span></li>
+      <li><b>큰 화면은 혼자 돈다</b><span>새 글은 크게 띄웠다가 붙이고, 가만히 두면 천천히 내려간다.</span></li>
+    </ol>
+    <div class="warn">
+      <h4>원본에서 확인할 점 (고치지 않고 그대로 옮겼다)</h4>
+      <ul>
+        <li>로고 SVG의 노랑이 #f9b200, 글자가 #0f0f0f다. 쪽지 노랑 #FFD600, ink #0f0f02와 다르다.</li>
+        <li>키워드 표시(<code>.kw</code>)는 스타일만 있고 화면에 한 번도 나오지 않는다. 글쓰기가 늘 빈 값을 보내고 쪽지를 그릴 때도 넣지 않는다.</li>
+        <li>쓰이지 않는 스타일 : <code>.logo-slot</code>, <code>.rule</code>, <code>.top .nm</code>, <code>.fonts::-webkit-scrollbar</code>.</li>
+        <li>쪽지 색 표가 네 파일에 따로 적혀 있다. 한 곳만 바꾸면 어긋난다.</li>
+        <li><code>scallop()</code> 기본 선 색이 #0b0b0b다. 부르는 곳이 모두 선 색을 넘겨서 화면에는 드러나지 않는다.</li>
+        <li>게시판 쪽지의 물결 높이는 처음 만들 때의 창 높이로 정하고, 창 크기를 바꿔도 다시 정하지 않는다.</li>
+        <li>게시판을 flow로 보다가 grid, bento, feature로 바꾸면 첫 줄만 커진다. flow가 <code>#wallend</code>에 준 높이가 남아 격자의 한 칸이 되기 때문이다. 처음부터 grid로 열면 고르다.</li>
+        <li>같은 <code>#wallend</code> 때문에 feature 레이아웃의 열 번째 쪽지가 넷째 줄로 밀려 화면 아래에 걸린다. 격자 레이아웃은 칸을 넘는 글을 말줄임표로 자른다.</li>
+        <li><code>prefers-reduced-motion</code> 처리가 없다. 관리자 CSV에 글씨 열이 없다. 세 페이지 모두 아이콘 링크가 없다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="doc" id="color">
+    <div class="sh"><i>01</i><h2>색</h2><p>흰 바탕, 검은 글자, 노랑 하나. 쪽지 색은 바탕, 선, 글자 셋이 한 벌이고 검정 쪽지만 글자가 노랑이다.</p></div>
+    <h3>쪽지 네 색</h3>
+    <div class="pals" id="pals"></div>
+    <h3>형광펜</h3>
+    <div class="markers"><span><b class="mk" style="font-weight:300">한마디 남기기 ↗</b></span><span>방명록 <span class="mk" style="font-size:inherit">관리자</span></span><span style="color:var(--g)"><b class="mk" style="font-weight:300">첫 한마디</b>를 남겨주세요.</span></div>
+    <p class="note-t" style="margin-top:10px"><code>linear-gradient(transparent 62%, var(--y) 62%)</code>를 글자 바탕에 깐다. 게시판 머리, 관리자 제목, 빈 게시판 세 곳에 쓴다.</p>
+    <h3>바탕과 글자</h3>
+    <div class="wrap"><table class="tbl stack" id="base"></table></div>
+  </section>
+
+  <section class="doc" id="type">
+    <div class="sh"><i>02</i><h2>글자</h2><p>가는 명조와 산세리프 둘이 바탕이다. 쪽지 글은 손님이 고른 서체로 쓴다. 게시판 크기는 900px 높이 화면에서 잰 값이고, 실제로는 vh를 따라 움직인다.</p></div>
+    <h3>서체</h3>
+    <div class="fams">
+      <div><b style="font-family:var(--font-serif);font-weight:300">함께 달린 한 해</b><code>var(--font-serif) : 'Noto Serif KR','Nanum Myeongjo',serif</code></div>
+      <div><b style="font-family:var(--font-sans);font-weight:500">붙이기 Guestbook</b><code>var(--font-sans) : 'Inter','Noto Sans KR',system-ui,sans-serif</code></div>
+    </div>
+    <h3>쪽지 글씨 여섯</h3>
+    <div class="faces" id="faces"></div>
+    <div id="scale"></div>
+  </section>
+
+  <section class="doc" id="frame">
+    <div class="sh"><i>03</i><h2>물결 테두리</h2><p>CSS 테두리가 아니라 요소 뒤에 깐 SVG path다. 네 변을 반원 호로 나누고, 크기가 바뀌면 다시 그린다.</p></div>
+    <div class="sc-lab">
+      <div class="sc-demo">
+        <div class="sc-box" id="sc-box">물결 높이 b</div>
+        <div class="sc-ctl">
+          <label for="sc-b">b</label><input type="range" id="sc-b" min="5" max="24" value="11"><output id="sc-bo">11</output>
+          <label for="sc-w">폭</label><input type="range" id="sc-w" min="40" max="100" value="100"><output id="sc-wo">100%</output>
+        </div>
+        <div class="sc-path" id="sc-path"></div>
+      </div>
+      <div class="box">
+        <h4>그리는 법</h4>
+        <div class="wrap"><table class="tbl stack" id="sc-rule"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="doc" id="shape">
+    <div class="sh"><i>04</i><h2>모양과 선</h2><p>단추와 칩은 알약, 색 고르기는 동그라미다. 그림자는 없고 그림자 문법은 1px 선을 긋는 데만 쓴다.</p></div>
+    <h3>모서리</h3>
+    <div class="radii" id="radii"></div>
+    <h3>선과 형광펜</h3>
+    <div class="shadows" id="shadows"></div>
+    <h3>투명도</h3>
+    <div class="wrap"><table class="tbl stack" id="opacity"></table></div>
+  </section>
+
+  <section class="doc" id="space">
+    <div class="sh"><i>05</i><h2>간격과 크기</h2><p>글쓰기와 관리자는 px로 고정이다. 게시판은 큰 화면에 띄워 두는 페이지라 vh와 vw로 잡는다.</p></div>
+    <h3>고정</h3>
+    <div class="wrap"><table class="tbl stack" id="spacing"></table></div>
+    <h3>Fluid</h3>
+    <div class="wrap"><table class="tbl stack" id="fluid"></table></div>
+  </section>
+
+  <section class="doc" id="motion">
+    <div class="sh"><i>06</i><h2>움직임</h2><p>글쓰기에서는 고르는 대로 카드가 바뀐다. 게시판에서는 쪽지가 튀어나오고, 새 글이 크게 떴다가 날아가 붙고, 가만히 두면 화면이 천천히 내려간다.</p></div>
+    <h3>글쓰기</h3>
+    <div class="demos">
+      <div class="demo"><div class="view"><div class="sw-v" id="sw-v"><div class="sw c-yellow sel" data-c="yellow"></div><div class="sw c-black" data-c="black"></div><div class="sw c-white" data-c="white"></div><div class="sw c-gray" data-c="gray"></div></div></div><h4>색 고르기</h4><code>composer.paint(color)</code><p>고른 동그라미에 5px 바깥 고리가 생기고, 글쓰기 카드의 물결을 그 색으로 다시 그린다. 검정이면 카드 글자가 노랑이 된다. 트랜지션 없이 바로 바뀐다.</p></div>
+      <div class="demo"><div class="view"><div class="note c-yellow f-serif" id="face-v" style="width:190px"><div class="msg">함께 달린 한 해</div><div class="by">- GSRC</div></div></div><h4>글씨 고르기</h4><code>composer.setFont(font)</code><p>f-* 클래스를 갈아 끼운다. 서체와 함께 크기 배율과 줄 간격이 바뀐다. 누를 때마다 다음 글씨로.</p><button class="btn" id="face-go">다음 글씨</button></div>
+      <div class="demo"><div class="view"><button class="go go-v">붙이기 ↗</button></div><h4>붙이기 단추</h4><code>:active scale(.98) / :disabled opacity .35</code><p>누르는 동안 살짝 줄어든다. 보내는 동안은 흐려지고, 다 보내면 바로 게시판으로 넘어간다.</p></div>
+    </div>
+    <h3>게시판</h3>
+    <div class="demos">
+      <div class="demo"><div class="view" id="pop-v"></div><h4>쪽지 붙기</h4><code>pop .6s cubic-bezier(.2,1.4,.4,1)</code><p>0.4 배, 0도에서 시작해 크게 넘쳤다가 제 각도에 선다. 각도는 글 id로 정해서 늘 같다.</p><button class="btn" id="pop-go">다시 붙이기</button></div>
+      <div class="demo"><div class="view spot-v" id="spot-v"></div><h4>스포트라이트</h4><code>big .8s / 4.5초 / out .6s ease-in</code><p>0.3 배 -8도에서 커지며 -1.5도에 선다. 머문 뒤 왼쪽 위로 작아지며 돌아 날아간다. 실제로는 화면 전체에 흰 막을 깔고 50vw로 띄운다.</p><button class="btn" id="spot-go">다시 띄우기</button></div>
+      <div class="demo"><div class="view"><div class="toast on" style="position:static;font-size:15px;padding:7px 14px" id="toast-v">layout 2 grid</div></div><h4>레이아웃 토스트</h4><code>opacity .3s / 1.4초</code><p>키보드 1 ~ 4로 레이아웃을 바꾸면 오른쪽 아래에 검정 알약이 뜬다. 레이아웃은 컴포넌트의 Wall에서 직접 바꿔 볼 수 있다.</p><button class="btn" id="toast-go">다시 띄우기</button></div>
+    </div>
+    <h3>시간과 곡선</h3>
+    <div class="wrap"><table class="tbl stack" id="m-table"></table></div>
+    <h3>움직임 줄이기</h3>
+    <p class="note-t">원본에 <code>prefers-reduced-motion</code> 처리가 없다. 그대로 옮겨서 이 시스템에도 없다. 쓰는 쪽에서 더하려면 <code>.gsrc-gb *</code>의 animation을 끄고 자동 스크롤 간격을 길게 잡으면 된다.</p>
+  </section>
+
+  <section class="doc" id="responsive">
+    <div class="sh"><i>07</i><h2>화면 폭</h2><p>글쓰기는 폰 한 화면에 맞춘 한 열이다. 게시판은 900px과 560px 두 곳에서 바뀐다.</p></div>
+    <div class="resp">
+      <div class="wrap"><table class="tbl stack" id="m-resp"></table></div>
+      <div class="phone"><iframe src="https://studio-noe.github.io/gsrc-guestbook/" title="폰 폭의 실제 글쓰기" loading="lazy"></iframe></div>
+    </div>
+  </section>
+
+  <section class="doc" id="assets">
+    <div class="sh"><i>08</i><h2>에셋</h2><p>로고 둘(밝은 바탕용, 어두운 바탕용)과 QR을 그리는 라이브러리 하나. 아이콘은 없고 화살표는 글자 ↗ 다.</p></div>
+    <div class="assets">
+      <figure><div class="art"><img src="assets/Logos/logo-dark.svg" alt="GSRC 로고"></div><figcaption><a href="assets/Logos/logo-dark.svg">logo-dark.svg</a><span>흰 바탕용, 265x70</span></figcaption></figure>
+      <figure><div class="art dk"><img src="assets/Logos/logo-white.svg" alt="GSRC 로고 흰색"></div><figcaption><a href="assets/Logos/logo-white.svg">logo-white.svg</a><span>어두운 바탕용, 원본에서 쓰지 않음</span></figcaption></figure>
+      <figure><div class="art"><div class="qrbox" id="qr-a" style="width:100px;height:100px;padding:6px"></div></div><figcaption><a href="assets/vendor-qrcode.js">vendor-qrcode.js</a><span>qrcodejs, 게시판 QR</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="doc" id="components">
+    <div class="sh"><i>09</i><h2>컴포넌트</h2><p>원본 클래스 이름 그대로다. 원본 마크업을 옮겨 붙이면 같은 모양이 나온다. 각 README에 쓰는 법이 있다.</p></div>
+    <div id="comps"></div>
+  </section>
+</main>
+
+<script src="assets/vendor-qrcode.js"></script>
+<script src="motion.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const GH = 'https://github.com/studio-noe/noe-design-systems/blob/main/gsrc-guestbook/';
+const COMPS = [
+  ['Write', [['PostFlow', 680, '붙이기 흐름. 왼쪽 폰에서 붙이면 오른쪽 큰 화면에 NEW가 뜨고, 폰은 게시판으로 넘어간다.'],
+    ['WritePage', 760, '글쓰기 페이지 전체. 물결 카드, 닉네임, 색, 글씨, 붙이기.'],
+    ['Pickers', 300, '색 동그라미 넷과 글씨 칩 여섯.'],
+    ['Buttons', 330, '붙이기, 테두리 단추, 머리말 링크, 관리자 단추.']]],
+  ['Frame', [['Scallop', 520, '물결 테두리. 높이 b와 색 네 벌, 폭을 바꾸면 다시 그린다.']]],
+  ['Wall', [['Wall', 680, '게시판. 레이아웃 넷과 새 글, 자동 스크롤.'],
+    ['Note', 760, '쪽지 네 색과 글씨 여섯.'],
+    ['Spotlight', 560, '새 글 스포트라이트.'],
+    ['States', 560, '마감 화면, 빈 게시판, 토스트, 오류 문구.']]],
+  ['Admin', [['Admin', 620, '관리자 목록. 숨기기, 삭제, 마감, CSV.']]],
+];
+const SECS = [['overview', '개요'], ['color', '색'], ['type', '글자'], ['frame', '물결 테두리'], ['shape', '모양과 선'], ['space', '간격과 크기'], ['motion', '움직임'], ['responsive', '화면 폭'], ['assets', '에셋'], ['components', '컴포넌트']];
+const pad = n => String(n).padStart(2, '0');
+const rows = (cols, list, f) => `<thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${list.map(f).join('')}</tbody>`;
+const chip = (v, label) => `<span class="chip"><i style="background:${v}"></i><code>${label}</code></span>`;
+const KO = { yellow: '노랑', black: '검정', white: '흰색', gray: '회색' };
+
+fetch('tokens.json').then(r => r.json()).then(t => {
+  const nType = t.type.groups.reduce((n, g) => n + g.styles.length, 0);
+  $('m-ref').textContent = t.meta.ref;
+  $('m-count').textContent = `토큰 ${t.color.tokens.length + nType + t.spacing.tokens.length + t.radius.tokens.length + t.shadow.tokens.length + t.opacity.tokens.length + t.fluid.tokens.length}개, 컴포넌트 ${COMPS.flatMap(g => g[1]).length}개`;
+
+  $('pals').innerHTML = Object.entries(GUEST.PAL).map(([k, p], i) => `<figure><div class="note c-${k} f-serif" data-pal><div class="msg">${['올해 처음 하프 완주', '새벽 한강 바람', '비 오는 날 인터벌', '내년엔 풀코스'][i]}</div><div class="by">- GSRC</div></div><figcaption><b>c-${k}</b> ${KO[k]}<code>바탕 ${p[0]} / 선 ${p[1]} / 글자 ${p[2]}</code></figcaption></figure>`).join('');
+  document.querySelectorAll('[data-pal]').forEach(n => GUEST.cloudNote(n));
+  $('base').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.color.tokens,
+    c => `<tr><td class="name">${chip(c.value, c.name)}</td><td><code>${c.value}</code></td><td class="use">${c.usage}</td></tr>`);
+
+  $('faces').innerHTML = t.type.faces.list.map(f => `<div class="f-${f.id}"><p>함께 달린 한 해, 고마웠어요</p><small><b style="color:var(--ink)">${f.label}</b> f-${f.id} / 크기 x${f.fsc} / 줄 ${f.flh}<br><code>${t.type.families[f.family].split(',')[0]}</code></small></div>`).join('');
+  $('scale').innerHTML = t.type.groups.map(g => `<h3>${g.name}</h3><div class="scale">${g.styles.map(s =>
+    `<div class="ts"><div><b>${s.name}</b><span class="mono">${s.fontSize} / ${s.lineHeight} / ${s.fontWeight}${s.letterSpacing ? ' / ' + s.letterSpacing : ''}</span></div>
+      <div class="sample"><p style="font-family:var(--font-${g.family});font-size:min(${s.fontSize}, 9vw);line-height:${s.lineHeight};font-weight:${s.fontWeight};letter-spacing:${s.letterSpacing || 'normal'}">${s.name === 'wall-cta' || s.name === 'empty' ? `<span class="mk">${s.sample}</span>` : s.sample}</p><small>${s.usage}</small></div></div>`).join('')}</div>`).join('');
+
+  $('radii').innerHTML = t.radius.tokens.map(x => `<figure><i style="border-radius:${x.value}"></i><b>${x.name.replace('radius-', '')}</b><span>${x.value}</span><p class="note-t" style="font-size:12.5px;margin-top:6px">${x.usage}</p></figure>`).join('');
+  const SH = { outline: '<div style="width:56px;height:56px;border-radius:50%;background:var(--y);box-shadow:var(--outline)"></div>',
+    'scallop-stroke': '<div class="sc-mini" style="width:130px;height:70px"></div>',
+    marker: '<span style="font-family:var(--font-serif);font-weight:300;font-size:24px;letter-spacing:-.04em;background:var(--marker)">한마디 남기기</span>' };
+  $('shadows').innerHTML = t.shadow.tokens.map(x => `<figure><div class="sw-d">${SH[x.name]}</div><b>${x.name}</b><code>${x.value}</code><p>${x.usage}</p></figure>`).join('');
+  document.querySelectorAll('.sc-mini').forEach(n => GUEST.scallop(n, { fill: '#ffffff', stroke: '#0f0f02', b: 9 }));
+  $('opacity').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.opacity.tokens, x => `<tr><td class="name"><code>${x.name}</code></td><td><code>${x.value}</code></td><td class="use">${x.usage}</td></tr>`);
+  $('spacing').innerHTML = rows(['토큰', '값', '', '쓰는 곳'], t.spacing.tokens,
+    x => `<tr><td class="name"><code>${x.name}</code></td><td><code>${x.value}</code></td><td style="width:60px">${/^\d+px$/.test(x.value) && parseInt(x.value) < 60 ? `<span class="bar-s" style="width:${x.value}"></span>` : ''}</td><td class="use">${x.usage}</td></tr>`);
+  $('fluid').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.fluid.tokens, x => `<tr><td class="name"><code>${x.name}</code></td><td><code>${x.value}</code></td><td class="use">${x.usage}</td></tr>`);
+});
+
+/* ── 물결 실험 ── */
+const scBox = $('sc-box');
+const scDraw = () => { const b = +$('sc-b').value, w = +$('sc-w').value; $('sc-bo').textContent = b; $('sc-wo').textContent = w + '%';
+  scBox.style.width = w + '%'; GUEST.scallop(scBox, { fill: '#FFD600', stroke: '#0f0f02', b });
+  requestAnimationFrame(() => { const W = scBox.offsetWidth, H = scBox.offsetHeight, iw = W - 2 * b, ih = H - 2 * b;
+    $('sc-path').textContent = `${W} x ${H}px / 가로 물결 ${Math.max(2, Math.round(iw / (b * 2.2)))}개, 세로 ${Math.max(2, Math.round(ih / (b * 2.2)))}개 / 호 하나 ${(iw / Math.max(2, Math.round(iw / (b * 2.2)))).toFixed(1)}px`; }); };
+$('sc-b').oninput = $('sc-w').oninput = scDraw; scDraw();
+new ResizeObserver(() => scDraw()).observe(scBox.parentElement);
+$('sc-rule').innerHTML = rows(['무엇', '값', '설명'], [
+  ['물결 수', 'round((변 - 2b) / 2.2b)', '변마다 정수 개, 최소 2개. 폭이 바뀌면 개수가 바뀐다.'],
+  ['한 물결', '반지름 (폭/2, b)', 'SVG A 명령. 위, 오른쪽, 아래, 왼쪽 순서로 시계 방향.'],
+  ['선', '1.5px', '검은 쪽지는 바탕과 선이 같은 색이다.'],
+  ['크기 재기', 'offsetWidth / offsetHeight', '기울어지거나 커지는 중이어도 제 크기로 그린다.'],
+  ['다시 그리기', 'ResizeObserver', '요소 크기가 바뀔 때마다.'],
+  ['높이 b', '7 / 9 / 11 / 2.2vh', '게시판 최소, 쪽지 기본, 글쓰기 카드, 스포트라이트.'],
+], r => `<tr><td class="name">${r[0]}</td><td><code>${r[1]}</code></td><td class="use">${r[2]}</td></tr>`);
+
+/* ── 움직임 데모 ── */
+$('sw-v').onclick = e => { const s = e.target.closest('.sw'); if (!s) return; $('sw-v').querySelectorAll('.sw').forEach(x => x.classList.toggle('sel', x === s)); };
+let fi = 0; const faceV = $('face-v'); GUEST.cloudNote(faceV);
+$('face-go').onclick = () => { const was = GUEST.FONTS[fi]; fi = (fi + 1) % GUEST.FONTS.length; faceV.classList.replace('f-' + was, 'f-' + GUEST.FONTS[fi]); };
+const popOnce = () => { $('pop-v').innerHTML = GUEST.noteHTML({ id: 'pop', color: 'yellow', font: 'serif', message: '내년엔 풀코스 같이 가요!', nickname: '달리는곰' }, `style="--r:${GUEST.rot('pop7')}"`);
+  const n = $('pop-v').firstChild; n.classList.add('pop-n'); n.style.setProperty('--r', GUEST.rot('pop7')); GUEST.cloudNote(n, { b: 8 }); };
+$('pop-go').onclick = popOnce; popOnce();
+let spotT; const spotOnce = () => { clearTimeout(spotT); $('spot-v').innerHTML = '<div class="cloud in f-serif">오늘 처음 왔는데 다들 너무 반가워요<div style="font:500 12px var(--font-sans);margin-top:8px">- 파랑</div></div>';
+  const c = $('spot-v').firstChild; GUEST.scallop(c, { fill: '#ffffff', stroke: '#0f0f02', b: 9 });
+  spotT = setTimeout(() => { c.classList.remove('in'); c.classList.add('out'); }, 4500); };
+$('spot-go').onclick = spotOnce; spotOnce();
+let tt; $('toast-go').onclick = () => { const t = $('toast-v'); t.classList.remove('on'); clearTimeout(tt); setTimeout(() => { t.classList.add('on'); tt = setTimeout(() => t.classList.remove('on'), 1400); }, 320); };
+const tr = (cols, list) => rows(cols, list, r => `<tr><td class="name">${r[0]}</td><td><code>${r[1]}</code></td><td>${r[2]}</td><td class="use">${r[3]}</td></tr>`);
+$('m-table').innerHTML = tr(['대상', '어디', '시간과 곡선', '설명'], [
+  ['쪽지 붙기', '.wall .note', 'pop .6s cubic-bezier(.2,1.4,.4,1) both', '게시판에 처음 그려질 때. 0.4 배, 0도에서 시작.'],
+  ['스포트라이트 등장', '.spot .cloud', 'big .8s cubic-bezier(.2,1.3,.4,1) both', '0.3 배 -8도에서 -1.5도로.'],
+  ['스포트라이트 머묾', 'spot()', '4,500ms', '그 뒤 out을 붙이고 600ms 기다린다.'],
+  ['스포트라이트 퇴장', '.spot .cloud.out', 'out .6s ease-in forwards', '-30vw, -30vh로 0.2 배, -20도.'],
+  ['다음 새 글', 'spot()', '300ms 뒤', '기다리는 글을 하나씩 띄운다.'],
+  ['자동 스크롤', 'setInterval', '15초마다 90%, smooth', 'flow에서만. 끝에 닿으면 맨 위로. 스포트라이트 중에는 쉰다.'],
+  ['손으로 굴리면', 'wheel, pointerdown', '60초 쉼', '그동안 자동 스크롤을 멈춘다.'],
+  ['레이아웃 토스트', '.toast', 'opacity .3s, 1,400ms', '키보드 1 ~ 4.'],
+  ['붙이기 단추', 'button.go:active', 'scale(.98)', '트랜지션 없이 바로.'],
+  ['색, 글씨 고르기', 'paint, setFont', '바로', '물결을 다시 그리고 f-* 를 갈아 끼운다.'],
+]);
+$('m-resp').innerHTML = tr(['무엇', '어디', '바뀌는 곳', '설명'], [
+  ['글쓰기', '.gb-write', '늘 한 열, 100dvh', '물결 카드가 남는 높이를 채운다. 아래 여백은 안전 영역과 14px 중 큰 값.'],
+  ['게시판 머리', '.top', '900px 아래 px로', '로고 28px, 날짜만, 링크 14px. QR과 "QR 찍고" 를 뺀다.'],
+  ['게시판 쪽지', '.wall .note', '560px 아래', '글자 13px, 안쪽 12px, 기울기 45%.'],
+  ['flow 칸 수', 'flowPage', '폭 / 340, 2 ~ 6', '폰에서도 최소 2칸이다.'],
+  ['스포트라이트', '.spot .cloud', '바뀌지 않음', '폭 50vw 그대로라 폰에서는 좁고 길어진다.'],
+]);
+try { new QRCode($('qr-a'), { text: 'https://studio-noe.github.io/gsrc-guestbook/', width: 256, height: 256, correctLevel: QRCode.CorrectLevel.M }); } catch (e) {}
+
+/* ── 컴포넌트 ── */
+$('comps').innerHTML = COMPS.map(([g, list]) => `<h3>${g}</h3>` + list.map(([n, h, d]) => `
+  <article class="comp" id="c-${n}"><header><div><h4>${n}</h4><p>${d}</p></div>
+    <nav><a href="components/${n}/preview.html">미리보기 열기</a><a href="${GH}components/${n}/README.md">README</a></nav></header>
+    <div class="canvas"><iframe src="components/${n}/preview.html" style="height:${h}px" data-h="${h}" title="${n}" loading="lazy"></iframe></div></article>`).join('')).join('');
+/* 미리보기 높이는 PC 기준이라 폰에서 접히면 넘친다. 불러온 뒤 한 번만 내용 높이에 맞춘다.
+   게시판처럼 vh로 크는 화면(WritePage, Wall, Spotlight)은 계속 따라가면 끝없이 커져서 맞추지 않는다 */
+const VH = ['WritePage', 'Wall', 'Spotlight'];
+const fit = f => { const d = f.contentDocument; if (!d) return; d.fonts.ready.then(() => { f.style.height = Math.max(+f.dataset.h, d.documentElement.scrollHeight) + 'px'; }); };
+const frames = document.querySelectorAll('.canvas iframe');
+frames.forEach(f => f.addEventListener('load', () => { if (!VH.includes(f.title)) fit(f); }));
+let rw = innerWidth; addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth;
+  frames.forEach(f => { if (!VH.includes(f.title)) { f.style.height = f.dataset.h + 'px'; fit(f); } }); });
+
+/* ── 목차 ── */
+const toc = $('toc');
+toc.innerHTML = SECS.map(([id, ko], i) => `<li><a href="#${id}"><i>${pad(i)}</i>${ko}</a></li>`).join('') +
+  `<li class="sub">${COMPS.flatMap(g => g[1]).map(([n]) => `<a href="#c-${n}">${n}</a>`).join('')}</li>`;
+const watch = (targets, links, onMark) => { const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+  links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); onMark?.(links.find(a => a.hash === '#' + e.target.id)); }),
+  { rootMargin: '-30% 0px -65% 0px' }); targets.forEach(t => io.observe(t)); };
+watch(document.querySelectorAll('section.doc'), [...toc.querySelectorAll(':scope > li > a')],
+  a => { if (a && innerWidth < 1024) toc.scrollTo({ left: a.offsetLeft - toc.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); });
+watch(document.querySelectorAll('.comp'), [...toc.querySelectorAll('.sub a')]);
+</script>
+</body>
+</html>

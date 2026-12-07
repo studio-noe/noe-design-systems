@@ -1,0 +1,59 @@
+<!-- @dsCard group="G-LAB" height=620 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Calendar</title>
+<style>.pv{padding:22px 0 30px}.cap{font:600 10px/1 var(--font-sans);letter-spacing:.14em;color:var(--dim);margin:0 0 14px}</style></head>
+<body class="glab" style="margin:0">
+<div class="pv"><div class="wrap" style="padding-bottom:0">
+  <p class="cap">달력 / 훈련일을 누르면 시트가 열린다</p>
+  <div id="cal"></div>
+  <div class="callegend">
+    <span><em class="t"></em>목요일 트랙</span>
+    <span><em class="l"></em>일요일 장거리</span>
+    <span class="lg-r"><em class="r"></em>대회</span>
+    <span><em class="tp"></em>테이퍼링</span>
+  </div>
+</div></div>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
+  <div class="sheet-hd"><h3 id="sheet-t"></h3><span class="wd" id="sheet-d"></span><button type="button" id="sheet-x">닫기</button></div>
+  <div class="sheet-bd" id="sheet-bd"></div>
+</aside>
+<script src="../../motion.js"></script>
+<script>
+/* 견본 시즌 : 목요일 19번, 일요일은 사흘 뒤. 오늘은 2026-12-07로 고정한다 */
+const TODAY = '2026-12-07', TYPES = ['인터벌', '파틀렉', '역치'];
+const iso = d => d.toISOString().slice(0, 10);
+const weeks = [...Array(19)].map((_, k) => { const t = new Date(Date.UTC(2026, 7, 13 + 7 * k));
+  return { n: k + 1, thu: iso(t), sun: iso(new Date(+t + 3 * 864e5)), label: TYPES[k % 3],
+    race: k === 11 ? 'JTBC 마라톤' : k === 18 ? '고양 하프' : '' }; });
+const upcoming = weeks.find(w => w.sun >= TODAY);
+const marks = {};
+weeks.forEach(w => { marks[w.thu] = { n: w.n, kind: 't', label: w.label, thu: w.thu };
+  marks[w.sun] = { n: w.n, kind: 'l', label: '장거리', race: w.race, thu: w.thu }; });
+const months = BS.months(weeks[0].thu.split('-').map(Number), weeks.at(-1).sun.split('-').map(Number));
+const pad = n => String(n).padStart(2, '0');
+let mi = months.findIndex(([y, m]) => upcoming.thu.startsWith(`${y}-${pad(m)}`));
+const cal = document.getElementById('cal');
+function draw() {
+  const [y, m] = months[mi], key = `${y}-${pad(m)}`;
+  const wks = weeks.filter(w => w.thu.startsWith(key) || w.sun.startsWith(key)), a = wks[0], b = wks.at(-1);
+  cal.innerHTML = BS.month(y, m, { marks, today: TODAY, upcoming: upcoming.n, taperFrom: weeks.at(-2).thu, taperTo: '2026-12-20',
+    span: !wks.length ? '' : a === b ? `${a.n}주차` : `${a.n}~${b.n}주차` });
+  const nav = cal.querySelectorAll('.mnav'); nav[0].disabled = mi === 0; nav[1].disabled = mi === months.length - 1;
+}
+draw();
+const S = BS.sheet(document.getElementById('sheet'), document.getElementById('scrim'));
+cal.addEventListener('click', e => {
+  const nav = e.target.closest('.mnav');
+  if (nav && !nav.disabled) { mi = Math.max(0, Math.min(months.length - 1, mi + +nav.dataset.d)); return draw(); }
+  const btn = e.target.closest('.daybtn'); if (!btn) return;
+  const w = weeks[btn.dataset.w - 1], l = btn.dataset.k === 'l', md = d => `${+d.slice(5, 7)}/${+d.slice(8)}`;
+  S.open(`${w.n}주차`, l ? `${md(w.sun)}(일)` : `${md(w.thu)}(${BS.dw(w.thu)})`,
+    (w.race ? `<p class="rcline"><b>대회</b>${w.race}</p>` : '') +
+    `<div class="blk"><h3><b>${l ? '일요일' : BS.dw(w.thu) + '요일'}</b><span>${l ? '일요일 장거리 25km' : '트랙 ' + w.label}</span></h3>
+     <ul class="rules"><li>시트 본문은 이번 주 훈련과 같은 블록이다</li><li>Esc, 덮개, 닫기로 닫힌다</li></ul></div>`);
+});
+</script>
+</body>
+</html>

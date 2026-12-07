@@ -1,0 +1,47 @@
+<!-- @dsCard group="Cells" height=620 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK&family=DM+Mono:wght@500&family=Gasoek+One&family=Gothic+A1:wght@400;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Grid</title></head>
+<body class="ep-print">
+<section id="s2">
+  <div class="grid g2u">
+    <div class="cell">
+      <span class="tag">01 / COURSE</span>
+      <h1 class="disp kr ttl rv">은평둘레길</h1>
+      <div class="body lede rv d1">
+        <div class="cols">
+          <p>봉산해맞이길, 앵봉산 생태길, 백련산 불광천길, 은평 북한산 둘레길, 이말산 묘역길. 은평둘레길은 다섯 개 구간으로 이루어져 있으며, 봉산과 앵봉산, 백련산, 북한산, 이말산을 지난다. 내가 속한 구파발천 러닝크루 GSRC에서는 봉산과 앵봉산을 묶어 &lsquo;봉앵봉&rsquo;이라 부른다.</p>
+          <p>산에는 경계가 없다. 능선은 봉산에서 북한산까지 이어진다. 경계를 나눈 것은 사람이다. 산길에는 이름이 붙고, 행정구역은 구와 동으로 나뉜다.</p>
+          <p>2026년 7월 12일과 10월 25일, 두 차례 은평둘레길을 달렸다. 두 번의 주행 경로는 조금씩 달랐다. 아래는 10월 25일 달린 코스의 고도 프로파일이다. 최저 고도는 18 m, 최고 고도는 233 m였다.</p>
+          <p>사진과 영상을 촬영한 위치에는 점을 표시했다. 점의 농도는 촬영 당시의 심박을 나타낸다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cell big rv d1">
+      <span class="tag">02 / THE RUN</span>
+      <div class="n"><span data-cu="21.25" data-dp="2">0.00</span><u> km</u></div>
+      <dl>
+        <dt>누적 상승</dt><dd><span data-cu="1171" data-sep="1">0</span> m</dd>
+        <dt>달린 시간</dt><dd>4시간 52분</dd>
+        <dt>평균 심박</dt><dd><span data-cu="141">0</span> bpm</dd>
+        <dt>최고 심박</dt><dd><span data-cu="180">0</span> bpm</dd>
+        <dt>고도</dt><dd>18&ndash;233 m</dd>
+        <dt>기록</dt><dd>2026.10.25 (일)</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<script src="../../assets/data.js"></script>
+<script src="../../motion.js"></script>
+<script>
+/* 셀 격자 : 01 COURSE와 02 THE RUN. 보이면 제목이 줄째로 올라오고 숫자가 1.1초에 걸쳐 오른다.
+   사진 열 장과 플라이오버만 assets에 있고, 나머지 컷은 배포본(studio-noe.github.io/ep_mt_archive/web/)에서 읽는다 */
+const LOCAL = new Set(['IMG_8828', 'IMG_8841', 'IMG_8888', 'IMG_8905', 'IMG_8920', 'IMG_8979', 'IMG_9025', 'IMG_9064', 'IMG_9081', 'IMG_9113']);
+const media = p => (LOCAL.has(p.n) ? '../../assets/media/' : 'https://studio-noe.github.io/ep_mt_archive/web/') + p.n + (p.t === 'v' ? '.mp4' : '.jpg');
+const api = EPPRINT.mount({ D: window.D, media, boundary: '../../assets/boundary.svg' });
+</script>
+</body>
+</html>

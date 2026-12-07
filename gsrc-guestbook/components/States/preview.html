@@ -1,0 +1,37 @@
+<!-- @dsCard group="Wall" height=560 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;600&family=Orbit&family=Black+Han+Sans&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>States</title>
+<style>
+.pad{padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 18px}
+.cell{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cell>span{font:400 11px/1.4 ui-monospace,Menlo,monospace;color:var(--g);letter-spacing:0}
+.frame{border:1px solid var(--line);border-radius:6px;overflow:hidden;position:relative;height:440px;display:flex;flex-direction:column}
+.frame.short{height:200px}
+.frame .done{padding:20px}
+.frame .wall{flex:1}
+/* 원본은 4vh. 이 미리보기는 높이가 내용을 따라 늘어나서, 900px 높이 화면의 값 36px 로 고정한다 */
+.frame .empty{font-size:36px}
+.stack{display:grid;gap:22px;align-content:start}
+.toast.demo{position:static;opacity:.9;align-self:flex-start;font-size:16px;padding:7px 14px}
+.gb-write{height:auto;overflow:visible;padding:0}
+</style></head>
+<body class="gsrc-gb">
+<div class="pad">
+  <div class="cell"><div class="frame"><div class="done" id="locked">
+    <img src="../../assets/Logos/logo-dark.svg" alt="">
+    <h2 class="serif">작성 마감</h2>
+    <p>방명록 작성이 종료됐어요.<br>참여해주셔서 감사합니다.</p>
+    <a class="ghost" href="#">게시판 보기 ↗</a>
+  </div></div><span>.done : 관리자가 마감하면 글쓰기 폼 대신</span></div>
+  <div class="cell"><div class="frame"><div class="wall L-flow"><div class="empty"><div>아직 비어 있어요.<br><b>첫 한마디</b>를 남겨주세요.</div></div></div></div><span>.empty : 글이 하나도 없는 게시판 (4vh, 900px 높이에서 36px)</span></div>
+  <div class="stack">
+    <div class="cell"><div class="toast demo">layout 2 grid</div><span>.toast : 레이아웃을 바꾸면 1.4초 (원본 1.8vh)</span></div>
+    <div class="cell gb-write"><div class="err" style="text-align:left">닉네임과 한마디를 모두 적어주세요.</div><span>.err : 서버가 돌려준 오류를 네 가지 문장으로 바꿔 보여준다</span></div>
+    <div class="cell gb-write"><div class="err" style="text-align:left">너무 빨라요. 잠시 후 다시 시도해주세요.</div><span>too_many</span></div>
+    <div class="cell gb-write"><div class="err" style="text-align:left">작성이 마감됐어요.</div><span>locked : 이때는 마감 화면으로 바꾼다</span></div>
+    <div class="cell gb-write"><div class="err" style="text-align:left">등록에 실패했어요. 다시 시도해주세요.</div><span>그 밖의 오류</span></div>
+  </div>
+</div>
+</body>
+</html>

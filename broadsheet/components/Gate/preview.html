@@ -1,0 +1,26 @@
+<!-- @dsCard group="G-LAB" height=720 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Gate</title>
+<style>.glab .gate{position:absolute;min-height:100%}</style></head>
+<body class="glab" style="margin:0;min-height:100vh;position:relative">
+<div class="gate" id="gate">
+  <video class="gatevid" src="../../assets/Images/gate.mp4" poster="../../assets/Images/gate.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <div class="gatebox">
+    <div class="eyebrow"><span><b>[G&#xFF65;LAB]</b> GSRC 구파발천 러닝크루 훈련팀</span><span class="r">2026 하반기</span></div>
+    <h1><em>G&#xFF65;LAB</em></h1>
+    <p class="msg">구파발 훈련팀 전용 훈련표입니다.<br>카카오로 로그인하세요.</p>
+    <div><a class="kakao" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.5 1.7 4.7 4.2 6L6 20.3c-.1.4.3.7.6.5l4.7-3.1c.2 0 .5.1.7.1 5.1 0 9.2-3.2 9.2-7.6S17.1 3 12 3z"/></svg>카카오로 로그인</a></div>
+    <form id="gatef" autocomplete="off" onsubmit="event.preventDefault();document.getElementById('gatee').innerHTML='<b>코드가 맞지 않습니다</b>'">
+      <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="네 자리 숫자" aria-label="입장코드">
+      <button type="submit">들어가기</button>
+    </form>
+    <p class="err" id="gatee" role="status" aria-live="polite"></p>
+    <p class="foot">
+      <span class="ft-l"><a class="fl" href="#">@gsrc_runcrew<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" aria-hidden="true"><path d="M4 10 10.3 3.7"/><path d="M5.2 3.7h5.1v5.1"/></svg></a><a class="fl" href="#">@g.lab.gsrc<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" aria-hidden="true"><path d="M4 10 10.3 3.7"/><path d="M5.2 3.7h5.1v5.1"/></svg></a></span>
+      <span class="ft-r"><a class="fl" href="#">@_noe.noe.noe_<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" aria-hidden="true"><path d="M4 10 10.3 3.7"/><path d="M5.2 3.7h5.1v5.1"/></svg></a></span>
+    </p>
+  </div>
+</div>
+</body>
+</html>

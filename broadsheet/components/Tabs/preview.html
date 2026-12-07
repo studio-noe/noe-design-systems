@@ -1,0 +1,53 @@
+<!-- @dsCard group="Navigation" height=420 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Tabs</title>
+<style>body{margin:0}.pv{padding:22px 0 26px}.pv+.pv{border-top:1px dashed var(--hair)}.cap{font:600 10px/1 var(--font-sans);letter-spacing:.14em;color:var(--dim);margin:0}.panel{padding:16px 0 0;font-size:13.5px;color:var(--dim)}.glab .tabs{margin-top:14px}.jtr .tabs{margin-top:0}</style></head>
+<body>
+<div class="jtr pv"><div class="wrap" style="padding-bottom:0">
+  <p class="cap" style="margin-bottom:14px">JTR 40J / 좌우 화살표 키로도 옮긴다</p>
+  <div class="tabs" role="tablist" aria-label="코스 선택" id="jt">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">대회 코스</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false">인왕산 / 안산</button>
+    <button role="tab" id="t2b" aria-controls="p2b" aria-selected="false">불수사도</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false">비교</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1" class="panel">대회 코스 패널. 요약 수치, 고도 프로파일, CP 표, 지도.</div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" class="panel" hidden>인왕산 / 안산 모의 패널.</div>
+  <div role="tabpanel" id="p2b" aria-labelledby="t2b" class="panel" hidden>불수사도 패널. 안에 실측 / GPX 뷰 토글이 있다.</div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" class="panel" hidden>비교 패널. 2단 프로파일 대조.</div>
+</div></div>
+<div class="glab pv"><div class="wrap" style="padding-bottom:0">
+  <p class="cap">G-LAB / 탭마다 오른쪽 보조 토글이 바뀐다</p>
+  <section id="board" style="margin:0">
+    <div class="tabs" role="tablist" aria-label="훈련표 보기">
+      <button type="button" role="tab" data-t="now" aria-selected="true">이번주 훈련</button>
+      <button type="button" role="tab" data-t="all" aria-selected="false">전체 일정</button>
+      <div class="tabctl">
+        <div class="vt mini" id="viewmode" data-for="now" role="group" aria-label="보기 범위">
+          <button type="button" data-m="all" aria-pressed="false">전체</button>
+          <button type="button" data-m="pick" aria-pressed="true"><b>3조</b><i>&#9656;</i></button>
+        </div>
+        <div class="vt mini" id="viewtabs" data-for="all" role="group" aria-label="보기 방식" hidden>
+          <button type="button" data-v="list" aria-pressed="false">주차별</button>
+          <button type="button" data-v="cal" aria-pressed="true">달력</button>
+        </div>
+      </div>
+    </div>
+    <div data-tab="now" class="panel">이번 주 훈련 패널.</div>
+    <div data-tab="all" class="panel" hidden>
+      <div data-view="list" hidden>주차별 목록.</div>
+      <div data-view="cal">달력.</div>
+    </div>
+  </section>
+</div></div>
+<script src="../../motion.js"></script>
+<script>
+BS.tabs(document.getElementById('jt'));
+BS.board(document.getElementById('board'));
+BS.views(document.getElementById('viewtabs'), document.getElementById('board'));
+document.getElementById('viewmode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  [...b.parentNode.children].forEach(x => x.setAttribute('aria-pressed', x === b)); });
+</script>
+</body>
+</html>

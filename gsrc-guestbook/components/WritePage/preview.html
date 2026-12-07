@@ -1,0 +1,70 @@
+<!-- @dsCard group="Write" height=760 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;600&family=Orbit&family=Black+Han+Sans&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>WritePage</title>
+<style>
+/* 미리보기 틀 : 넓은 화면에서는 폰 폭(430px) 가운데에 둔다. 원본에는 없는 줄이다 */
+html{background:#f4f4ef}
+.gb-write{max-width:430px;margin:0 auto}
+</style></head>
+<body class="gsrc-gb gb-write">
+<div class="bar"><img class="logo" src="../../assets/Logos/logo-dark.svg" alt="GSRC"><span id="date">2026.12.04 FRI</span><a href="../Wall/preview.html">게시판 ↗</a></div>
+
+<form id="form" autocomplete="off">
+  <div class="hero f-serif" id="hero">
+    <textarea id="msg" maxlength="200" placeholder="올해 함께 달리며 기억에 남은 순간은? 크루에 한마디 남겨주세요♡" required></textarea>
+    <div class="cnt"><span id="n">0</span> / 200</div>
+  </div>
+  <div class="row">
+    <div class="f"><label for="nick">닉네임</label><input id="nick" maxlength="20" placeholder="이름 or 닉네임" required></div>
+  </div>
+  <div class="sr"><b>색</b>
+    <div class="swatches" id="sws">
+      <div class="sw c-yellow sel" data-c="yellow"></div>
+      <div class="sw c-black" data-c="black"></div>
+      <div class="sw c-white" data-c="white"></div>
+      <div class="sw c-gray" data-c="gray"></div>
+    </div>
+  </div>
+  <div class="sr fr"><b>글씨</b>
+    <div class="fonts" id="fts">
+      <div class="ft f-serif sel" data-f="serif">기본</div>
+      <div class="ft f-orbit" data-f="orbit">궤도</div>
+      <div class="ft f-black" data-f="black">검은</div>
+      <div class="ft f-cucumber" data-f="cucumber">오이</div>
+      <div class="ft f-dos" data-f="dos">도스</div>
+      <div class="ft f-gunham" data-f="gunham">군함</div>
+    </div>
+  </div>
+  <button class="go" id="go" type="submit">붙이기 ↗</button>
+  <div class="err" id="err"></div>
+</form>
+
+<script src="../../motion.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const C=GUEST.composer($('hero'));
+$('msg').addEventListener('input',()=>{$('n').textContent=$('msg').value.length});
+$('sws').addEventListener('click',e=>{const s=e.target.closest('.sw'); if(!s) return;
+  document.querySelectorAll('.sw').forEach(x=>x.classList.remove('sel')); s.classList.add('sel'); C.paint(s.dataset.c);});
+function setFont(f){ if(!GUEST.FONTS.includes(f)) return; C.setFont(f); document.querySelectorAll('.ft').forEach(x=>x.classList.toggle('sel',x.dataset.f===C.font));
+  try{localStorage.setItem('gb_font',f)}catch(e){} }
+$('fts').addEventListener('click',e=>{const t=e.target.closest('.ft'); if(t) setFont(t.dataset.f)});
+// 원본처럼 고른 글씨와 닉네임을 이 기기에 기억한다
+try{const f=localStorage.getItem('gb_font'); if(f) setFont(f);}catch(e){}
+try{const n=localStorage.getItem('gb_nick'); if(n) $('nick').value=n;}catch(e){}
+/* 서버 대신 : 원본은 submit_post를 부르고, 성공하면 게시판(wall.html)으로 바로 넘어간다.
+   여기서는 글을 sessionStorage에 넣고 Wall 미리보기로 넘어간다. 바깥 틀(PostFlow)이 있으면 큰 화면 게시판에도 알린다. */
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault(); $('err').textContent=''; $('go').disabled=true;
+  if(!$('nick').value.trim()||!$('msg').value.trim()){ $('err').textContent='닉네임과 한마디를 모두 적어주세요.'; $('go').disabled=false; return; }
+  await new Promise(r=>setTimeout(r,350));
+  const p={id:'w'+Date.now().toString(36),nickname:$('nick').value,message:$('msg').value,color:C.color,font:C.font,created_at:new Date().toISOString()};
+  try{const l=JSON.parse(sessionStorage.getItem('gb_demo')||'[]'); l.push(p); sessionStorage.setItem('gb_demo',JSON.stringify(l));}catch(e){}
+  try{localStorage.setItem('gb_nick',$('nick').value)}catch(e){}
+  if(parent!==window) parent.postMessage({gb:'post',post:p},'*');
+  location.href='../Wall/preview.html'+(parent!==window?'?bare':'');   // 다 썼으면 바로 게시판으로
+});
+</script>
+</body>
+</html>

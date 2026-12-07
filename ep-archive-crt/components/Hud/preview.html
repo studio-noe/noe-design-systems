@@ -1,0 +1,62 @@
+<!-- @dsCard group="Controls" height=420 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK&family=Press+Start+2P&family=DM+Mono:wght@400;500&family=Gasoek+One&family=Gothic+A1:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Hud</title>
+<style>
+  /* 미리보기 전용 : 사진 한 장을 바탕에 깔고, 02 패널을 위쪽 띠 아래로 끌어올린다(원본은 능선 띠 위 168px) */
+  .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.3) brightness(.7)}
+  .br{bottom:24px}
+  .demo-ctl{position:absolute;left:18px;bottom:20px;z-index:40;display:flex;gap:8px}
+  .demo-ctl button{font:400 9.5px var(--font-mono);letter-spacing:.16em;color:var(--mist);background:rgba(0,0,0,.5);border:1px solid #8a8378;padding:8px 12px;cursor:pointer}
+  .demo-ctl button:hover{border-color:var(--red);color:var(--red)}
+</style></head>
+<body class="ep-crt">
+<div id="stage">
+  <img class="bgimg" src="../../assets/media/IMG_8979.jpg" alt="">
+  <div class="crt"></div><div class="bezel"></div>
+  <div class="hud" id="hud">
+    <div class="pan tl">
+      <h1>ep_mt_archive</h1>
+      <div class="cut">CH-<span id="chno">01</span> / <span id="pn">IMG_8979</span></div>
+      <div class="addrv" id="addr">은평구 불광1동</div>
+    </div>
+    <div class="pan tr">
+      <div class="sm" id="sdate">2026.10.25</div>
+      <div class="big" id="stime">08:23:28</div>
+    </div>
+    <div class="pan br">
+      <div class="ph">02 기록</div>
+      <div class="stats">
+        <div class="st"><span class="lbl">거리</span><span class="num" id="mkm">0.0<span class="u">km</span></span></div>
+        <div class="st hr"><span class="lbl">심박</span><span class="num" id="mhr">103<span class="u">bpm</span></span></div>
+        <div class="st ele"><span class="lbl">고도</span><span class="num" id="mele">55<span class="u">m</span></span></div>
+        <div class="st seq"><span class="lbl">미디어</span><span class="num" id="mtype">◻ 사진</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="demo-ctl"><button id="next">다음 컷</button></div>
+</div>
+<script src="../../assets/data.js"></script>
+<script src="../../motion.js"></script>
+<script>
+/* paik.js의 setPhoto 래퍼가 하는 일만 떼어 왔다 : --hr 색, 숫자 롤링, CH 번호, HUD 깨우기.
+   가만히 두면 2.6초 뒤 HUD가 .38로 물러난다. 화면 위에서 마우스를 움직이면 다시 또렷해진다 */
+const $ = id => document.getElementById(id);
+const PH = window.D.photos.slice().sort((a, b) => a.km - b.km);
+const w = EPCRT.wake($('hud'));
+let i = 0;
+function show() {
+  const p = PH[i];
+  document.documentElement.style.setProperty('--hr', EPCRT.hrHex(p.hr));
+  EPCRT.roll($('mkm'), p.km.toFixed(1), 'km'); EPCRT.roll($('mhr'), p.hr, 'bpm'); EPCRT.roll($('mele'), Math.round(p.ele), 'm'); EPCRT.roll($('stime'), p.tm);
+  $('mtype').textContent = p.t === 'v' ? '▶ 영상' : '◻ 사진'; $('pn').textContent = p.n; $('sdate').textContent = p.d === 7 ? '2026.07.12' : '2026.10.25';
+  $('chno').textContent = String(i + 1).padStart(2, '0'); w();
+}
+$('next').onclick = () => { i = (i + 17) % PH.length; show(); };
+show();
+</script>
+</body>
+</html>

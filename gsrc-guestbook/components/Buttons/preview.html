@@ -1,0 +1,23 @@
+<!-- @dsCard group="Write" height=330 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;600&family=Orbit&family=Black+Han+Sans&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Buttons</title>
+<style>
+.pad{padding:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 20px;align-items:end}
+.cellB{display:grid;gap:8px;justify-items:start}
+.cellB>span{font:400 11px/1.4 ui-monospace,Menlo,monospace;color:var(--g);letter-spacing:0}
+.cellB button.go{width:250px}
+.gb-write{height:auto;overflow:visible;padding:0;display:block}
+.gb-write .bar{margin:0;width:300px}
+.adm{display:flex;gap:6px;flex-wrap:wrap}
+</style></head>
+<body class="gsrc-gb">
+<div class="pad">
+  <div class="cellB"><button class="go">붙이기 ↗</button><span>button.go : 누르면 0.98 배</span></div>
+  <div class="cellB"><button class="go" disabled>붙이기 ↗</button><span>button.go:disabled : 보내는 동안 opacity .35</span></div>
+  <div class="cellB"><a class="ghost" href="#">게시판 보기 ↗</a><span>.ghost : 마감 화면</span></div>
+  <div class="cellB gb-write"><div class="bar"><img class="logo" src="../../assets/Logos/logo-dark.svg" alt="GSRC"><span>2026.12.04 FRI</span><a href="#">게시판 ↗</a></div><span style="display:block;margin-top:8px;font:400 11px/1.4 ui-monospace,Menlo,monospace;color:var(--g)">.bar a : 머리말 밑줄 링크</span></div>
+  <div class="cellB gb-admin" style="padding:0;margin:0"><div class="adm"><button class="fill">들어가기</button><button>작성 마감하기</button><button>숨기기</button><button class="del">삭제</button></div><span>.gb-admin button / .fill / .del</span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+/* Eunpyeong Mountain Archive CRT : tokens.json 에서 만든 파일. 고치려면 tokens.json 을 고치고 다시 만든다 */
+:root{
+  --font-mono:'DM Mono',monospace;
+  --font-serif:'Chiron Hei HK','Gothic A1',sans-serif;
+  --font-display:'Gasoek One',sans-serif;
+  --font-osd:"Press Start 2P",monospace;
+  --black:#000000;
+  --ink:#0a0f0c;
+  --mist:#ece9dd;
+  --out:#8d8378;
+  --red-lo:#8F0000;
+  --red:#FF0000;
+  --red-hi:#FF5252;
+  --red-pale:#FF9A9A;
+  --hr:var(--red-hi);
+  --grade-warm:rgba(58,44,26,.34);
+  --grade-cool:rgba(18,44,52,.20);
+  --grade-shade:rgba(0,0,0,.22);
+  --bezel-glow:rgba(255,82,82,.08);
+  --intro-sub:#cfc9bc;
+  --intro-meta:#a8a194;
+  --intro-line:#8a8378;
+  --intro-note:#9a938a;
+  --corner-x:18px;
+  --corner-y:16px;
+  --pan-pad:9px;
+  --stats-gap:16px;
+  --br-bottom:168px;
+  --bl-bottom:176px;
+  --hbox:168px 126px;
+  --gauge:120px 5px;
+  --ridge-h:92px;
+  --ridge-dim:175px;
+  --frame:14px;
+  --go-pad:14px 28px;
+  --radius-none:0;
+  --shadow-pan:0 1px 3px #000,0 0 10px rgba(0,0,0,.95);
+  --shadow-lofi:.12em -.03em .04em rgba(255,0,0,.55),.11em 0 .04em rgba(0,128,0,.5),-.11em .06em .04em rgba(0,0,255,.5),0 0 .8em rgba(255,255,255,.35),0 1px 3px #000;
+  --shadow-vhs:1px 3px green,-2px -3px red;
+  --shadow-map:drop-shadow(0 0 2px rgba(0,0,0,1)) drop-shadow(0 0 7px rgba(0,0,0,.85));
+  --shadow-bezel:inset 0 0 160px rgba(0,0,0,.85),inset 0 0 44px rgba(255,82,82,.08);
+  --glow-marker:0 0 10px var(--red-hi);
+  --hud-rest:0.38;
+  --fx:0.34;
+  --scanline:0.55;
+  --accent-bar:0.75;
+  --intro-video:0.5;
+  --intro-dim:rgba(0,0,0,.25);
+  --map-oct:0.5;
+  --map-jul:0.3;
+  --map-glow:0.22;
+  --ridge-fill:0.1;
+  --ridge-line:0.5;
+  --intro-title:clamp(2.3rem,9vw,4.2rem);
+  --coord:clamp(15px,2.3vw,26px);
+  --map-h:86vh;
+}
+.t-intro-title{font-family:var(--font-display);font-size:67.2px;line-height:1.02;font-weight:400}
+.t-coord{font-family:var(--font-mono);font-size:26px;line-height:1.25;font-weight:500;letter-spacing:0.02em}
+.t-stat{font-family:var(--font-mono);font-size:21px;line-height:1;font-weight:700;letter-spacing:-0.02em}
+.t-time{font-family:var(--font-mono);font-size:15px;line-height:normal;font-weight:700}
+.t-seq{font-family:var(--font-mono);font-size:12px;line-height:1;font-weight:700;letter-spacing:-0.02em}
+.t-title{font-family:var(--font-serif);font-size:15px;line-height:normal;font-weight:700;letter-spacing:-0.01em}
+.t-address{font-family:var(--font-serif);font-size:15px;line-height:1.3;font-weight:700}
+.t-intro-sub{font-family:var(--font-mono);font-size:13.76px;line-height:1.7;font-weight:400}
+.t-row{font-family:var(--font-mono);font-size:10px;line-height:1.6;font-weight:400}
+.t-status{font-family:var(--font-mono);font-size:10px;line-height:1.7;font-weight:400}
+.t-button{font-family:var(--font-mono);font-size:10.56px;line-height:normal;font-weight:400;letter-spacing:0.26em}
+.t-coord-k{font-family:var(--font-mono);font-size:9.5px;line-height:1.25;font-weight:700;letter-spacing:0.34em}
+.t-note{font-family:var(--font-mono);font-size:9.5px;line-height:1.9;font-weight:400}
+.t-date{font-family:var(--font-mono);font-size:9px;line-height:normal;font-weight:400;letter-spacing:0.14em}
+.t-osd{font-family:var(--font-mono);font-size:9px;line-height:1;font-weight:400}
+.t-panel-head{font-family:var(--font-mono);font-size:8.5px;line-height:normal;font-weight:700;letter-spacing:0.2em}
+.t-channel{font-family:var(--font-mono);font-size:8.5px;line-height:normal;font-weight:400;letter-spacing:0.16em}
+.t-foot{font-family:var(--font-mono);font-size:8.5px;line-height:normal;font-weight:400}
+.t-stat-label{font-family:var(--font-mono);font-size:8px;line-height:normal;font-weight:400;letter-spacing:0.16em}
+.t-intro-meta{font-family:var(--font-mono);font-size:9.6px;line-height:normal;font-weight:400;letter-spacing:0.16em}

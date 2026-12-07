@@ -1,0 +1,53 @@
+<!-- @dsCard group="Cells" height=960 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK&family=DM+Mono:wght@500&family=Gasoek+One&family=Gothic+A1:wght@400;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>TrackMap</title></head>
+<body class="ep-print">
+<section id="s4">
+  <div class="grid g2">
+    <div class="cell">
+      <span class="tag">05 / BOUNDARY</span>
+      <h2 class="disp kr ttl rv">다섯 개의 산<br>하나로 이어진 은평</h2>
+      <div class="body rv d1">
+        <p>은평둘레길을 달린 궤적을 위에서 내려다보면 하나의 선이 된다. 시작점과 끝점이 맞닿은 닫힌 고리다. 고리 안쪽에는 길 대신 도시가 들어서 있다.</p>
+        <p>점선은 행정구역의 경계를 나타낸다. 서쪽으로 갈수록 달려온 길은 행정구역의 경계와 나란히 이어진다. 산과 산을 잇는 능선은 은평과 고양을 나누는 경계가 된다. 서대문과의 경계에서도 일부 구간이 능선과 겹친다.</p>
+        <p>행정구역의 경계와 산의 분수령이 실제로 얼마나 일치하는지 확인해 보았다. 은평과 고양의 경계 7.49 km 중 70.3%는 산의 능선을 따라 이어졌다. 반면 은평과 마포의 경계에서는 분수령과 일치하는 구간이 없었다. 같은 행정구역의 경계라도 산을 지나는 곳과 도시를 지나는 곳은 서로 다른 모습을 보였다.</p>
+      </div>
+      <div class="edge rv d2">
+        구 경계 통과 16회 / 행정동 14개<br>
+        은평 16.97 km / 서대문 2.27 km / 고양 2.00 km
+      </div>
+    </div>
+    <div class="cell rv d1">
+      <span class="tag">06 / TRACK</span>
+      <div id="map">
+        <div class="hold" id="mhold">
+          <img class="bm" src="../../assets/basemap_web.jpg" alt="" loading="lazy" decoding="async">
+          <div id="mread"></div>
+        </div>
+        <div class="sc"><i id="scbar"></i><span>1 km</span>
+          <button id="bmtog" type="button" aria-pressed="true">지형<span class="sw"></span></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="lb" role="dialog" aria-modal="true" aria-label="확대 보기">
+  <button class="x" aria-label="닫기">&times;</button>
+  <button class="pv" aria-label="이전">&larr;</button>
+  <button class="nx" aria-label="다음">&rarr;</button>
+  <div class="fig"></div>
+</div>
+<script src="../../assets/data.js"></script>
+<script src="../../motion.js"></script>
+<script>
+/* 05 BOUNDARY와 06 TRACK. 트랙이 2.6초에 걸쳐 그려지고 컷 점이 앉는다. 지형 스위치.
+   사진 열 장과 플라이오버만 assets에 있고, 나머지 컷은 배포본(studio-noe.github.io/ep_mt_archive/web/)에서 읽는다 */
+const LOCAL = new Set(['IMG_8828', 'IMG_8841', 'IMG_8888', 'IMG_8905', 'IMG_8920', 'IMG_8979', 'IMG_9025', 'IMG_9064', 'IMG_9081', 'IMG_9113']);
+const media = p => (LOCAL.has(p.n) ? '../../assets/media/' : 'https://studio-noe.github.io/ep_mt_archive/web/') + p.n + (p.t === 'v' ? '.mp4' : '.jpg');
+const api = EPPRINT.mount({ D: window.D, media, boundary: '../../assets/boundary.svg' });
+</script>
+</body>
+</html>
