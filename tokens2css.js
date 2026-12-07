@@ -6,7 +6,7 @@ for (const f of t.type.fonts)
 out.push(':root{');
 for (const [k, v] of Object.entries(t.type.families)) out.push(`  --font-${k}:${v};`);
 for (const g of ['color', 'spacing', 'radius', 'shadow', 'opacity', 'fluid'])
-  for (const x of t[g].tokens) out.push(`  --${x.name}:${x.value};`);
+  for (const x of t[g].tokens) out.push(`  --${x.name}:${x.value.replace(/\{([\w-]+)\}/g, 'var(--$1)')};`);  // {purple-card} 같은 별칭
 out.push('}');
 for (const g of t.type.groups) for (const s of g.styles)
   out.push(`.t-${s.name}{font-family:var(--font-${g.family});font-size:${s.fontSize};line-height:${s.lineHeight};font-weight:${s.fontWeight}${s.letterSpacing ? ';letter-spacing:' + s.letterSpacing : ''}}`);

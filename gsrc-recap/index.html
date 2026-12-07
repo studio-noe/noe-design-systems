@@ -7,90 +7,390 @@
 <link rel="icon" href="assets/Logos/favicon.svg">
 <link rel="stylesheet" href="tokens.css">
 <style>
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);word-break:keep-all;-webkit-font-smoothing:antialiased}
-  main{max-width:1120px;margin:0 auto;padding:40px 20px 80px}
+  :root{--doc-bg:#faf8f7;--panel:#fff;--line:rgba(23,20,27,.1);--line-2:rgba(23,20,27,.18);--mute:rgba(23,20,27,.58);
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--side:248px}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:24px}
+  body{margin:0;background:var(--doc-bg);color:var(--ink);font-family:var(--font-sans);font-weight:500;
+    word-break:keep-all;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
   a{color:inherit}
-  .back{font-weight:600;font-size:14px;text-decoration:none}
-  h1{font-weight:900;font-size:clamp(34px,7vw,64px);letter-spacing:-.03em;line-height:1.05;margin:18px 0 10px}
-  h2{font-weight:900;font-size:24px;letter-spacing:-.02em;margin:56px 0 16px}
-  h3{font-weight:700;font-size:16px;margin:0}
-  p{font-weight:500;line-height:1.6;margin:0 0 8px;max-width:62ch}
-  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .links a{font-weight:600;font-size:14px;padding:8px 14px;border-radius:var(--corner-full);background:var(--ink);color:var(--bg);text-decoration:none}
-  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-  .sw{background:var(--surface);border-radius:var(--corner-md);overflow:hidden;font-size:13px}
-  .sw i{display:block;height:56px}
-  .sw b,.sw span{display:block;padding:0 10px;overflow-wrap:anywhere}
-  .sw b{font-weight:700;padding-top:8px}
-  .sw span{font-weight:500;color:var(--on-surface-variant);padding-bottom:10px}
-  .shapes{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
-  .shapes figure,.logos figure{margin:0;background:var(--surface);border-radius:var(--corner-md);padding:12px;text-align:center;font-size:12px;font-weight:600}
-  .shapes img{width:100%;aspect-ratio:1}
-  .logos{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-  .logos img{display:block;height:64px;max-width:100%;margin:8px auto 10px;object-fit:contain}
-  .logos .dark{background:var(--purple-card);color:#fff}
-  .comp{margin-bottom:28px}
-  .comp header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:8px}
-  .comp header span{font-size:13px;font-weight:600;color:var(--on-surface-variant)}
-  .comp header a{font-size:13px;font-weight:600;margin-left:auto}
-  .comp iframe{display:block;width:100%;border:0;border-radius:var(--corner-lg);background:var(--surface-high)}
+  code,.mono{font-family:var(--mono);font-size:.86em;font-weight:400}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+  /* ── 목차 ── */
+  .side{position:fixed;inset:0 auto 0 0;width:var(--side);border-right:1px solid var(--line);background:var(--panel);
+    padding:28px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:24px}
+  .side .home{font-size:13px;font-weight:600;color:var(--mute);text-decoration:none}
+  .side .id{display:flex;align-items:center;gap:10px}
+  .side .id img{width:32px;height:32px}
+  .side .id b{font-weight:900;font-size:17px;letter-spacing:-.02em;display:block}
+  .side .id span{font-family:var(--mono);font-size:11px;color:var(--mute)}
+  .toc{display:flex;flex-direction:column;gap:1px;margin:0;padding:0;list-style:none}
+  .toc a{display:flex;gap:10px;padding:7px 10px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;color:var(--mute)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:11px;width:16px;padding-top:2px}
+  .toc a:hover{background:rgba(23,20,27,.05);color:var(--ink)}
+  .toc a.on{background:var(--ink);color:#fff}
+  .toc .sub a{padding:4px 10px 4px 36px;font-size:13px;font-weight:500}
+  .toc .sub a.on{background:none;color:var(--ink);font-weight:700}
+
+  main{margin-left:var(--side);padding:0 56px 120px;max-width:calc(var(--side) + 1080px)}
+  section.doc{padding-top:72px}
+  .sh{display:grid;grid-template-columns:52px 1fr;gap:0 8px;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:28px}
+  .sh i{font-style:normal;font-family:var(--mono);font-size:13px;padding-top:7px}
+  .sh h2{margin:0;font-weight:900;font-size:30px;letter-spacing:-.03em}
+  .sh p{grid-column:2;margin:8px 0 0;color:var(--mute);line-height:1.6;max-width:64ch}
+  h3{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:40px 0 12px;color:var(--mute)}
+  .sh + h3{margin-top:0}
+
+  /* ── 개요 ── */
+  .hero{padding-top:56px}
+  .hero .eyebrow{font-family:var(--mono);font-size:12px;color:var(--mute)}
+  .hero h1{font-weight:900;font-size:clamp(44px,7vw,88px);letter-spacing:-.04em;line-height:1;margin:14px 0 18px}
+  .hero .lede{font-size:clamp(17px,2vw,21px);line-height:1.6;max-width:44ch;margin:0}
+  .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:40px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+  .meta div{padding:16px 18px;border-left:1px solid var(--line)}
+  .meta div:first-child{border-left:0}
+  .meta dt{font-size:12px;color:var(--mute);margin-bottom:6px}
+  .meta dd{margin:0;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+  .start{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+  .box{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px}
+  .box h4{margin:0 0 12px;font-size:14px;font-weight:700}
+  pre{margin:0;background:var(--ink);color:#f2eef0;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.7}
+  .files{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+  .files li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+  .files li:first-child{border-top:0;padding-top:0}
+  .files li span{color:var(--mute);font-size:13px;text-align:right}
+  .rules{counter-reset:r;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0;padding:0;list-style:none}
+  .rules li{background:var(--panel);padding:20px;counter-increment:r}
+  .rules li::before{content:counter(r,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--mute);display:block;margin-bottom:10px}
+  .rules b{display:block;font-weight:900;font-size:17px;letter-spacing:-.02em;margin-bottom:6px}
+  .rules span{font-size:14px;line-height:1.6;color:var(--mute)}
+
+  /* ── 표 ── */
+  .tbl{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+  .tbl th{text-align:left;font-size:12px;font-weight:600;color:var(--mute);padding:12px 16px;border-bottom:1px solid var(--line-2);background:#fcfbfa}
+  .tbl td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top;line-height:1.55}
+  .tbl tr:first-child td{border-top:0}
+  .tbl .name{font-weight:700;white-space:nowrap}
+  .tbl .use{color:var(--mute)}
+  .wrap{border-radius:14px;overflow-x:auto}
+  .chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .chip i{width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(23,20,27,.12);flex:none}
+
+  /* 티켓 색 표 */
+  .pal{display:grid;gap:10px}
+  .pal .row{display:grid;grid-template-columns:200px repeat(4,minmax(0,1fr)) 116px;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .pal .row.head{background:none;border:0;font-size:12px;font-weight:600;color:var(--mute)}
+  .pal .row.head > *{padding:0 14px}
+  .pal .demo{padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:104px}
+  .pal .demo b{font-weight:900;font-size:22px;letter-spacing:-.02em}
+  .pal .demo code{opacity:.8}
+  .pal .cell{padding:14px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:13px}
+  .pal .cell i{display:block;height:36px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(23,20,27,.1)}
+  .pal .cell span{color:var(--mute);font-family:var(--mono);font-size:11.5px;overflow-wrap:anywhere}
+  .pal .ratio{padding:14px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:6px}
+  .pal .ratio b{font-size:22px;font-weight:700}
+  .pal .ratio .ph{display:none;font-size:13px;font-weight:500;color:var(--mute)}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;width:max-content}
+  .badge.ok{background:#dff3e6;color:#145c32}.badge.lg{background:#fff0cc;color:#6b4a00}.badge.no{background:#fde0de;color:#8a1c14}
+
+  /* ── 글자 ── */
+  .weights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .weights div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .weights b{display:block;font-size:44px;line-height:1.1;letter-spacing:-.02em}
+  .weights span{font-size:13px;color:var(--mute)}
+  .scale{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+  .scale .ts{display:grid;grid-template-columns:220px minmax(0,1fr);border-top:1px solid var(--line)}
+  .scale .ts:first-child{border-top:0}
+  .scale .ts > div:first-child{padding:16px 18px;border-right:1px solid var(--line);font-size:13px;line-height:1.6}
+  .scale .ts b{display:block;font-size:14px}
+  .scale .ts .mono{color:var(--mute);font-size:11.5px;display:block}
+  .scale .sample{padding:16px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+  .scale .sample p{margin:0;overflow-wrap:anywhere}
+  .scale .sample small{font-size:12.5px;color:var(--mute);line-height:1.5}
+
+  /* ── 모양, 그림자, 간격, 투명도 ── */
+  .radii{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px}
+  .radii figure,.shadows figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:13px}
+  .radii i{display:block;width:100%;height:96px;background:var(--purple-card);margin-bottom:12px}
+  .radii b,.shadows b{display:block;font-weight:700}
+  .radii span,.shadows span{color:var(--mute)}
+  .shadows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .shadows figure{background:var(--bg);border:0;padding:28px 20px 18px}
+  .shadows i{display:block;height:84px;border-radius:var(--corner-xl-inc);background:var(--cream-card);margin-bottom:22px}
+  .shadows p{margin:6px 0 0;color:var(--mute);line-height:1.5}
+  .bar{display:block;height:14px;background:var(--purple-card);border-radius:3px}
+  .alpha{display:flex;gap:6px}
+  .alpha i{width:40px;height:28px;border-radius:6px;display:grid;place-items:center}
+  .alpha i::after{content:"";width:100%;height:100%;border-radius:6px;background:var(--on);opacity:var(--a)}
+
+  /* ── 에셋 ── */
+  .logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .logos figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+  .logos .art{height:140px;display:grid;place-items:center;padding:24px}
+  .logos .art img{max-height:56px;max-width:100%}
+  .logos figcaption{padding:12px 16px;border-top:1px solid var(--line);font-size:13px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .logos figcaption span{color:var(--mute)}
+  .shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+  .shapes a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:12px;font-weight:600;text-decoration:none}
+  .shapes a:hover{border-color:var(--ink)}
+  .shapes img{width:56px;height:56px}
+
+  /* ── 컴포넌트 ── */
+  .comp{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px}
+  .comp header{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px;padding:18px 20px}
+  .comp header div{flex:1 1 320px}
+  .comp h4{margin:0 0 4px;font-size:18px;font-weight:900;letter-spacing:-.02em}
+  .comp header p{margin:0;font-size:14px;line-height:1.6;color:var(--mute)}
+  .comp nav{display:flex;gap:6px}
+  .comp nav a{font-size:12.5px;font-weight:600;padding:7px 12px;border:1px solid var(--line-2);border-radius:999px;text-decoration:none;white-space:nowrap}
+  .comp nav a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .canvas{border-top:1px solid var(--line);background:var(--bg);overflow:hidden}
+  .canvas iframe{display:block;width:100%;border:0}
+  .grp{font-size:12px;font-weight:600;color:var(--mute);font-family:var(--mono)}
+
+  /* ── 폰 ── */
+  @media (max-width:1023px){
+    .side{inset:auto;position:sticky;top:0;width:auto;height:auto;flex-direction:row;align-items:center;gap:14px;
+      padding:10px 16px;border-right:0;border-bottom:1px solid var(--line);z-index:5;overflow:visible}
+    .side .home,.side .toc .sub,.side .id span{display:none}
+    .side .id img{width:26px;height:26px}
+    .side .id b{font-size:15px;white-space:nowrap}
+    .toc{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px;flex:1;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+    .toc a{white-space:nowrap;padding:6px 10px;font-size:13px}
+    .toc a i{display:none}
+    html{scroll-padding-top:64px}
+    main{margin-left:0;padding:0 20px 80px}
+  }
+  @media (max-width:760px){
+    section.doc{padding-top:56px}
+    .sh{grid-template-columns:36px 1fr}
+    .sh h2{font-size:24px}
+    .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .meta div:nth-child(3){border-left:0}
+    .meta div:nth-child(n+3){border-top:1px solid var(--line)}
+    .start,.rules,.shadows,.logos{grid-template-columns:minmax(0,1fr)}
+    .weights{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .weights b{font-size:clamp(20px,6.4vw,28px);white-space:nowrap}
+    .pal .row.head{display:none}
+    .pal .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pal .demo{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center}
+    .pal .cell{border-top:1px solid var(--line)}
+    .pal .cell:nth-of-type(odd){border-left:0}
+    .pal .ratio{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);flex-direction:row;align-items:center;justify-content:space-between}
+    .pal .ratio .ph{display:inline}
+    .scale .ts{grid-template-columns:minmax(0,1fr)}
+    .scale .ts > div:first-child{border-right:0;border-bottom:1px dashed var(--line)}
+    .tbl.stack thead{display:none}
+    .tbl.stack,.tbl.stack tbody,.tbl.stack tr,.tbl.stack td{display:block}
+    .tbl.stack tr{border-top:1px solid var(--line);padding:10px 0}
+    .tbl.stack tr:first-child{border-top:0}
+    .tbl.stack td{border:0;padding:3px 16px}
+  }
 </style>
 </head>
 <body>
+<aside class="side">
+  <a class="home" href="../">← 디자인 시스템 목록</a>
+  <div class="id"><img src="assets/Logos/favicon.svg" alt=""><div><b>GSRC Recap</b><span>v1 / 2026</span></div></div>
+  <ul class="toc" id="toc"></ul>
+</aside>
+
 <main>
-  <a class="back" href="../">← 디자인 시스템 목록</a>
-  <h1>GSRC Recap</h1>
-  <p>GSRC 러닝 크루의 연말 리캡 디자인. 2026 리캡 사이트에서 뽑았다. 한 장이 티켓 한 장이다.</p>
-  <p>쓰는 법 : <code>tokens.css</code> 와 <code>components/bundle.css</code> 를 불러오고 <code>body</code> 에 <code>class="gsrc"</code>.</p>
-  <div class="links">
-    <a href="https://github.com/studio-noe/noe-design-systems/blob/main/gsrc-recap/README.md">README</a>
-    <a href="tokens.json">tokens.json</a>
-    <a href="tokens.css">tokens.css</a>
-    <a href="components/bundle.css">bundle.css</a>
-    <a href="https://studio-noe.github.io/gsrc-recap/2026/">원본 2026 리캡</a>
-  </div>
+  <section class="doc hero" id="overview">
+    <div class="eyebrow">DESIGN SYSTEM / GSRC RECAP 2026</div>
+    <h1>GSRC Recap</h1>
+    <p class="lede">러닝 크루의 연말 리캡 디자인. 한 장이 티켓 한 장이다. 색 카드가 비스듬히 깔리고, 숫자는 한 글자씩 칩에 들어가고, 순위는 아래에서 위로 쌓인다.</p>
+    <dl class="meta">
+      <div><dt>원본</dt><dd><a href="https://github.com/studio-noe/gsrc-recap">studio-noe/gsrc-recap</a></dd></div>
+      <div><dt>기준</dt><dd class="mono" id="m-ref"></dd></div>
+      <div><dt>글꼴</dt><dd>페이퍼로지 4굵기</dd></div>
+      <div><dt>구성</dt><dd id="m-count"></dd></div>
+    </dl>
+    <div class="start">
+      <div class="box">
+        <h4>쓰는 법</h4>
+<pre>&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;link rel="stylesheet" href="components/bundle.css"&gt;
 
-  <h2>색</h2>
-  <div class="grid" id="colors"></div>
+&lt;body class="gsrc"&gt;
+  &lt;section class="slide on h2"&gt;
+    &lt;!-- Ticket 마크업 --&gt;
+  &lt;/section&gt;</pre>
+        <p style="font-size:13px;color:var(--mute);line-height:1.6;margin:12px 0 0">색 클래스(<code>.h0</code> ~ <code>.h6</code>) 하나가 카드, 글자, 선, 장식 색을 한 번에 정한다. 애니메이션은 <code>.slide.on</code> 이 붙을 때 시작한다.</p>
+      </div>
+      <div class="box">
+        <h4>파일</h4>
+        <ul class="files">
+          <li><a href="https://github.com/studio-noe/noe-design-systems/blob/main/gsrc-recap/README.md">README.md</a><span>원칙, 목소리, 색, 글자</span></li>
+          <li><a href="tokens.json">tokens.json</a><span>토큰 원본</span></li>
+          <li><a href="tokens.css">tokens.css</a><span>CSS 변수, 글꼴</span></li>
+          <li><a href="components/bundle.css">components/bundle.css</a><span>컴포넌트 스타일</span></li>
+          <li><a href="https://studio-noe.github.io/gsrc-recap/2026/">2026 리캡 사이트</a><span>실제 화면</span></li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:40px">원칙</h3>
+    <ol class="rules">
+      <li><b>한 장에 한 문장</b><span>큰 문장 하나, 풀이 한두 줄, 출처 한 줄. 핵심 숫자는 숫자 칸으로 한 번 더 꺼낸다.</span></li>
+      <li><b>이름과 숫자는 끝까지</b><span>말줄임 없이 어떤 화면에서도 다 보인다. 길면 두 줄로, 폰에서는 글자를 줄인다.</span></li>
+      <li><b>숫자는 크게, 자리는 맞게</b><span>표 숫자(tnum)로 자리를 맞추고, 숫자와 단위와 다음 낱말을 한 덩어리로 묶는다.</span></li>
+      <li><b>색은 카드에서 뽑는다</b><span>선, 흐린 글자, 장식, 포인트 면 모두 그 장의 카드 색에서 나온다. 직접 칠하지 않는다.</span></li>
+      <li><b>한 덱에 한 장만 각지게</b><span>모서리는 M3 스케일. 전부 둥글면 다 같은 목소리가 되므로 한 장만 <code>.sharp</code>.</span></li>
+      <li><b>PC와 폰이 같은 파일</b><span>1440x900, 390x844, 375x667 에서 넘침과 잘림이 없어야 한다. 크기는 대부분 clamp().</span></li>
+    </ol>
+  </section>
 
-  <h2>로고</h2>
-  <div class="logos">
-    <figure><img src="assets/Logos/gsrc-logo-ink.svg" alt="">gsrc-logo-ink.svg</figure>
-    <figure class="dark"><img src="assets/Logos/gsrc-logo-white.svg" alt="">gsrc-logo-white.svg</figure>
-    <figure style="background:var(--yellow-card)"><img src="assets/Logos/gsrc-logo-ink-mono.svg" alt="">gsrc-logo-ink-mono.svg</figure>
-    <figure><img src="assets/Logos/favicon.svg" alt="">favicon.svg</figure>
-    <figure><img src="assets/Logos/apple-touch-icon.png" alt="">apple-touch-icon.png</figure>
-    <figure><img src="assets/Brand/og-image.png" alt="">og-image.png</figure>
-  </div>
+  <section class="doc" id="color">
+    <div class="sh"><i>01</i><h2>색</h2><p>분홍빛 종이 바탕 위에 티켓 일곱 색이 장마다 바뀐다. UI 크롬은 카드와 다투지 않게 무채색이다.</p></div>
+    <h3>티켓 팔레트</h3>
+    <div class="pal" id="pal"></div>
+    <h3>바탕과 크롬</h3>
+    <div class="wrap"><table class="tbl stack" id="base"></table></div>
+    <h3>머티리얼 3 별칭</h3>
+    <div class="wrap"><table class="tbl stack" id="roles"></table></div>
+  </section>
 
-  <h2>도형 22</h2>
-  <div class="shapes" id="shapes"></div>
+  <section class="doc" id="type">
+    <div class="sh"><i>02</i><h2>글자</h2><p>페이퍼로지 한 가족, 네 굵기. 크기는 1440x900 에서 잡히는 값이고, 실제로는 옆에 적힌 clamp() 로 쓴다.</p></div>
+    <h3>굵기</h3>
+    <div class="weights">
+      <div><b style="font-weight:900">가나 Aa 26</b><span>900 : 제목, 이름, 큰 문장</span></div>
+      <div><b style="font-weight:700">가나 Aa 26</b><span>700 : 숫자 칸, 1위 기록, 버튼</span></div>
+      <div><b style="font-weight:600">가나 Aa 26</b><span>600 : 숫자 칩, 순위, 라벨</span></div>
+      <div><b style="font-weight:500">가나 Aa 26</b><span>500 : 풀이, 설명, 출처</span></div>
+    </div>
+    <div id="scale"></div>
+  </section>
 
-  <h2>컴포넌트</h2>
-  <div id="comps"></div>
+  <section class="doc" id="shape">
+    <div class="sh"><i>03</i><h2>모양과 그림자</h2><p>모서리는 머티리얼 3 스케일 열 단계. 그림자는 티켓 하나뿐이고, 나머지 둘은 스티커와 이모지의 drop-shadow 다.</p></div>
+    <h3>모서리</h3>
+    <div class="radii" id="radii"></div>
+    <h3>그림자</h3>
+    <div class="shadows" id="shadows"></div>
+  </section>
+
+  <section class="doc" id="space">
+    <div class="sh"><i>04</i><h2>간격과 크기</h2><p>고정 값은 몇 개 없다. 대부분의 여백은 화면에 따라 늘고 주는 fluid 값이다.</p></div>
+    <h3>고정</h3>
+    <div class="wrap"><table class="tbl" id="spacing"></table></div>
+    <h3>Fluid</h3>
+    <div class="wrap"><table class="tbl stack" id="fluid"></table></div>
+  </section>
+
+  <section class="doc" id="alpha">
+    <div class="sh"><i>05</i><h2>투명도</h2><p>카드 위 선과 흐린 글자는 on 색을 이 비율로 섞어 만든다. 밝은 카드와 어두운 카드가 다르다.</p></div>
+    <div class="wrap"><table class="tbl stack" id="opacity"></table></div>
+  </section>
+
+  <section class="doc" id="assets">
+    <div class="sh"><i>06</i><h2>에셋</h2><p>로고는 원본 인라인 SVG 에서 색만 정해 뽑았다. 페이지에서는 인라인으로 넣어야 글자색을 따른다. 사진과 아이콘 세트는 쓰지 않는다.</p></div>
+    <h3>로고와 브랜드</h3>
+    <div class="logos">
+      <figure><div class="art" style="background:var(--cream-card)"><img src="assets/Logos/gsrc-logo-ink.svg" alt="GSRC 로고 ink"></div><figcaption><a href="assets/Logos/gsrc-logo-ink.svg">gsrc-logo-ink.svg</a><span>밝은 카드</span></figcaption></figure>
+      <figure><div class="art" style="background:var(--purple-card)"><img src="assets/Logos/gsrc-logo-white.svg" alt="GSRC 로고 white"></div><figcaption><a href="assets/Logos/gsrc-logo-white.svg">gsrc-logo-white.svg</a><span>어두운 카드</span></figcaption></figure>
+      <figure><div class="art" style="background:var(--yellow-card)"><img src="assets/Logos/gsrc-logo-ink-mono.svg" alt="GSRC 로고 mono"></div><figcaption><a href="assets/Logos/gsrc-logo-ink-mono.svg">gsrc-logo-ink-mono.svg</a><span>옐로 카드</span></figcaption></figure>
+      <figure><div class="art"><img src="assets/Logos/favicon.svg" alt="파비콘" style="max-height:64px"></div><figcaption><a href="assets/Logos/favicon.svg">favicon.svg</a><span>탭 아이콘</span></figcaption></figure>
+      <figure><div class="art"><img src="assets/Logos/apple-touch-icon.png" alt="홈 화면 아이콘" style="max-height:72px;border-radius:16px"></div><figcaption><a href="assets/Logos/apple-touch-icon.png">apple-touch-icon.png</a><span>180px</span></figcaption></figure>
+      <figure><div class="art" style="padding:0"><img src="assets/Brand/og-image.png" alt="링크 미리보기 이미지" style="max-height:none;width:100%;height:140px;object-fit:cover"></div><figcaption><a href="assets/Brand/og-image.png">og-image.png</a><span>1200x630</span></figcaption></figure>
+    </div>
+    <h3>도형 : 무른 것 12</h3>
+    <div class="shapes" id="soft"></div>
+    <h3>도형 : 뾰족한 것 10</h3>
+    <div class="shapes" id="spiky"></div>
+  </section>
+
+  <section class="doc" id="components">
+    <div class="sh"><i>07</i><h2>컴포넌트</h2><p>CSS 만으로 된다. 클래스 이름이 원본과 같아서 원본 코드를 옮겨 붙이면 그대로 돈다. 각 README 에 마크업이 있다.</p></div>
+    <div id="comps"></div>
+  </section>
 </main>
+
 <script>
 const $ = id => document.getElementById(id);
+const GH = 'https://github.com/studio-noe/noe-design-systems/blob/main/gsrc-recap/';
+const SOFT = ['sunny','cookie9','clover4','softBurst','flower','cookie6','pill','clover8','cookie12','verySunny','circle','cookie7'];
+const SPIKY = ['burst','triangle','boom','pentagon','square','diamond','gem','cookie4','softBoom','oval'];
+const COMPS = [
+  ['Slides', [['Cover', 288, '덱을 소개하는 대표 이미지. 960x288 고정 그림.'],
+    ['CoverCard', 470, '덱의 첫 장. 로고, 연도 숫자 칩, 큰 제목, 설명 한 줄.'],
+    ['SayCard', 500, '한 장에 한 문장. 리캡의 기본 장이다.'],
+    ['Finale', 490, '마지막 장. 모든 덱이 같은 장으로 끝난다.']]],
+  ['Surfaces', [['Ticket', 400, '슬라이드 한 장을 담는 티켓. 모든 장이 이 틀 안에 들어간다.'],
+    ['TicketColors', 230, '티켓 일곱 가지 색. 클래스 하나가 카드, 글자, 고스트, pop, 선, 흐린 글자를 정한다.']]],
+  ['Numbers', [['FactTiles', 190, '문장 장 아래에 핵심 숫자를 크게 세우는 칸.'],
+    ['NumberChips', 260, '숫자를 한 글자씩 네모 칩에 넣는다. 칠한 칩과 테두리 칩이 번갈아 나온다.']]],
+  ['Lists', [['RankList', 460, '순위 목록. 명예의 전당, 일정, 챌린지 장 대부분이 이것이다.'],
+    ['NameRoll', 240, '이름 알약 묶음. 명단 장에서 쓴다.']]],
+  ['Charts', [['ColumnChart', 330, '세로 막대 차트. 월별, 요일별, 회차별처럼 한 줄로 늘어선 값에 쓴다.']]],
+  ['Labels', [['Pill', 120, '장 맨 위에 붙는 알약 라벨. 그 장이 무엇인지 짧게 말한다.']]],
+  ['Navigation', [['Topbar', 110, '상단 탭과 공유 버튼. 탭 하나가 덱 하나다.'],
+    ['ProgressBar', 90, '하단 바. 이전, 장 수만큼 끊은 진행 막대, 다음.']]],
+  ['Decoration', [['Marquee', 140, '마지막 장 아래를 가로지르는 사선 띠. 글이 끝없이 흐른다.'],
+    ['Shapes', 230, '머티리얼 3 익스프레시브 도형 22개. 한 장에 둘까지.']]],
+];
+const HUES = [['cream','크림','h0'],['yellow','옐로','h1'],['purple','퍼플','h2'],['red','레드','h3'],['blue','블루','h4'],['mint','민트','h5'],['pink','핑크','h6']];
+
+/* WCAG 대비 */
+const lum = hex => { const v = hex.match(/\w\w/g).map(h => { const c = parseInt(h, 16) / 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; });
+  return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+const verdict = r => r >= 4.5 ? '<span class="badge ok">AA 본문</span>' : r >= 3 ? '<span class="badge lg">AA 큰 글자만</span>' : '<span class="badge no">기준 미달</span>';
+const chip = (v, label = v) => `<span class="chip"><i style="background:${v}"></i><code>${label}</code></span>`;
+
 fetch('tokens.json').then(r => r.json()).then(t => {
-  $('colors').innerHTML = t.color.tokens.map(c =>
-    `<div class="sw"><i style="background:${c.value}"></i><b>${c.name}</b><span>${c.value}</span></div>`).join('');
+  const C = Object.fromEntries(t.color.tokens.map(c => [c.name, c]));
+  const rows = (cols, list, f) => `<thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${list.map(f).join('')}</tbody>`;
+  $('m-ref').textContent = t.meta.ref;
+  const nType = t.type.groups.reduce((n, g) => n + g.styles.length, 0);
+  $('m-count').textContent = `토큰 ${t.color.tokens.length + nType + t.spacing.tokens.length + t.radius.tokens.length + t.shadow.tokens.length + t.opacity.tokens.length + t.fluid.tokens.length}개, 컴포넌트 16개`;
+
+  /* 티켓 팔레트 */
+  $('pal').innerHTML = `<div class="row head"><span>티켓</span><span>card</span><span>on</span><span>ghost</span><span>pop</span><span>card 위 on</span></div>` +
+    HUES.map(([k, ko, h]) => { const r = ratio(C[k + '-card'].value, C[k + '-on'].value);
+      const cell = s => `<div class="cell"><i style="background:var(--${k}-${s})"></i><code>${k}-${s}</code><span>${C[k + '-' + s].value}</span></div>`;
+      return `<div class="row"><div class="demo" style="background:var(--${k}-card);color:var(--${k}-on)"><b>${ko}</b><code>.${h}</code></div>
+        ${['card', 'on', 'ghost', 'pop'].map(cell).join('')}<div class="ratio"><b>${r.toFixed(1)}:1<small class="ph"> card 위 on 대비</small></b>${verdict(r)}</div></div>`; }).join('');
+
+  const hues = new RegExp('^(' + HUES.map(h => h[0]).join('|') + ')-');
+  $('base').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.color.tokens.filter(c => !hues.test(c.name) && !c.name.startsWith('md-')),
+    c => `<tr><td class="name">${chip(c.value, c.name)}</td><td><code>${c.value}</code></td><td class="use">${c.usage}</td></tr>`);
+  $('roles').innerHTML = rows(['롤', '가리키는 토큰', '쓰는 곳'], t.color.tokens.filter(c => c.name.startsWith('md-')),
+    c => `<tr><td class="name">${chip(`var(--${c.name})`, c.name)}</td><td><code>${c.value.replace(/[{}]/g, '')}</code></td><td class="use">${c.usage}</td></tr>`);
+
+  /* 글자 */
+  $('scale').innerHTML = t.type.groups.map(g => `<h3>${g.name}</h3><div class="scale">${g.styles.map(s => {
+    const clamp = (s.usage.match(/clamp\(.*\)/) || [''])[0], use = s.usage.replace(clamp, '').replace(/\s*\.\s*$/, '');
+    return `<div class="ts"><div><b>${s.name}</b><span class="mono">${s.fontSize} / ${s.lineHeight} / ${s.fontWeight}${s.letterSpacing ? ' / ' + s.letterSpacing : ''}</span>${clamp ? `<span class="mono">${clamp}</span>` : ''}</div>
+      <div class="sample"><p style="font-size:min(${s.fontSize}, 13vw);line-height:${s.lineHeight};font-weight:${s.fontWeight};letter-spacing:${s.letterSpacing || 'normal'}">${s.sample || '한 해 동안 함께 달린 기록 2026'}</p><small>${use}</small></div></div>`; }).join('')}</div>`).join('');
+
+  /* 모양 */
+  $('radii').innerHTML = t.radius.tokens.map(x => `<figure title="${x.usage}"><i style="border-radius:${x.value === '9999px' ? '999px' : x.value}"></i><b>${x.name.replace('corner-', '')}</b><span>${x.value === '9999px' ? 'full' : x.value}</span></figure>`).join('');
+  $('shadows').innerHTML = t.shadow.tokens.map((x, i) => `<figure><i style="${i ? `filter:drop-shadow(${x.value})` : `box-shadow:${x.value}`}"></i><b>${x.name}</b><code>${x.value}</code><p>${x.usage}</p></figure>`).join('');
+
+  /* 간격 */
+  $('spacing').innerHTML = rows(['토큰', '값', '', '쓰는 곳'], t.spacing.tokens,
+    x => `<tr><td class="name"><code>${x.name}</code></td><td><code>${x.value}</code></td><td style="width:60px"><span class="bar" style="width:${x.value}"></span></td><td class="use">${x.usage}</td></tr>`);
+  $('fluid').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.fluid.tokens,
+    x => `<tr><td class="name"><code>${x.name}</code></td><td><code>${x.value}</code></td><td class="use">${x.usage}</td></tr>`);
+  $('opacity').innerHTML = rows(['토큰', '값', '밝은 카드 / 어두운 카드', '쓰는 곳'], t.opacity.tokens,
+    x => `<tr><td class="name"><code>${x.name}</code></td><td><code>${x.value}</code></td>
+      <td><span class="alpha">${['cream', 'yellow', 'purple', 'blue'].map(k => `<i style="background:var(--${k}-card);--on:var(--${k}-on);--a:${x.value}"></i>`).join('')}</span></td><td class="use">${x.usage}</td></tr>`);
 });
-['sunny','cookie9','clover4','softBurst','flower','cookie6','pill','clover8','cookie12','verySunny','circle','cookie7',
- 'burst','triangle','boom','pentagon','square','diamond','gem','cookie4','softBoom','oval'].forEach(n =>
-  $('shapes').insertAdjacentHTML('beforeend', `<figure><img src="assets/Shapes/${n}.svg" alt="">${n}</figure>`));
-const GH = 'https://github.com/studio-noe/noe-design-systems/blob/main/gsrc-recap/components/';
-[['Cover','Slides',288],['CoverCard','Slides',470],['SayCard','Slides',500],['Finale','Slides',490],
- ['Ticket','Surfaces',400],['TicketColors','Surfaces',230],
- ['FactTiles','Numbers',190],['NumberChips','Numbers',260],
- ['RankList','Lists',460],['NameRoll','Lists',240],['ColumnChart','Charts',330],
- ['Pill','Labels',120],['Topbar','Navigation',110],['ProgressBar','Navigation',90],
- ['Marquee','Decoration',140],['Shapes','Decoration',230]].forEach(([n, g, h]) =>
-  $('comps').insertAdjacentHTML('beforeend', `<section class="comp"><header><h3>${n}</h3><span>${g}</span>
-    <a href="components/${n}/preview.html">새 창으로</a>${n === 'Cover' ? '' : `<a href="${GH}${n}/README.md" style="margin-left:0">README</a>`}</header>
-    <iframe src="components/${n}/preview.html" style="height:${h}px" data-h="${h}" title="${n}"></iframe></section>`));
+
+/* 도형 */
+const shapes = list => list.map(n => `<a href="assets/Shapes/${n}.svg"><img src="assets/Shapes/${n}.svg" alt="">${n}</a>`).join('');
+$('soft').innerHTML = shapes(SOFT); $('spiky').innerHTML = shapes(SPIKY);
+
+/* 컴포넌트 */
+$('comps').innerHTML = COMPS.map(([g, list]) => `<h3>${g}</h3>` + list.map(([n, h, d]) => `
+  <article class="comp" id="c-${n}"><header><div><h4>${n}</h4><p>${d}</p></div>
+    <nav><a href="components/${n}/preview.html">미리보기 열기</a>${n === 'Cover' ? '' : `<a href="${GH}components/${n}/README.md">README</a>`}</nav></header>
+    <div class="canvas"><iframe src="components/${n}/preview.html" style="height:${h}px" data-h="${h}" title="${n}"></iframe></div></article>`).join('')).join('');
+
 /* 미리보기 높이는 1440 기준이라 폰에서 글이 접히면 넘친다. 다 불러온 뒤 내용 높이에 맞춘다.
    한 번만 맞춘다 : 티켓 높이가 vh 를 따르는 것도 있어서 계속 따라가면 끝없이 커진다 */
-/* Cover 는 960x288 고정 그림이라 접히지 않는다. 좁은 화면에선 통째로 줄인다 */
 const cover = document.querySelector('iframe[title=Cover]');
 cover.style.cssText = 'width:960px;height:288px;transform-origin:0 0';
 const scaleCover = () => { const k = Math.min(1, cover.parentNode.clientWidth / 960);
@@ -98,9 +398,22 @@ const scaleCover = () => { const k = Math.min(1, cover.parentNode.clientWidth / 
 scaleCover(); addEventListener('resize', scaleCover);
 const fit = f => { const d = f.contentDocument; if (!d || f === cover) return;
   d.fonts.ready.then(() => { f.style.height = Math.max(+f.dataset.h, d.documentElement.scrollHeight) + 'px'; }); };
-document.querySelectorAll('.comp iframe').forEach(f => f.addEventListener('load', () => fit(f)));
+const frames = document.querySelectorAll('.canvas iframe');
+frames.forEach(f => f.addEventListener('load', () => fit(f)));
 let rw = innerWidth; addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth;
-  document.querySelectorAll('.comp iframe').forEach(f => { f.style.height = f.dataset.h + 'px'; fit(f); }); });
+  frames.forEach(f => { if (f !== cover) { f.style.height = f.dataset.h + 'px'; fit(f); } }); });
+
+/* 목차 : 지금 읽는 곳을 표시한다 */
+const SECS = [['overview', '개요'], ['color', '색'], ['type', '글자'], ['shape', '모양과 그림자'], ['space', '간격과 크기'], ['alpha', '투명도'], ['assets', '에셋'], ['components', '컴포넌트']];
+$('toc').innerHTML = SECS.map(([id, ko], i) => `<li><a href="#${id}"><i>${String(i).padStart(2, '0')}</i>${ko}</a></li>`).join('') +
+  `<li class="sub">${COMPS.flatMap(g => g[1]).map(([n]) => `<a href="#c-${n}">${n}</a>`).join('')}</li>`;
+const watch = (targets, links, onMark) => { const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+  links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); onMark?.(links.find(a => a.hash === '#' + e.target.id)); }),
+  { rootMargin: '-30% 0px -65% 0px' }); targets.forEach(t => io.observe(t)); };
+const toc = $('toc');
+watch(document.querySelectorAll('section.doc'), [...toc.querySelectorAll(':scope > li > a')],
+  a => { if (a && innerWidth < 1024) toc.scrollTo({ left: a.offsetLeft - toc.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); });
+watch(document.querySelectorAll('.comp'), [...toc.querySelectorAll('.sub a')]);
 </script>
 </body>
 </html>
