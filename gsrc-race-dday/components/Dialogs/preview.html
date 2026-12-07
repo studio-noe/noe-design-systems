@@ -1,0 +1,28 @@
+<!-- @dsCard group="Controls" height=560 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Dialogs</title>
+<style>.dwrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:flex-start;padding:24px}.dwrap dialog{position:static;margin:0}</style></head>
+<body class="gsrc-rc">
+<div class="dwrap">
+<dialog class="sheet" open>
+  <div class="ed-head"><h2>누구신가요?</h2><button class="ed-x" aria-label="닫기">✕</button></div>
+  <div class="sh-body"><p class="ed-gate-p">참가 체크를 하려면 닉네임을 입력하세요. 이 기기에 저장되고 다음부터는 묻지 않습니다.</p>
+    <input class="ed-pass wide" type="text" value="노애" maxlength="20">
+    <div class="sim"><b>혹시 이분인가요?</b><div class="sim-row"><button class="sim-pick">노에</button><button class="sim-pick">노애리</button></div></div>
+    <div class="ed-msg ok">위 목록에 본인이 없으면 한 번 더 누르세요.</div></div>
+  <div class="ed-foot"><span style="flex:1"></span><button class="ed-btn">취소</button><button class="ed-btn primary">그래도 새로 등록</button></div>
+</dialog>
+<dialog class="editor" open>
+  <div class="ed-head"><h2>대회 편집</h2><button class="ed-x" aria-label="닫기">✕</button></div>
+  <div class="ed-tabs"><button class="ed-tab" aria-selected="true">대회</button><button class="ed-tab" aria-selected="false">멤버 정리</button></div>
+  <div class="ed-rows">
+    <div class="ed-row"><select class="ed-cat"><option>Road</option><option>Trail</option></select><input class="ed-dt" type="datetime-local" value="2027-03-21T07:00"><button class="ed-del" aria-label="삭제">✕</button><input class="ed-name" type="text" value="2027 동아마라톤"></div>
+    <div class="ed-row"><select class="ed-cat"><option>Trail</option></select><input class="ed-dt" type="datetime-local" value="2027-04-03T07:00"><button class="ed-del" aria-label="삭제">✕</button><input class="ed-name" type="text" value="2027 장수 트레일레이스"></div>
+  </div>
+  <button class="ed-add">+ 대회 추가</button>
+  <div class="ed-foot"><button class="ed-btn ghost">기본값 복원</button><span style="flex:1"></span><button class="ed-btn">취소</button><button class="ed-btn primary">저장</button></div>
+</dialog>
+</div>
+</body>
+</html>

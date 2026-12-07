@@ -1,0 +1,22 @@
+<!-- @dsCard group="Poster" height=560 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>ShareCard</title>
+<style>.pad{padding:20px;display:grid;justify-items:center;gap:12px}#card{height:440px;max-width:100%;object-fit:contain;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#111}.gl{position:absolute;left:-9999px;width:600px;height:600px}.cap{margin:0;font-size:12px;color:var(--muted);text-align:center;max-width:52ch;line-height:1.55}@media(max-width:600px){#card{height:auto;width:100%}}</style></head>
+<body class="gsrc-rc">
+<div class="pad"><img id="card" alt="공유 카드 미리보기"><canvas id="glass" class="gl"></canvas><p class="cap">공유 단추를 누르면 이 1080x1440 PNG 를 만들어 공유 시트로 보낸다. 가운데 유리 고리는 그 순간 화면의 유리를 그대로 찍는다.</p></div>
+<script>
+const DAY=86400000, T0=new Date(new Date().toDateString()).getTime(), WD=["일","월","화","수","목","금","토"];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const race=(cat,name,n,time="08:00")=>{const d=new Date(T0+n*DAY);return {cat,name,n,time,d,iso:ymd(d),
+  when:`${d.getMonth()+1}/${String(d.getDate()).padStart(2,"0")} (${WD[d.getDay()]}) ${time}`}};
+const RACES=[race("road","2026 성남헤리티지런",5),race("road","2027 새해일출런",25,"09:00"),race("road","2027 대구마라톤",83),race("road","2027 동아마라톤",104,"07:00"),race("trail","2027 장수 트레일레이스",44,"07:00"),race("road","2027 금강울트라마라톤",42,"17:00")].sort((a,b)=>a.n-b.n);
+</script>
+<script src="../../motion.js"></script>
+<script>
+const G=DDAY.glass(document.getElementById("glass"),{mobile:false});
+const r=RACES.find(x=>x.cat==="trail"); r.days=r.n;
+setTimeout(()=>{document.getElementById("card").src=DDAY.shareCard(r,document.getElementById("glass")).toDataURL()},600);
+</script>
+</body>
+</html>

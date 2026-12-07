@@ -1,0 +1,55 @@
+<!-- @dsCard group="Poster" height=640 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Hero</title>
+<style>.content{grid-template-columns:1fr}.hero-grid{min-height:100vh}.stage{min-height:100vh;cursor:pointer}.shape-layer,.poster-grain{position:absolute}</style></head>
+<body class="gsrc-rc">
+<div class="stage" id="hero">
+  <div class="hero-bg" id="bg-a"></div><div class="hero-bg" id="bg-b"></div>
+  <canvas class="fx" id="fx"></canvas><div class="grain"></div>
+  <div class="shape-layer"><canvas class="shape" id="glass"></canvas></div><div class="poster-grain"></div>
+  <div class="content"><div class="poster"><div class="hero-grid">
+    <div class="lockup"><svg class="mark" viewBox="0 0 300 233" aria-hidden="true"><path d="M168.174 59.8625C173.629 59.7698 176.672 49.9307 176.883 43.3461C177.094 36.7698 174.758 34.4428 169.666 37.4021C164.574 40.3614 157.551 60.0312 168.174 59.8625Z"/><path d="M194.943 63.5382C200.397 63.4454 203.441 53.6064 203.652 47.0217C203.863 40.4455 199.791 36.3985 194.707 39.3663C189.614 42.3256 184.319 63.7152 194.943 63.5382Z"/><path d="M295.694 113.104C283.941 106.612 274.211 134.663 274.211 134.663C274.211 134.663 226.289 163.446 213.955 168.067C201.612 172.687 205.886 158.405 205.886 158.405C247.679 132.842 258.614 82.7863 243.135 47.9659C245.183 47.4432 271.193 40.5971 270.687 27.8494C270.165 14.5788 246.6 22.4788 246.6 22.4788C246.6 22.4788 260.005 15.5147 253.142 5.11073C246.279 -5.29322 232.933 13.213 232.933 13.213C232.933 13.213 237.326 0.819307 227.394 0.0183549C219.477 -0.622407 221.644 15.6833 222.849 22.3101C214.823 16.4084 205.077 12.353 193.67 10.8776C126.078 2.12613 119.771 62.5264 119.771 62.5264C119.771 62.5264 78.0035 57.3666 56.1839 53.7412C34.3643 50.1158 34.7268 72.1968 49.2114 76.5473C63.696 80.8977 117.992 84.8097 117.992 84.8097C112.318 125.667 147.172 137.268 147.172 137.268L96.0292 185.215C81.064 141.281 15.1666 110.803 1.71905 127.859C-11.7369 144.915 57.4654 204.877 81.8481 212.414C106.973 220.179 159.127 155.934 159.127 155.934C172.904 163.564 186.233 165.765 186.233 165.765C183.097 222.801 259.398 173.016 259.398 173.016C259.398 173.016 232.191 237.404 263.369 232.682C294.539 227.961 307.464 119.613 295.711 113.121L295.694 113.104ZM24.5083 141.34C34.6509 143.364 62.3216 161.381 61.7736 173.555C61.3436 183.116 14.3657 139.308 24.5083 141.34ZM174.868 140.438C171.15 139.561 182.355 131.982 173.679 127.404C165.004 122.825 128.953 117.505 133.556 88.2749C133.556 88.2749 173.865 96.0231 178.957 96.7734C184.041 97.5238 188.282 95.2727 189.96 89.2613C191.638 83.2415 190.238 74.4648 178.055 73.2676C165.872 72.0704 140.309 67.5935 136.153 66.2866C136.153 66.2866 136.549 15.6749 200.549 31.6686C264.55 47.6624 222.091 151.575 174.868 140.438ZM273.436 194.321C268.335 202.128 270.637 193.621 272.433 184.651C274.068 176.447 283.528 148.093 284.329 153.725C285.13 159.357 277.39 188.276 273.436 194.321Z"/></svg>
+<div class="lk-t"><div class="a" id="cat">-</div><div class="b" id="date">-</div></div></div>
+    <button class="share" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>
+    <div class="hero-main">
+      <div class="eyebrow" id="name">-</div>
+      <div class="numeral" id="dl">D–00</div>
+      <div class="ticker"><span class="rule"></span><span id="clock">00 : 00 : 00</span><span class="rule"></span></div>
+      <div class="hero-ppl"><span class="chip">노에</span><span class="chip">김영식</span><span class="chip">정현호</span><span class="chip maybe">이재형</span><span class="chip more">+4명</span></div>
+      <div class="joinbar"><button class="jbtn on">나도 참가</button><button class="jbtn maybe">고민중</button></div>
+      <div class="whoami">노에 님으로 참가 중 / <button>이름 변경</button></div>
+    </div>
+    <div class="hero-foot"><div class="strip" id="strip"></div><div class="credits"><b id="weeks">-</b><small>남은 주</small></div></div>
+  </div></div></div>
+</div>
+<script>
+const DAY=86400000, T0=new Date(new Date().toDateString()).getTime(), WD=["일","월","화","수","목","금","토"];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const race=(cat,name,n,time="08:00")=>{const d=new Date(T0+n*DAY);return {cat,name,n,time,d,iso:ymd(d),
+  when:`${d.getMonth()+1}/${String(d.getDate()).padStart(2,"0")} (${WD[d.getDay()]}) ${time}`}};
+const RACES=[race("road","2026 성남헤리티지런",5),race("road","2027 새해일출런",25,"09:00"),race("road","2027 대구마라톤",83),race("road","2027 동아마라톤",104,"07:00"),race("trail","2027 장수 트레일레이스",44,"07:00"),race("road","2027 금강울트라마라톤",42,"17:00")].sort((a,b)=>a.n-b.n);
+</script>
+<script src="../../motion.js"></script>
+<script>
+/* 무대를 누르면 다음 대회로 넘어간다. 원본에서 목록 줄을 누를 때와 같은 순서 : 배경 바꾸기, 유리 새 방향, 제목 떨어지기, 숫자 돌리기 */
+const $=id=>document.getElementById(id), G=DDAY.glass($("glass"),{mobile:innerWidth<=760});
+DDAY.arcs($("fx"));
+let k=0, cur=$("bg-a"), nxt=$("bg-b"), rolling=false;
+const pad=n=>String(n).padStart(2,"0");
+function tick(){const r=RACES[k], ms=r.d.getTime()+(+r.time.slice(0,2))*3600000-Date.now(), s=Math.max(0,Math.floor(ms/1000)), days=Math.max(0,Math.ceil(ms/DAY));
+  if(!rolling) $("dl").textContent="D–"+days;
+  $("clock").textContent=`${pad(Math.floor(s/3600)%24)} : ${pad(Math.floor(s/60)%60)} : ${pad(s%60)}`;
+  $("weeks").textContent=days>=7?`${Math.floor(days/7)}주 ${days%7}일`:days+"일";
+  const st=DDAY.stageOf(days);
+  $("strip").innerHTML=DDAY.MARKS.map(m=>`<div class="st ${m===st?"on":""}"><span class="l">D–${m}</span><span class="bar"></span></div>`).join("");
+  return {days,st}}
+function show(anim){const r=RACES[k];
+  $("cat").textContent=`[${r.cat==="trail"?"Trail":"Road"}] ${r.name}`; $("date").textContent=r.when; $("name").textContent=r.name;
+  const {days,st}=tick(); const was=cur; cur=nxt; nxt=DDAY.crossfade(was,cur,DDAY.stage(st,r.cat,k));
+  if(anim){G.reseed(); DDAY.snap($("name")); rolling=true; DDAY.roll($("dl"),days,()=>{rolling=false});}}
+show(false); setInterval(tick,1000);
+$("hero").addEventListener("click",e=>{if(e.target.closest("button"))return; k=(k+1)%RACES.length; show(true);});
+</script>
+</body>
+</html>

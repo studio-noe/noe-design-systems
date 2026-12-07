@@ -1,0 +1,32 @@
+<!-- @dsCard group="List" height=560 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Calendar</title>
+<style>.list-col{max-width:400px;margin:0 auto}.lc-inner{height:auto}.scroll{overflow:visible}</style></head>
+<body class="gsrc-rc">
+<div class="list-col"><div class="lc-inner"><div class="scroll"><div id="calview"></div></div></div></div>
+<script>
+const DAY=86400000, T0=new Date(new Date().toDateString()).getTime(), WD=["일","월","화","수","목","금","토"];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const race=(cat,name,n,time="08:00")=>{const d=new Date(T0+n*DAY);return {cat,name,n,time,d,iso:ymd(d),
+  when:`${d.getMonth()+1}/${String(d.getDate()).padStart(2,"0")} (${WD[d.getDay()]}) ${time}`}};
+const RACES=[race("road","2026 성남헤리티지런",5),race("road","2027 새해일출런",25,"09:00"),race("road","2027 대구마라톤",83),race("road","2027 동아마라톤",104,"07:00"),race("trail","2027 장수 트레일레이스",44,"07:00"),race("road","2027 금강울트라마라톤",42,"17:00")].sort((a,b)=>a.n-b.n);
+</script>
+<script>
+/* 원본 renderCal 그대로 : 경기는 주말뿐이라 일 | 월~금 | 토 세 칸으로 접는다 */
+const pad=n=>String(n).padStart(2,"0"), TODAY=ymd(new Date(T0)), byDay={};
+const L=RACES.slice(0,3); for(const r of L)(byDay[r.iso]||=[]).push(r);
+const isos=L.map(r=>r.iso).sort(); let [y,m]=isos[0].split("-").map(Number); const [ly,lm]=isos.at(-1).split("-").map(Number);
+const wend=(y,m,d)=>{const iso=`${y}-${pad(m)}-${pad(d)}`; return `<div class="cell${iso===TODAY?" today":""}"><div class="dnum">${d}</div>${(byDay[iso]||[]).map(r=>`<div class="cr" style="--rc:var(--${r.cat})" title="${r.name}">${r.name}</div>`).join("")}</div>`};
+let html="";
+while(y<ly||(y===ly&&m<=lm)){const first=new Date(y,m-1,1).getDay(),days=new Date(y,m,0).getDate();
+  let cells=`<div class="wd sun">일</div><div class="wd wk">월 화 수 목 금</div><div class="wd sat">토</div>`;
+  for(let day=1-first;day<=days;day+=7){const sun=day,sat=day+6;
+    cells+=(sun>=1&&sun<=days)?wend(y,m,sun):`<div class="cell empty"></div>`; cells+=`<div class="cell wk-merge"></div>`;
+    cells+=(sat>=1&&sat<=days)?wend(y,m,sat):`<div class="cell empty"></div>`;}
+  html+=`<div><div class="mo-h">${m}월 <span>${y}</span></div><div class="grid">${cells}</div></div>`; m++; if(m>12){m=1;y++}}
+html+=`<div class="legend"><span><i style="background:var(--road)"></i>로드</span><span><i style="background:var(--trail)"></i>트레일</span></div>`;
+document.getElementById("calview").innerHTML=`<div class="cal">${html}</div>`;
+</script>
+</body>
+</html>

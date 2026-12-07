@@ -1,0 +1,18 @@
+<!-- @dsCard group="Controls" height=300 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Buttons</title>
+<style>.pad{padding:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px 16px;align-items:end}.cellB{display:grid;gap:8px;justify-items:start}.cellB>span{font-size:11px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}.row{display:flex;gap:6px}</style></head>
+<body class="gsrc-rc">
+<div class="pad">
+  <div class="cellB"><button class="share" style="position:static" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button><span>.share</span></div>
+  <div class="cellB"><button class="ed-open" aria-label="대회 편집"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button><span>.ed-open</span></div>
+  <div class="cellB"><div class="seg" data-active="list"><span class="seg-thumb"></span><button data-v="list" aria-selected="true" aria-label="리스트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><line x1="4" y1="6" x2="4.01" y2="6"/><line x1="4" y1="12" x2="4.01" y2="12"/><line x1="4" y1="18" x2="4.01" y2="18"/></svg></button><button data-v="cal" aria-selected="false" aria-label="달력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg></button></div><span>.seg : 누르면 손잡이가 튄다</span></div>
+  <div class="cellB"><div class="tabs" style="margin:0;width:240px"><button class="tab" aria-selected="true">All <span class="c">6</span></button><button class="tab" aria-selected="false">Trail <span class="c">1</span></button></div><span>.tab</span></div>
+  <div class="cellB"><div class="row"><button class="ed-btn primary">저장</button><button class="ed-btn">취소</button><button class="ed-btn ghost">기본값 복원</button></div><span>.ed-btn</span></div>
+  <div class="cellB"><button class="ed-add" style="margin:0;width:220px">+ 대회 추가</button><span>.ed-add</span></div>
+  <div class="cellB"><button class="past-tg" aria-expanded="false" style="width:auto">종료된 대회 2개 <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button><span>.past-tg</span></div>
+  <div class="cellB"><a class="arch-lnk" href="#">2026→</a><span>.arch-lnk</span></div>
+</div><script>document.querySelectorAll(".seg").forEach(s=>s.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;s.dataset.active=b.dataset.v;s.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b))}))</script>
+</body>
+</html>

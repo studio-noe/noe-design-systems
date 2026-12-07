@@ -1,0 +1,79 @@
+/* GSRC Race Countdown : tokens.json 에서 만든 파일. 고치려면 tokens.json 을 고치고 다시 만든다 */
+:root{
+  --font-serif:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;
+  --font-ui:"Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Pretendard",sans-serif;
+  --bg:#16161a;
+  --ink:#ececed;
+  --muted:#9a9aa1;
+  --hot:#ff6169;
+  --warm:#f0983c;
+  --cool:#25a98d;
+  --far:#b6b6bb;
+  --accent:#8b83c9;
+  --accent-ink:#16161a;
+  --road:#e5be96;
+  --trail:#9dae98;
+  --sat:#6ba6de;
+  --today:#c9c3f0;
+  --sheet:#14141a;
+  --field:#1c1c22;
+  --glow-road:#2f5bff;
+  --glow-road-2:#12d0ff;
+  --glow-trail:#8a3ffb;
+  --glow-trail-2:#ff3d8b;
+  --icon-bg:#3a2a72;
+  --space-2:2px;
+  --space-3:3px;
+  --space-6:6px;
+  --space-7:7px;
+  --space-12:12px;
+  --space-14:14px;
+  --row-pad:13px 8px;
+  --list-w:400px;
+  --radius-pill:999px;
+  --radius-dialog:16px;
+  --radius-add:9px;
+  --radius-field:8px;
+  --radius-cell:7px;
+  --radius-legend:2px;
+  --shadow-numeral:0 10px 60px rgba(0,0,0,.4);
+  --shadow-mday:0 2px 12px rgba(0,0,0,.55);
+  --shadow-selected:inset 2px 0 0 var(--accent);
+  --white-04:rgba(255,255,255,.04);
+  --white-07:rgba(255,255,255,.07);
+  --white-09:rgba(255,255,255,.09);
+  --white-12:rgba(255,255,255,.12);
+  --white-16:rgba(255,255,255,.16);
+  --white-35:rgba(255,255,255,.35);
+  --white-55:rgba(255,255,255,.55);
+  --white-72:rgba(255,255,255,.72);
+  --past:0.4;
+  --pad-poster:clamp(22px,3vw,50px);
+  --pad-list-y:clamp(22px,2.6vw,44px);
+  --pad-list-x:clamp(18px,1.8vw,30px);
+  --mark-w:clamp(30px,3vw,42px);
+  --strip-bar:clamp(24px,3.4vw,52px);
+  --ticker-rule:clamp(28px,4vw,64px);
+}
+.t-numeral{font-family:var(--font-serif);font-size:158.4px;line-height:0.92;font-weight:500;letter-spacing:0.01em}
+.t-share-numeral{font-family:var(--font-serif);font-size:240px;line-height:1;font-weight:500}
+.t-credits{font-family:var(--font-serif);font-size:30px;line-height:1;font-weight:500}
+.t-mday{font-family:var(--font-serif);font-size:26px;line-height:1.4;font-weight:500}
+.t-eyebrow{font-family:var(--font-ui);font-size:22px;line-height:1.4;font-weight:700;letter-spacing:0.04em}
+.t-list-title{font-family:var(--font-ui);font-size:18px;line-height:1.4;font-weight:800}
+.t-lockup{font-family:var(--font-ui);font-size:17px;line-height:1.4;font-weight:600;letter-spacing:0.02em}
+.t-month{font-family:var(--font-ui);font-size:16px;line-height:1.4;font-weight:500}
+.t-dialog-title{font-family:var(--font-ui);font-size:16px;line-height:1.4;font-weight:800}
+.t-dday-row{font-family:var(--font-ui);font-size:20px;line-height:1.4;font-weight:500}
+.t-race-name{font-family:var(--font-ui);font-size:14px;line-height:1.4;font-weight:600}
+.t-button{font-family:var(--font-ui);font-size:13px;line-height:1.4;font-weight:700}
+.t-help{font-family:var(--font-ui);font-size:12px;line-height:1.55;font-weight:400}
+.t-ticker{font-family:var(--font-ui);font-size:13px;line-height:1.4;font-weight:400;letter-spacing:0.28em}
+.t-lockup-date{font-family:var(--font-ui);font-size:13px;line-height:1.4;font-weight:400;letter-spacing:0.02em}
+.t-strip{font-family:var(--font-ui);font-size:14.4px;line-height:1.4;font-weight:400;letter-spacing:0.06em}
+.t-date{font-family:var(--font-ui);font-size:11px;line-height:1.4;font-weight:400}
+.t-chip{font-family:var(--font-ui);font-size:11px;line-height:1.4;font-weight:700}
+.t-caps{font-family:var(--font-ui);font-size:11px;line-height:1.4;font-weight:400;letter-spacing:0.14em}
+.t-tag{font-family:var(--font-ui);font-size:10px;line-height:1.4;font-weight:700}
+.t-watermark{font-family:var(--font-ui);font-size:10px;line-height:1.4;font-weight:400;letter-spacing:0.14em}
+.t-cal-race{font-family:var(--font-ui);font-size:9px;line-height:1.2;font-weight:700}

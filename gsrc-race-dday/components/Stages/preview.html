@@ -1,0 +1,15 @@
+<!-- @dsCard group="Poster" height=430 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Stages</title>
+<style>.wrapS{display:grid;gap:10px;padding:20px}.rowS{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.tile{position:relative;height:180px;border-radius:12px;overflow:hidden;padding:14px;display:flex;flex-direction:column;justify-content:space-between}.tile b{font-family:var(--font-serif);font-weight:500;font-size:40px;line-height:1}.tile .k,.tile .r{font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.72)}@media(max-width:600px){.rowS{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{height:120px}.tile b{font-size:30px}}</style></head>
+<body class="gsrc-rc">
+<div class="wrapS"><div class="rowS" id="road"></div><div class="rowS" id="trail"></div></div>
+<script src="../../motion.js"></script>
+<script>
+/* 같은 대회(i=1)를 남은 날만 바꿔 다섯 단계로 깐다. 위가 로드, 아래가 트레일 */
+for(const cat of ["road","trail"]) document.getElementById(cat).innerHTML=DDAY.MARKS.map(st=>
+  `<div class="tile" style="background:${DDAY.stage(st,cat,1)}"><span class="k">${cat==="trail"?"Trail":"Road"}</span><b>D–${st}</b><span class="r">${st===10?"D-10 이하":"D-"+st+" ~ D-"+(st-9)}</span></div>`).join("");
+</script>
+</body>
+</html>

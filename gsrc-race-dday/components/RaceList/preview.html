@@ -1,0 +1,41 @@
+<!-- @dsCard group="List" height=620 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>RaceList</title>
+<style>.list-col{max-width:400px;margin:0 auto}.lc-inner{height:auto}.scroll{overflow:visible}body.gsrc-rc{background:linear-gradient(100deg,#16161a 0%,#06060a 100%)}</style></head>
+<body class="gsrc-rc">
+<div class="list-col"><div class="lc-inner">
+  <div class="lc-h"><div class="lc-title"><span>전체 일정</span><a class="arch-lnk" href="#">2026→</a></div>
+    <div class="lc-ctrls"><button class="ed-open" aria-label="대회 편집"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button><div class="seg" data-active="list"><span class="seg-thumb"></span><button data-v="list" aria-selected="true" aria-label="리스트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><line x1="4" y1="6" x2="4.01" y2="6"/><line x1="4" y1="12" x2="4.01" y2="12"/><line x1="4" y1="18" x2="4.01" y2="18"/></svg></button><button data-v="cal" aria-selected="false" aria-label="달력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg></button></div></div></div>
+  <div class="tabs" id="tabs"><button class="tab" data-f="all" aria-selected="true">All <span class="c" id="c-all"></span></button><button class="tab" data-f="road" aria-selected="false">Road <span class="c" id="c-road"></span></button><button class="tab" data-f="trail" aria-selected="false">Trail <span class="c" id="c-trail"></span></button><button class="tab" data-f="mine" aria-selected="false">My <span class="c">1</span></button></div>
+  <div class="scroll"><ul class="races" id="list"></ul>
+    <div class="past-grp"><button class="past-tg" id="past-tg" type="button" aria-expanded="true"><span>종료된 대회 2개</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+      <ul class="races" id="past"></ul></div>
+    <div class="foot" id="foot"></div></div>
+</div></div>
+<script>
+const DAY=86400000, T0=new Date(new Date().toDateString()).getTime(), WD=["일","월","화","수","목","금","토"];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const race=(cat,name,n,time="08:00")=>{const d=new Date(T0+n*DAY);return {cat,name,n,time,d,iso:ymd(d),
+  when:`${d.getMonth()+1}/${String(d.getDate()).padStart(2,"0")} (${WD[d.getDay()]}) ${time}`}};
+const RACES=[race("road","2026 성남헤리티지런",5),race("road","2027 새해일출런",25,"09:00"),race("road","2027 대구마라톤",83),race("road","2027 동아마라톤",104,"07:00"),race("trail","2027 장수 트레일레이스",44,"07:00"),race("road","2027 금강울트라마라톤",42,"17:00")].sort((a,b)=>a.n-b.n);
+</script>
+<script src="../../motion.js"></script>
+<script>
+const $=id=>document.getElementById(id); let f="all", sel=0;
+const SIG={0:'<span class="sig me">👥 4<span class="mb">+1</span></span>',1:'<span class="sig">👥 2</span>'};
+const li=(r,i,past)=>{const b=DDAY.bucket(past?-1:r.n);return `<li ${past?"":`data-i="${i}"`} class="${past?"past ro":i===sel?"sel":""}"><span class="dot" style="background:var(--${b})"></span>
+  <div><div class="row-h"><span class="name">${r.name}</span>${f==="all"?`<span class="tag">${r.cat==="trail"?"Trail":"Road"}</span>`:""}${past?"":SIG[i]||""}</div><div class="date">${r.when}</div></div>
+  <div class="dday" style="color:var(--${b})">${past?"종료":DDAY.ddText(r.n)}</div></li>`};
+const PAST=[{cat:"road",name:"2026 JTBC 마라톤",when:"11/01 (일) 08:00"},{cat:"trail",name:"2026 트랜스제주",when:"10/17 (토) 05:00"}];
+function draw(){const L=RACES.filter(r=>f==="all"||r.cat===f||(f==="mine"&&r===RACES[0]));
+  $("list").innerHTML=L.map((r,i)=>li(r,i)).join(""); const P=PAST.filter(r=>f==="all"||r.cat===f); $("past").innerHTML=P.map(r=>li(r,0,1)).join("");
+  $("foot").textContent=`남음 ${L.length}개 / 종료 ${P.length}개`;
+  $("c-all").textContent=RACES.length; $("c-road").textContent=RACES.filter(r=>r.cat==="road").length; $("c-trail").textContent=RACES.filter(r=>r.cat==="trail").length;}
+draw();
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;f=b.dataset.f;sel=0;[...$("tabs").children].forEach(t=>t.setAttribute("aria-selected",t===b));draw()};
+$("list").onclick=e=>{const l=e.target.closest("li");if(l){sel=+l.dataset.i;draw()}};
+$("past-tg").onclick=()=>{const o=$("past-tg").getAttribute("aria-expanded")!=="true";$("past-tg").setAttribute("aria-expanded",o);$("past").hidden=!o};
+</script><script>document.querySelectorAll(".seg").forEach(s=>s.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;s.dataset.active=b.dataset.v;s.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b))}))</script>
+</body>
+</html>
