@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=M+PLUS+U:wght@700;800&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+</head>
+<body class="ccc">
+<div class="wrap" style="padding-top:1.75rem;padding-bottom:1.75rem">
+<div class="tabs" role="tablist">
+  <button type="button" data-tab="person" aria-pressed="true">참여자별</button>
+  <button type="button" data-tab="q" aria-pressed="false">질문별</button>
+</div>
+<p class="miss">미리보기 값 : CCC-03 실제 값</p>
+</div>
+<script>
+// 미리보기용. 누른 탭에만 aria-pressed="true"
+[].forEach.call(document.querySelectorAll('.tabs button'),function(b,_,all){
+  b.addEventListener('click',function(){ [].forEach.call(all,function(x){ x.setAttribute('aria-pressed', x===b ? 'true' : 'false'); }); });
+});
+</script>
+</body>
+</html>

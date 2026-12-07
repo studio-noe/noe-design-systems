@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=M+PLUS+U:wght@700;800&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+</head>
+<body class="ccc">
+<div class="wrap">
+
+  <div class="adminbar" id="adminBar" hidden><span>진행자 모드</span><span>대본 표시 / 답변 삭제 가능</span></div>
+
+  <header class="mast">
+    <span class="lbl">[CCC-03] / 화상밋업</span>
+    <div class="row mastgrid">
+      <div class="headline">
+        <p class="mark">👾 CCC : Claude Code Coffee</p>
+        <h1>화상밋업 :<br><em>클로드.. 어떻게 쓰세요?</em></h1>
+        <div class="topics">
+          <span class="lbl tl">오늘 나누는 것</span>
+          <ul>
+            <li>하는 일</li>
+            <li>클로드 활용</li>
+            <li>막히는 것</li>
+            <li>자동화하고 싶은 일</li>
+          </ul>
+        </div>
+      </div>
+      <div class="panel">
+        <dl>
+          <div><dt>정원</dt><dd>20명</dd></div>
+          <div><dt>길이</dt><dd>120분</dd></div>
+          <div class="wide"><dt>장소</dt><dd>디스코드 라운지</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="row databand">
+      <div><span class="k">05</span><span class="v">세션</span></div>
+      <div><span class="k"><em>120</em></span><span class="v">분</span></div>
+      <div><span class="k">20</span><span class="v">분 자기소개</span></div>
+      <div><span class="k">65</span><span class="v">분 이야기</span></div>
+    </div>
+  </header>
+
+  <!-- 사전답변 -->
+  <div id="answers">
+  <h2>사전답변 <span id="rosterCount">13 / 19명</span></h2>
+  <div class="tabs" role="tablist">
+    <button type="button" data-tab="person" aria-pressed="true">참여자별</button>
+    <button type="button" data-tab="q" aria-pressed="false">질문별</button>
+  </div>
+  <p class="err" id="err" hidden></p>
+  <p class="miss noshow" id="noshow" hidden></p>
+  <div class="roster" id="roster">
+  <div class="p"><div class="nm">참여자 A</div><dl>
+    <dt>수준</dt><dd>웹에서 채팅으로만 (지피티처럼) / Pro / 윈도우</dd>
+    <dt>하는 일</dt><dd>회계</dd>
+    <dt>클로드로</dt><dd>엑셀 자료를 분석하고 새 표를 만들어요</dd>
+    <dt>막히는 것</dt><dd>상황마다 말로 풀어 설명하는 데 시간이 오래 걸려요</dd>
+    <dt class="key">하고 싶은 것</dt><dd class="key">매달 하는 데이터 정합성 검토</dd>
+  </dl></div>
+  <div class="p"><div class="nm">참여자 B</div><dl>
+    <dt>수준</dt><dd>클로드 코드 설치해서 써봤어요 / Max / 맥</dd>
+    <dt>하는 일</dt><dd>작은 스튜디오 운영</dd>
+    <dt>클로드로</dt><dd>수업 자료를 홍보 글로 바꿔요</dd>
+    <dt class="key">하고 싶은 것</dt><dd class="key">매주 보내는 소식지 발행</dd>
+    <dt>질문</dt><dd>다른 분들은 세션을 몇 개씩 켜두시나요</dd>
+  </dl></div>
+</div>
+  <div class="byq" id="byq" hidden></div>
+  </div>
+  <a class="fab" id="fab" href="#answers" hidden>사전답변 ↑</a>
+
+  <!-- 진행 -->
+  <div class="setter">
+    <label for="start">시작 시각</label>
+    <input type="time" id="start" value="20:00">
+  </div>
+
+  <h2>타임라인 <span>05 세션 / 120분</span></h2>
+
+  <section class="block row" data-at="0">
+    <div class="col-time"><span class="lbl idx">01</span><span class="elapsed">00:00</span><span class="clock">20:00</span><span class="dur">5분</span></div>
+    <div class="col-body">
+      <h3>인사 / 오늘 순서</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox"><span class="t">라운지 입장</span></label></li>
+        <li><label><input type="checkbox"><span class="t">CCC 소개, 오늘 순서</span></label></li>
+        <li><label><input type="checkbox"><span class="t">이 페이지 화면공유</span></label></li>
+      </ul>
+      <div class="cue">
+        <span class="lbl">진행자 대본 / 오프닝 / 1분</span>
+        <p>반갑습니다. CCC 진행하는 Noe예요.</p>
+        <p>오늘은 실습 없이, 서로 클로드를 어떻게 쓰고 있는지 이야기 나누는 자리예요. 자기소개는 짧게 하고, 사전질문에서 겹친 고민들을 주제로 묶어서 이야기하는 데 시간을 쓸 거예요.</p>
+        <p>사전질문에 써주신 건 미리 다 읽었어요. 지금 화면에 띄워둘 테니 같이 보면서 갈게요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block row" data-at="5">
+    <div class="col-time"><span class="lbl idx">02</span><span class="elapsed">00:05</span><span class="clock">20:05</span><span class="dur">20분</span></div>
+    <div class="col-body">
+      <h3>자기소개</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox"><span class="t">한 분당 1분. 진행자가 사전답변 30초 요약, 본인은 한마디</span></label></li>
+        <li><label><input type="checkbox"><span class="t">닉네임 / 하는 일 / 자동화하고 싶은 일</span></label></li>
+        <li><label><input type="checkbox"><span class="t">나머지는 사전답변에 있으니 넘어가도 괜찮아요</span></label></li>
+      </ul>
+      <p>사전질문에 써주신 건 미리 다 읽었어요. <strong>자동화하고 싶은 일</strong> 위주로 말씀해주세요.</p>
+      <div class="cue">
+        <span class="lbl">진행자 대본 / 호명</span>
+        <p class="stage">(순서는 등록순 말고 비슷한 고민끼리 이어서. 사전답변 화면 띄워두고)</p>
+        <p>○○님은 회계 하시고, 엑셀 정합성 검토가 지겹다고 쓰셨어요. 한마디 보태주세요.</p>
+        <p class="stage">(한 분 끝나면 바로)</p>
+        <p>비슷한 거 쓰신 △△님, 이어서요.</p>
+        <p class="stage">(사전답변 안 쓴 분만 2분)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block row" data-at="25">
+    <div class="col-time"><span class="lbl idx">03</span><span class="elapsed">00:25</span><span class="clock">20:25</span><span class="dur">65분</span></div>
+    <div class="col-body">
+      <h3>주제별 이야기</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox"><span class="t">질문별 탭의 막히는 것에서 겹치는 고민을 주제로</span></label></li>
+        <li><label><input type="checkbox"><span class="t">주제마다 해당하는 분 2, 3명이 고민 이야기</span></label></li>
+        <li><label><input type="checkbox"><span class="t">비슷한 경험 있는 분은 이어서 이야기</span></label></li>
+        <li><label><input type="checkbox"><span class="t">못 다룬 개인 질문은 #질문-정보에</span></label></li>
+      </ul>
+      <p>간단하거나 바로 알려드릴 수 있는 건 그 자리에서, 큰 건 <strong>작업 설계 방향</strong>을 같이 잡아봐요.</p>
+      <div class="cue">
+        <span class="lbl">진행자 대본 / 주제 넘길 때</span>
+        <p>이 주제는 여기까지 할게요. 더 이야기하고 싶으신 건 #질문-정보에 남겨주시면 제가 답 드릴게요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block row" data-at="90">
+    <div class="col-time"><span class="lbl idx">04</span><span class="elapsed">01:30</span><span class="clock">21:30</span><span class="dur">20분</span></div>
+    <div class="col-body">
+      <h3>그밖의 자유 이야기</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox"><span class="t">주제에 안 들어간 이야기, 아무거나</span></label></li>
+        <li><label><input type="checkbox"><span class="t">오늘 들은 이야기 중 더 듣고 싶은 것</span></label></li>
+        <li><label><input type="checkbox"><span class="t">밋업에서 물어보고 싶은 것에 남은 질문</span></label></li>
+      </ul>
+      <div class="cue">
+        <span class="lbl">진행자 대본 / 자유 이야기</span>
+        <p>주제로 못 묶은 이야기들 지금 하시면 돼요. 아까 다른 분 이야기 듣다가 궁금해진 것도 좋고요.</p>
+        <p class="stage">(조용하면 밋업에서 물어보고 싶은 것 답변 중 안 다룬 걸 꺼내기)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block row" data-at="110">
+    <div class="col-time"><span class="lbl idx">05</span><span class="elapsed">01:50</span><span class="clock">21:50</span><span class="dur">10분</span></div>
+    <div class="col-body">
+      <h3>마무리</h3>
+      <ul class="todo">
+        <li><label><input type="checkbox"><span class="t">다음 모임 일정 안내</span></label></li>
+        <li><label><input type="checkbox"><span class="t">모임 운영 안내</span></label></li>
+        <li><label><input type="checkbox"><span class="t">디스코드 활용 안내</span></label></li>
+        <li><label><input type="checkbox"><span class="t">단체 스크린샷, 원하는 분만</span></label></li>
+      </ul>
+      <div class="cue">
+        <span class="lbl">진행자 대본 / 마무리 / 4분</span>
+        <p class="stage">(다음 모임)</p>
+        <p>다음 모임 날짜는 정해지면 디스코드 #공지에 올릴게요.</p>
+        <p class="stage">(모임 운영)</p>
+        <p>CCC가 어떻게 굴러가는지 잠깐 말씀드릴게요. 원래는 오프라인 모임이 기본이에요. 첫 커피챗에 오셨던 분들이 카톡방에 계시고, 오프 모임은 그분들께 먼저 자리를 드려요. 그런데 카페 정원이 8명이라 못 오시는 분이 생기는 게 늘 아쉬웠어요.</p>
+        <p>그래서 온라인 쪽을 열어보려고 디스코드를 골랐고, 오늘이 그 첫 테스트예요. 제가 여기에 좀 더 시간을 쓸 수 있게 되면 주중에 온라인 모임을 열려고 해요. 디스코드는 25명까지 들어올 수 있어요. 온라인으로 실습을 진행하는 건 저도 처음이라, 한 번 해보고 다듬을 거예요.</p>
+        <p>정리하면, 온라인 한 번, 오프라인 한 번. 이렇게 각각 운영해볼 생각입니다.</p>
+        <p class="stage">(디스코드 활용)</p>
+        <p>디스코드는 자료 올리고 포럼처럼 쓰는 게 주된 역할이에요. 만든 거 있으면 #클로드-활용예에 편하게 올려주세요. 질문도 #질문-정보에 남겨주시면 제가 댓글로 답 드리고, 다른 분들도 같이 봐주실 수 있어요. 열 명이 보면 답이 빨리 나와요.</p>
+        <p>모임에 대한 의견도 디스코드에 자유롭게 남겨주세요. 보고 더 나은 방향을 고민해볼게요.</p>
+        <p class="stage">(인사)</p>
+        <p>주말 늦은 시간에 함께해주셔서 고맙습니다. 이렇게 만난 인연 소중하게 생각할게요. 다음에 봬요.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="miss">미리보기 값 : CCC-03 실제 값. 참여자 두 명의 이름과 답변만 예시다</p>
+
+  <footer>
+    <span>👾 CCC : Claude Code Coffee</span>
+    <span>2026.09.12 SAT / 디스코드 라운지</span>
+  </footer>
+</div>
+</body>
+</html>

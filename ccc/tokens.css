@@ -1,0 +1,57 @@
+/* CCC : tokens.json 에서 만든 파일. 고치려면 tokens.json 을 고치고 다시 만든다 */
+:root{
+  --font-sans:"Noto Sans KR","Archivo","Apple SD Gothic Neo",system-ui,sans-serif;
+  --font-archivo:"Archivo",system-ui,sans-serif;
+  --font-mark:"M PLUS U",ui-monospace,monospace;
+  --paper:#E8E7E4;
+  --ink:#131313;
+  --red:#E0231A;
+  --grey:#8A8987;
+  --wrap-max:64rem;
+  --pad-page:2rem;
+  --pad-page-phone:1.15rem;
+  --gutter:1.5rem;
+  --measure-text:36rem;
+  --measure-list:34rem;
+  --col-label:6rem;
+  --gap-section:5rem;
+  --gap-block:3rem;
+  --gap-footer:6rem;
+  --rule-1:1px;
+  --rule-2:2px;
+  --rule-3:3px;
+  --rule-4:4px;
+  --rule-6:6px;
+  --alpha-panel-label:0.75;
+  --alpha-picker:0.7;
+  --fluid-headline:clamp(1.8rem,5vw,3.6rem);
+  --fluid-mark:clamp(1rem,2.4vw,1.5rem);
+}
+.t-headline{font-family:var(--font-sans);font-size:57.6px;line-height:1.04;font-weight:900;letter-spacing:-0.05em}
+.t-block-title{font-family:var(--font-sans);font-size:30.4px;line-height:1.08;font-weight:900;letter-spacing:-0.035em}
+.t-panel-value{font-family:var(--font-sans);font-size:24px;line-height:0.95;font-weight:900;letter-spacing:-0.035em}
+.t-name{font-family:var(--font-sans);font-size:17.6px;line-height:1.62;font-weight:900;letter-spacing:-0.025em}
+.t-question{font-family:var(--font-sans);font-size:17.6px;line-height:1.62;font-weight:900;letter-spacing:-0.02em}
+.t-mark{font-family:var(--font-mark);font-size:24px;line-height:1.62;font-weight:800;letter-spacing:-0.03em}
+.t-elapsed{font-family:var(--font-archivo);font-size:48px;line-height:0.9;font-weight:700;letter-spacing:-0.04em}
+.t-data-number{font-family:var(--font-archivo);font-size:41.6px;line-height:0.85;font-weight:700;letter-spacing:-0.045em}
+.t-time-input{font-family:var(--font-archivo);font-size:30.4px;line-height:normal;font-weight:700;letter-spacing:-0.03em}
+.t-clock{font-family:var(--font-archivo);font-size:21.6px;line-height:1.62;font-weight:700;letter-spacing:-0.02em}
+.t-count{font-family:var(--font-archivo);font-size:14.08px;line-height:1.62;font-weight:700}
+.t-section{font-family:var(--font-archivo);font-size:10.88px;line-height:1.62;font-weight:700;letter-spacing:0.22em}
+.t-label{font-family:var(--font-archivo);font-size:9.92px;line-height:1.62;font-weight:700;letter-spacing:0.2em}
+.t-label-sm{font-family:var(--font-archivo);font-size:9.6px;line-height:1.62;font-weight:700;letter-spacing:0.2em}
+.t-label-meta{font-family:var(--font-archivo);font-size:9.6px;line-height:1.62;font-weight:600;letter-spacing:0.2em}
+.t-button-label{font-family:var(--font-archivo);font-size:9.28px;line-height:normal;font-weight:700;letter-spacing:0.18em}
+.t-label-xs{font-family:var(--font-archivo);font-size:8.8px;line-height:1.62;font-weight:700;letter-spacing:0.2em}
+.t-label-xs-meta{font-family:var(--font-archivo);font-size:8.8px;line-height:1.62;font-weight:600;letter-spacing:0.2em}
+.t-cue{font-family:var(--font-sans);font-size:16.96px;line-height:1.6;font-weight:500}
+.t-todo{font-family:var(--font-sans);font-size:15.68px;line-height:1.62;font-weight:500}
+.t-tab{font-family:var(--font-sans);font-size:15.2px;line-height:1.62;font-weight:700;letter-spacing:-0.01em}
+.t-body{font-family:var(--font-sans);font-size:15px;line-height:1.62;font-weight:400}
+.t-answer{font-family:var(--font-sans);font-size:14.88px;line-height:1.62;font-weight:500}
+.t-summary{font-family:var(--font-sans);font-size:14.72px;line-height:1.55;font-weight:500}
+.t-stage{font-family:var(--font-sans);font-size:14.4px;line-height:1.6;font-weight:400}
+.t-fab{font-family:var(--font-sans);font-size:14.4px;line-height:1.62;font-weight:700;letter-spacing:-0.01em}
+.t-chip{font-family:var(--font-sans);font-size:14.08px;line-height:1.62;font-weight:700;letter-spacing:-0.01em}
+.t-note{font-family:var(--font-sans);font-size:13.6px;line-height:1.62;font-weight:700}

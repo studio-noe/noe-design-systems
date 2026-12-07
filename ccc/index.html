@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👾 CCC 디자인 시스템</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=M+PLUS+U:wght@700;800&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+/* 이 요약 페이지에만 쓰는 스타일. 값은 전부 토큰에서 읽는다 */
+.lead{margin:1.1rem 0 0;max-width:var(--measure-text);font-weight:500;font-size:.98rem}
+.spec{font-family:var(--font-archivo);font-weight:600;font-size:.6rem;letter-spacing:.12em;color:var(--ink);display:block;font-variant-numeric:tabular-nums}
+.sws{row-gap:1.6rem;padding:1.6rem 0 0}
+.sw{grid-column:span 3}
+.sw i{display:block;height:6rem;border:var(--rule-1) solid var(--ink)}
+.sw b{display:block;font-weight:900;font-size:1.1rem;letter-spacing:-.025em;margin-top:.6rem}
+.sw .hex{font-family:var(--font-archivo);font-weight:700;font-size:.88rem;font-variant-numeric:tabular-nums}
+.sw p{margin:.3rem 0 0;font-size:.88rem;font-weight:500}
+.pair{display:grid;grid-template-columns:9.5rem 9rem 4.5rem 5.5rem 1fr;gap:.3rem 1rem;align-items:center;padding:.6rem 0;border-bottom:var(--rule-1) solid var(--ink);font-size:.93rem}
+.pair .chip{padding:.45rem .7rem;font-weight:700;border:var(--rule-1) solid var(--ink);white-space:nowrap}
+.pair b{font-weight:700}
+.pair .ratio{font-family:var(--font-archivo);font-weight:700;font-variant-numeric:tabular-nums}
+.pair .verdict{font-weight:700}
+.pair .verdict.no{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:var(--rule-2);text-underline-offset:.25em}
+.pair .use{font-weight:500}
+.grp{margin:2.2rem 0 0;font-size:inherit;line-height:1.62}
+.ts{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gutter);row-gap:.7rem;align-items:center;padding:1.1rem 0;border-bottom:var(--rule-1) solid var(--ink)}
+.ts .tm{grid-column:1 / span 4}
+.ts .tx{grid-column:5 / span 8;min-width:0;overflow-wrap:anywhere}
+.ts b{font-weight:900;font-size:1.1rem;letter-spacing:-.025em}
+.ts .tm p{margin:.25rem 0 0;font-size:.85rem;font-weight:500}
+.kv{margin:1.2rem 0 0;display:grid;grid-template-columns:9.5rem 1fr;gap:.5rem .9rem;font-size:.93rem}
+.kv dt{font-weight:700;letter-spacing:-.01em}
+.kv dd{margin:0;font-weight:500}
+.kv .val{font-family:var(--font-archivo);font-weight:700;font-variant-numeric:tabular-nums;margin-right:.5rem}
+.rl{display:grid;grid-template-columns:9.5rem 1fr;gap:.2rem .9rem;align-items:center;padding:.8rem 0}
+.rl i{display:block}
+.rl p{grid-column:2;margin:0;font-size:.88rem;font-weight:500}
+.links a{display:grid;grid-template-columns:9.5rem 1fr;gap:.2rem .9rem;padding:.75rem 0;border-bottom:var(--rule-1) solid var(--ink);color:inherit;text-decoration:none;font-size:.93rem}
+.links a b{font-weight:900;font-size:1.1rem;letter-spacing:-.025em}
+.links a span{font-weight:500;align-self:center}
+.links a:hover b{color:var(--red)}
+.links a:focus-visible{outline:var(--rule-3) solid var(--red);outline-offset:2px}
+:where(.ccc) footer a{color:inherit}
+@media (max-width:720px){
+  .sw,.ts .tm,.ts .tx{grid-column:1 / -1}
+  .pair{grid-template-columns:1fr auto}
+  .pair .chip{grid-column:1 / -1;justify-self:start}
+  .pair .verdict,.pair .use{grid-column:1 / -1}
+  .kv,.rl,.links a{grid-template-columns:1fr}
+  .kv dt{margin-top:.4rem}
+  .rl p{grid-column:1}
+}
+</style>
+</head>
+<body class="ccc">
+<div class="wrap">
+
+  <header class="mast">
+    <span class="lbl">[CCC] / 디자인 시스템</span>
+    <div class="row mastgrid">
+      <div class="headline">
+        <p class="mark">👾 CCC : Claude Code Coffee</p>
+        <h1>밋업 진행 페이지 :<br><em>종이, 먹, 빨강 하나</em></h1>
+        <p class="lead">종이색 바탕에 먹 글씨, 빨강 한 가지, 직각과 굵은 선. 참여자에게는 안내문이고 진행자에게는 큐시트다. 쓰는 법과 규칙은 <strong>README.md</strong> 에 있다.</p>
+        <div class="topics">
+          <span class="lbl tl">담긴 것</span>
+          <ul>
+            <li>색</li>
+            <li>글자</li>
+            <li>배치와 선</li>
+            <li>컴포넌트</li>
+          </ul>
+        </div>
+      </div>
+      <div class="panel">
+        <dl>
+          <div><dt>출처</dt><dd>CCC-03</dd></div>
+          <div><dt>커밋</dt><dd>430c997</dd></div>
+          <div class="wide"><dt>뽑은 날</dt><dd>2026.12.07</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="row databand">
+      <div><span class="k">04</span><span class="v">색</span></div>
+      <div><span class="k">28</span><span class="v">글자 스타일</span></div>
+      <div><span class="k"><em>20</em></span><span class="v">미리보기</span></div>
+      <div><span class="k">00</span><span class="v">그림자, 둥근 모서리, 움직임</span></div>
+    </div>
+  </header>
+
+  <h2 id="color">색 <span>04</span></h2>
+  <div class="row sws">
+    <div class="sw"><i style="background:var(--paper)"></i><b>paper</b><span class="hex">#E8E7E4</span><p>페이지 바탕.</p></div>
+    <div class="sw"><i style="background:var(--ink)"></i><b>ink</b><span class="hex">#131313</span><p>본문 글자, 모든 검은 선, 주제 칩과 시작 시각 띠와 플로팅 버튼의 바탕.</p></div>
+    <div class="sw"><i style="background:var(--red)"></i><b>red</b><span class="hex">#E0231A</span><p>하나뿐인 강조색.</p></div>
+    <div class="sw"><i style="background:var(--grey)"></i><b>grey</b><span class="hex">#8A8987</span><p>보조 라벨, 미응답 안내, 대본의 지문, 끝낸 할 일.</p></div>
+  </div>
+
+  <h2 id="contrast">대비 <span>기준 4.5:1 / 큰 글자 3:1</span></h2>
+  <div class="pairs">
+    <div class="pair"><span class="chip" style="background:var(--paper)"><span style="color:var(--ink)">가나다 Aa 12</span></span><b>ink / paper</b><span class="ratio">15.02:1</span><span class="verdict">통과</span><span class="use">어디든</span></div>
+    <div class="pair"><span class="chip" style="background:var(--ink)"><span style="color:var(--paper)">가나다 Aa 12</span></span><b>paper / ink</b><span class="ratio">15.02:1</span><span class="verdict">통과</span><span class="use">어디든</span></div>
+    <div class="pair"><span class="chip" style="background:var(--ink)"><span style="color:var(--grey)">가나다 Aa 12</span></span><b>grey / ink</b><span class="ratio">5.32:1</span><span class="verdict">통과</span><span class="use">어디든. 원본에는 이 조합이 없다</span></div>
+    <div class="pair"><span class="chip" style="background:var(--ink)"><span style="color:var(--red)">가나다 Aa 12</span></span><b>red / ink</b><span class="ratio">3.91:1</span><span class="verdict no">큰 글자만</span><span class="use">시작 시각 30.4px</span></div>
+    <div class="pair"><span class="chip" style="background:var(--paper)"><span style="color:var(--red)">가나다 Aa 12</span></span><b>red / paper</b><span class="ratio">3.84:1</span><span class="verdict no">큰 글자만</span><span class="use">제목 강조, 선, 면. 원본은 9.92px 라벨에도 쓴다</span></div>
+    <div class="pair"><span class="chip" style="background:var(--red)"><span style="color:var(--paper)">가나다 Aa 12</span></span><b>paper / red</b><span class="ratio">3.84:1</span><span class="verdict no">큰 글자만</span><span class="use">패널 값 24px. 원본은 9.92px 진행자 띠에도 쓴다</span></div>
+    <div class="pair"><span class="chip" style="background:var(--paper)"><span style="color:var(--grey)">가나다 Aa 12</span></span><b>grey / paper</b><span class="ratio">2.83:1</span><span class="verdict no">미달</span><span class="use">없어도 되는 보조 정보만</span></div>
+    <div class="pair"><span class="chip" style="background:var(--red)"><span style="color:var(--paper);opacity:var(--alpha-panel-label)">가나다 Aa 12</span></span><b>paper 75% / red</b><span class="ratio">2.64:1</span><span class="verdict no">미달</span><span class="use">패널 항목 이름만. 글자 투명도 0.75</span></div>
+  </div>
+  <p class="lead">기준에 못 미치는 조합도 원본 그대로 두었다. 작은 red 글자와 grey 글자에는 없어도 본문이 읽히는 말만 넣는다.</p>
+
+  <h2 id="type">글자 <span>28 / 1440x900 에서 잰 값</span></h2>
+  <h3 class="grp"><span class="lbl">Display / sans</span></h3>
+    <div class="ts"><div class="tm"><b>headline</b><span class="spec">57.6px / 900 / 1.04 / -0.05em</span><p>페이지 제목 h1. clamp(1.8rem,5vw,3.6rem). 폰(390)에서는 28.8px. 강조 구절은 em 으로 감싸 red.</p></div><div class="tx"><p class="t-headline" style="margin:0;font-size:var(--fluid-headline)">화상밋업 : 클로드.. 어떻게 쓰세요?</p></div></div>
+    <div class="ts"><div class="tm"><b>block-title</b><span class="spec">30.4px / 900 / 1.08 / -0.035em</span><p>타임라인 블록 제목 .block h3. 1.9rem, 폰은 1.6rem(25.6px).</p></div><div class="tx"><p class="t-block-title" style="margin:0">주제별 이야기</p></div></div>
+    <div class="ts"><div class="tm"><b>panel-value</b><span class="spec">24px / 900 / 0.95 / -0.035em</span><p>빨간 패널의 값 .panel dd. 1.5rem, 표 숫자(tabular-nums).</p></div><div class="tx"><p class="t-panel-value" style="margin:0">디스코드 라운지</p></div></div>
+    <div class="ts"><div class="tm"><b>name</b><span class="spec">17.6px / 900 / 1.62 / -0.025em</span><p>참여자 이름 .roster .nm. 1.1rem.</p></div><div class="tx"><p class="t-name" style="margin:0">예시 참여자</p></div></div>
+    <div class="ts"><div class="tm"><b>question</b><span class="spec">17.6px / 900 / 1.62 / -0.02em</span><p>질문 제목 .byq .qt. 1.1rem. 핵심 질문(.qb.key)은 red.</p></div><div class="tx"><p class="t-question" style="margin:0">막히는 것, 아쉬운 것</p></div></div>
+  <h3 class="grp"><span class="lbl">Mark / mark</span></h3>
+    <div class="ts"><div class="tm"><b>mark</b><span class="spec">24px / 800 / 1.62 / -0.03em</span><p>로고 줄 .mark. clamp(1rem,2.4vw,1.5rem). 폰(390)에서는 16px. M PLUS U 는 여기 한 곳에만 쓴다.</p></div><div class="tx"><p class="t-mark" style="margin:0;font-size:var(--fluid-mark)">👾 CCC : Claude Code Coffee</p></div></div>
+  <h3 class="grp"><span class="lbl">Numerals / archivo</span></h3>
+    <div class="ts"><div class="tm"><b>elapsed</b><span class="spec">48px / 700 / 0.9 / -0.04em</span><p>타임라인 경과 시간 .elapsed. 3rem, 폰은 2.3rem(36.8px). 숫자는 전부 표 숫자(tabular-nums).</p></div><div class="tx"><p class="t-elapsed" style="margin:0;font-variant-numeric:tabular-nums">01:30</p></div></div>
+    <div class="ts"><div class="tm"><b>data-number</b><span class="spec">41.6px / 700 / 0.85 / -0.045em</span><p>숫자 띠의 숫자 .databand .k. 2.6rem, 폰은 2.1rem(33.6px). 하나만 em 으로 red.</p></div><div class="tx"><p class="t-data-number" style="margin:0;font-variant-numeric:tabular-nums">120</p></div></div>
+    <div class="ts"><div class="tm"><b>time-input</b><span class="spec">30.4px / 700 / normal / -0.03em</span><p>시작 시각 입력 .setter input. 1.9rem. 원본 줄높이는 normal. ink 면 위 red 글자.</p></div><div class="tx"><p class="t-time-input" style="margin:0;font-variant-numeric:tabular-nums">20:00</p></div></div>
+    <div class="ts"><div class="tm"><b>clock</b><span class="spec">21.6px / 700 / 1.62 / -0.02em</span><p>시작 시각에 맞춘 실제 시각 .clock. 1.35rem, red.</p></div><div class="tx"><p class="t-clock" style="margin:0;font-variant-numeric:tabular-nums">21:30</p></div></div>
+    <div class="ts"><div class="tm"><b>count</b><span class="spec">14.08px / 700 / 1.62 / 자간 없음</span><p>결과 막대의 인원과 비율 .res .n. .88rem.</p></div><div class="tx"><p class="t-count" style="margin:0;font-variant-numeric:tabular-nums">4명 / 31%</p></div></div>
+  <h3 class="grp"><span class="lbl">Label / archivo</span></h3>
+    <div class="ts"><div class="tm"><b>section</b><span class="spec">10.88px / 700 / 1.62 / 0.22em</span><p>섹션 머리 h2. .68rem, 대문자. 오른쪽 보조 문구(span)는 red.</p></div><div class="tx"><p class="t-section" style="margin:0;text-transform:uppercase">타임라인</p></div></div>
+    <div class="ts"><div class="tm"><b>label</b><span class="spec">9.92px / 700 / 1.62 / 0.2em</span><p>눈썹 라벨 .lbl, 진행자 띠 .adminbar. .62rem, 대문자. .lbl 은 red. .byq .qt span 도 같은 크기에 grey.</p></div><div class="tx"><p class="t-label" style="margin:0;text-transform:uppercase">[CCC-03] / 화상밋업</p></div></div>
+    <div class="ts"><div class="tm"><b>label-sm</b><span class="spec">9.6px / 700 / 1.62 / 0.2em</span><p>푸터, 시작 시각 라벨 .setter label. .6rem, 대문자.</p></div><div class="tx"><p class="t-label-sm" style="margin:0;text-transform:uppercase">2026.09.12 SAT / 디스코드 라운지</p></div></div>
+    <div class="ts"><div class="tm"><b>label-meta</b><span class="spec">9.6px / 600 / 1.62 / 0.2em</span><p>블록 길이 .dur. .6rem, 대문자, grey.</p></div><div class="tx"><p class="t-label-meta" style="margin:0;text-transform:uppercase">65분</p></div></div>
+    <div class="ts"><div class="tm"><b>button-label</b><span class="spec">9.28px / 700 / normal / 0.18em</span><p>삭제 버튼 .del. .58rem, 대문자. 원본 줄높이는 normal.</p></div><div class="tx"><p class="t-button-label" style="margin:0;text-transform:uppercase">삭제</p></div></div>
+    <div class="ts"><div class="tm"><b>label-xs</b><span class="spec">8.8px / 700 / 1.62 / 0.2em</span><p>패널 항목 이름 .panel dt. .55rem, 대문자, 투명도 0.75.</p></div><div class="tx"><p class="t-label-xs" style="margin:0;text-transform:uppercase">정원</p></div></div>
+    <div class="ts"><div class="tm"><b>label-xs-meta</b><span class="spec">8.8px / 600 / 1.62 / 0.2em</span><p>숫자 띠의 단위 .databand .v(자간 0.2em), 답변 항목 이름 .roster dt(자간 0.18em). .55rem, 대문자, grey.</p></div><div class="tx"><p class="t-label-xs-meta" style="margin:0;text-transform:uppercase">분 자기소개</p></div></div>
+  <h3 class="grp"><span class="lbl">Body / sans</span></h3>
+    <div class="ts"><div class="tm"><b>cue</b><span class="spec">16.96px / 500 / 1.6 / 자간 없음</span><p>진행자 대본 .cue p. 1.06rem. 소리 내어 읽는 글이라 본문보다 크다.</p></div><div class="tx"><p class="t-cue" style="margin:0">반갑습니다. CCC 진행하는 Noe예요.</p></div></div>
+    <div class="ts"><div class="tm"><b>todo</b><span class="spec">15.68px / 500 / 1.62 / 자간 없음</span><p>할 일 .todo .t. .98rem.</p></div><div class="tx"><p class="t-todo" style="margin:0">이 페이지 화면공유</p></div></div>
+    <div class="ts"><div class="tm"><b>tab</b><span class="spec">15.2px / 700 / 1.62 / -0.01em</span><p>탭 .tabs button. .95rem. 꺼진 탭은 grey.</p></div><div class="tx"><p class="t-tab" style="margin:0">참여자별</p></div></div>
+    <div class="ts"><div class="tm"><b>body</b><span class="spec">15px / 400 / 1.62 / 자간 없음</span><p>본문. body 15px. 강조는 strong 700.</p></div><div class="tx"><p class="t-body" style="margin:0">간단하거나 바로 알려드릴 수 있는 건 그 자리에서.</p></div></div>
+    <div class="ts"><div class="tm"><b>answer</b><span class="spec">14.88px / 500 / 1.62 / 자간 없음</span><p>답변 .roster dd, .byq dd. .93rem. 핵심 답변(.key)은 700. .byq dt(닉네임)는 700 에 자간 -0.01em.</p></div><div class="tx"><p class="t-answer" style="margin:0">엑셀 자료를 분석하고 새 표를 만들어요.</p></div></div>
+    <div class="ts"><div class="tm"><b>summary</b><span class="spec">14.72px / 500 / 1.55 / 자간 없음</span><p>질문별 요약 .sum p. .92rem. 진행자 메모(.host)는 400 기울임 red. .empty 도 .92rem.</p></div><div class="tx"><p class="t-summary" style="margin:0">Pro 9명이 중심. 무료 2명, Max 2명.</p></div></div>
+    <div class="ts"><div class="tm"><b>stage</b><span class="spec">14.4px / 400 / 1.6 / 자간 없음</span><p>대본의 지문 .cue .stage. .9rem, grey.</p></div><div class="tx"><p class="t-stage" style="margin:0">(한 분 끝나면 바로)</p></div></div>
+    <div class="ts"><div class="tm"><b>fab</b><span class="spec">14.4px / 700 / 1.62 / -0.01em</span><p>플로팅 버튼 .fab. .9rem.</p></div><div class="tx"><p class="t-fab" style="margin:0">사전답변 ↑</p></div></div>
+    <div class="ts"><div class="tm"><b>chip</b><span class="spec">14.08px / 700 / 1.62 / -0.01em</span><p>주제 칩 .topics li. .88rem. 결과 막대 항목 이름 .res .top 은 같은 크기에 500, 자간 없음.</p></div><div class="tx"><p class="t-chip" style="margin:0">자동화하고 싶은 일</p></div></div>
+    <div class="ts"><div class="tm"><b>note</b><span class="spec">13.6px / 700 / 1.62 / 자간 없음</span><p>오류 .err. .85rem, red. 미응답 안내 .miss 는 같은 크기에 400 grey.</p></div><div class="tx"><p class="t-note" style="margin:0">결과를 못 불러왔어요.</p></div></div>
+
+  <h2 id="layout">배치와 선 <span>분기점 720px</span></h2>
+  <dl class="kv">
+    <dt>wrap-max</dt><dd><span class="val">64rem</span> 본문 폭 .wrap. 1440 화면에서 1024px.</dd>
+    <dt>pad-page</dt><dd><span class="val">2rem</span> 본문 좌우 여백. 진행자 띠는 이만큼 밖으로 나가 화면 끝에 붙는다.</dd>
+    <dt>pad-page-phone</dt><dd><span class="val">1.15rem</span> 720px 이하의 좌우 여백.</dd>
+    <dt>gutter</dt><dd><span class="val">1.5rem</span> 12칸 그리드의 칸 사이 .row, .byq .cols.</dd>
+    <dt>measure-text</dt><dd><span class="val">36rem</span> 글줄 최대 폭. 블록 본문 .block p, 진행자 대본 .cue.</dd>
+    <dt>measure-list</dt><dd><span class="val">34rem</span> 목록 최대 폭. 할 일 .todo, 결과 막대 .res.</dd>
+    <dt>col-label</dt><dd><span class="val">6rem</span> 답변 목록의 이름 칸 .roster dl, .byq dl. 폰에서는 한 칸으로 접힌다.</dd>
+    <dt>gap-section</dt><dd><span class="val">5rem</span> 섹션 머리 h2 와 시작 시각 띠 .setter 의 위 여백.</dd>
+    <dt>gap-block</dt><dd><span class="val">3rem</span> 타임라인 블록 .block 의 위아래 여백.</dd>
+    <dt>gap-footer</dt><dd><span class="val">6rem</span> 푸터 위 여백.</dd>
+    <dt>fluid-headline</dt><dd><span class="val">clamp(1.8rem,5vw,3.6rem)</span> h1 크기. 1440 에서 57.6px, 390 과 375 에서 28.8px.</dd>
+    <dt>fluid-mark</dt><dd><span class="val">clamp(1rem,2.4vw,1.5rem)</span> 로고 줄 .mark 크기. 1440 에서 24px, 390 과 375 에서 16px.</dd>
+    <dt>alpha-panel-label</dt><dd><span class="val">0.75</span> 빨간 패널의 항목 이름 .panel dt. red 위에서 실제로는 #e6b6b2 로 보이고 대비 2.64:1. 8.8px 라벨이라 기준에 못 미친다. 옆의 큰 값(.panel dd)이 뜻을 전하므로 장식 라벨로만 쓴다.</dd>
+    <dt>alpha-picker</dt><dd><span class="val">0.7</span> 시작 시각 입력의 달력 아이콘. filter: invert(.5) 와 같이 쓴다.</dd>
+  </dl>
+  <div class="rules">
+    <div class="rl"><span class="spec">rule-1 / 1px</span><i style="border-top:var(--rule-1) solid var(--ink)"></i><p>가는 선. 줄과 줄, 블록과 블록 사이.</p></div>
+    <div class="rl"><span class="spec">rule-2 / 2px</span><i style="border-top:var(--rule-2) solid var(--ink)"></i><p>체크 칸 테두리, 삭제 버튼 테두리, 시각 입력 밑줄, 체크 칸 포커스 선.</p></div>
+    <div class="rl"><span class="spec">rule-3 / 3px</span><i style="border-top:var(--rule-3) solid var(--ink)"></i><p>진행자 대본 위아래 선, 활성 탭 밑줄, 포커스 선.</p></div>
+    <div class="rl"><span class="spec">rule-4 / 4px</span><i style="border-top:var(--rule-4) solid var(--ink)"></i><p>섹션 머리 h2 밑줄, 푸터 윗줄.</p></div>
+    <div class="rl"><span class="spec">rule-6 / 6px</span><i style="border-top:var(--rule-6) solid var(--ink)"></i><p>숫자 띠 윗줄. 페이지에서 가장 굵은 선이고 머리 부분에 한 번만 나온다.</p></div>
+  </div>
+
+  <h2 id="components">컴포넌트 <span>20</span></h2>
+  <div class="links">
+    <a href="components/Page/preview.html"><b>Page</b><span>원본 페이지의 마크업을 통째로 옮겨 붙인 미리보기. 컴포넌트가 한 장에서 어떤 순서로 만나는지 본다.</span></a>
+    <a href="components/Masthead/preview.html"><b>Masthead</b><span>페이지 머리. 눈썹 라벨, 로고 줄, 제목, 주제 칩, 빨간 패널, 숫자 띠가 한 묶음이다.</span></a>
+    <a href="components/Label/preview.html"><b>Label</b><span>빨간 대문자 눈썹 라벨. 지금 보는 덩어리가 무엇인지 한 줄로 말한다.</span></a>
+    <a href="components/Topics/preview.html"><b>Topics</b><span>오늘 다룰 주제를 검은 칩으로 늘어놓는다.</span></a>
+    <a href="components/Panel/preview.html"><b>Panel</b><span>머리 부분 오른쪽의 빨간 패널. 정원, 길이, 장소처럼 바뀌지 않는 사실을 크게 적는다.</span></a>
+    <a href="components/DataBand/preview.html"><b>DataBand</b><span>숫자 네 개를 한 줄에 놓는 띠. 머리 부분의 마지막 줄.</span></a>
+    <a href="components/SectionHead/preview.html"><b>SectionHead</b><span>섹션 머리. 왼쪽에 이름, 오른쪽에 빨간 보조 문구, 아래에 굵은 선.</span></a>
+    <a href="components/Tabs/preview.html"><b>Tabs</b><span>같은 데이터를 다른 기준으로 볼 때 쓰는 글자 탭.</span></a>
+    <a href="components/ResultBars/preview.html"><b>ResultBars</b><span>고르는 질문의 결과. 보기마다 인원, 비율, 빨간 막대.</span></a>
+    <a href="components/Roster/preview.html"><b>Roster</b><span>참여자별 답변. 한 사람이 한 덩어리.</span></a>
+    <a href="components/ByQuestion/preview.html"><b>ByQuestion</b><span>질문별 보기. 왼쪽에 요약, 오른쪽에 데이터.</span></a>
+    <a href="components/Notices/preview.html"><b>Notices</b><span>상태를 알리는 한 줄 글 넷.</span></a>
+    <a href="components/Fab/preview.html"><b>Fab</b><span>화면 오른쪽 아래에 떠 있는 바로가기.</span></a>
+    <a href="components/Setter/preview.html"><b>Setter</b><span>시작 시각을 정하는 검은 띠. 여기서 정한 시각으로 타임라인의 실제 시각이 계산된다.</span></a>
+    <a href="components/Block/preview.html"><b>Block</b><span>타임라인 한 칸. 왼쪽 3칸에 시간, 오른쪽 8칸에 할 일.</span></a>
+    <a href="components/Todo/preview.html"><b>Todo</b><span>진행 중에 하나씩 지워 가는 할 일 목록.</span></a>
+    <a href="components/Cue/preview.html"><b>Cue</b><span>진행자가 소리 내어 읽는 대본. 진행자 모드에서만 보인다.</span></a>
+    <a href="components/DeleteButton/preview.html"><b>DeleteButton</b><span>진행자 모드에서 답변 하나를 지우는 버튼. 이 시스템에 있는 유일한 버튼 모양이다.</span></a>
+    <a href="components/AdminBar/preview.html"><b>AdminBar</b><span>진행자 모드라는 것을 알리는 빨간 띠. 페이지 맨 위, `.wrap` 안 첫 줄에 놓는다.</span></a>
+    <a href="components/Footer/preview.html"><b>Footer</b><span>페이지 끝. 왼쪽에 모임 이름, 오른쪽에 날짜와 장소.</span></a>
+  </div>
+
+  <h2 id="none">원본에 없는 것 <span>지어내지 않았다</span></h2>
+  <dl class="kv">
+    <dt>모서리</dt><dd>원본에 둥근 모서리가 없다. border-radius 선언이 하나도 없고 전부 직각이다. 지어낸 값을 넣지 않으려고 비워 두었다.</dd>
+    <dt>그림자</dt><dd>원본에 그림자가 없다. 높낮이는 선 굵기와 면 색으로만 만든다.</dd>
+    <dt>움직임</dt><dd>transition 도 animation 도 없다. 색이 바로 바뀐다.</dd>
+    <dt>로고와 이미지</dt><dd>파일이 없다. 이모지 👾 하나가 로고다.</dd>
+    <dt>폰트 파일</dt><dd>폰트 파일은 없다. 원본처럼 Google Fonts 링크로 부른다(fonts/README.md). 그래서 fonts 배열이 비어 있고 tokens.css 에 @font-face 가 없다.</dd>
+  </dl>
+
+  <footer>
+    <span>👾 CCC 디자인 시스템</span>
+    <span><a href="../">NOE 디자인 시스템</a> / claude-code-coffee/ccc-03 / 2026.12.07</span>
+  </footer>
+</div>
+</body>
+</html>
