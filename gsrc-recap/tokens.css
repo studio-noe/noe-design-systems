@@ -1,0 +1,122 @@
+/* GSRC Recap : tokens.json 에서 만든 파일. 고치려면 tokens.json 을 고치고 다시 만든다 */
+@font-face{font-family:"Paperozi";src:url("fonts/Paperlogy-5Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Paperozi";src:url("fonts/Paperlogy-6SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Paperozi";src:url("fonts/Paperlogy-7Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Paperozi";src:url("fonts/Paperlogy-9Black.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+:root{
+  --font-sans:"Paperozi", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --bg:#f6e7e4;
+  --ink:#17141b;
+  --surface:#fff4e2;
+  --surface-container:#fbeee9;
+  --surface-variant:#ffd6ca;
+  --surface-high:#e6d8d6;
+  --surface-highest:#ddd0ce;
+  --on-surface-variant:rgba(23, 20, 27, 0.72);
+  --outline:rgba(23, 20, 27, 0.45);
+  --outline-variant:rgba(23, 20, 27, 0.16);
+  --active:#3a363d;
+  --on-active:#ffffff;
+  --logo-dot:#f9b200;
+  --cream-card:#fff4e2;
+  --cream-on:#17141b;
+  --cream-ghost:#ffd6ca;
+  --cream-pop:#ffd6ca;
+  --yellow-card:#ffc02e;
+  --yellow-on:#17141b;
+  --yellow-ghost:#ffe09a;
+  --yellow-pop:oklch(0.7734 0.2657 82.68);
+  --purple-card:#8f5cf7;
+  --purple-on:#ffffff;
+  --purple-ghost:#c7acff;
+  --purple-pop:oklch(0.5401 0.3494 294.04);
+  --red-card:#ff5257;
+  --red-on:#ffffff;
+  --red-ghost:#ffb0b2;
+  --red-pop:oklch(0.6094 0.3330 23.12);
+  --blue-card:#4a9bff;
+  --blue-on:#ffffff;
+  --blue-ghost:#b4d5ff;
+  --blue-pop:oklch(0.6165 0.2731 255.20);
+  --mint-card:#2bd49b;
+  --mint-on:#0c2a21;
+  --mint-ghost:#a8ecd7;
+  --mint-pop:oklch(0.7045 0.2555 164.20);
+  --pink-card:#ff8ab4;
+  --pink-on:#2a0f1c;
+  --pink-ghost:#ffc6da;
+  --pink-pop:oklch(0.7024 0.2447 358.31);
+  --md-primary:{purple-card};
+  --md-on-primary:{purple-on};
+  --md-primary-container:{purple-ghost};
+  --md-secondary:{blue-card};
+  --md-secondary-container:{mint-ghost};
+  --md-tertiary:{red-card};
+  --md-tertiary-container:{yellow-card};
+  --space-3:3px;
+  --space-6:6px;
+  --space-8:8px;
+  --space-11:11px;
+  --space-12:12px;
+  --space-17:17px;
+  --space-32:32px;
+  --size-34:34px;
+  --corner-none:0px;
+  --corner-xs:4px;
+  --corner-sm:8px;
+  --corner-md:12px;
+  --corner-lg:16px;
+  --corner-lg-inc:20px;
+  --corner-xl:28px;
+  --corner-xl-inc:32px;
+  --corner-xxl:48px;
+  --corner-full:9999px;
+  --shadow-ticket:0 26px 60px rgba(0, 0, 0, 0.2);
+  --shadow-sticker:0 12px 18px rgba(0, 0, 0, 0.26);
+  --shadow-emoji:0 8px 12px rgba(0, 0, 0, 0.28);
+  --alpha-hair-light:0.16;
+  --alpha-hair-dark:0.27;
+  --alpha-soft-light:0.66;
+  --alpha-soft-dark:0.76;
+  --alpha-fact:0.13;
+  --alpha-tear:0.24;
+  --alpha-ghost-back:0.5;
+  --fluid-deck-w:min(1280px, 93vw);
+  --fluid-deck-h:min(760px, calc(100vh - 140px));
+  --fluid-say-w:min(1180px, 93vw);
+  --fluid-say-h:min(720px, calc(100vh - 150px));
+  --fluid-stub:clamp(58px, 8.4vmin, 88px);
+  --fluid-face-pad-y:clamp(22px, 3.8vmin, 50px);
+  --fluid-face-pad-x:clamp(24px, 4.2vmin, 56px);
+  --fluid-stub-pad-x:clamp(22px, 3.4vmin, 42px);
+  --fluid-head-gap:clamp(10px, 1.8vmin, 22px);
+  --fluid-facts-gap:clamp(8px, 1.4vmin, 14px);
+  --fluid-roll-gap:clamp(5px, 1vmin, 12px);
+  --fluid-cols-gap:clamp(4px, 1.2vmin, 14px);
+}
+.t-cover-title{font-family:var(--font-sans);font-size:108px;line-height:1.02;font-weight:900;letter-spacing:-0.03em}
+.t-hero-time{font-family:var(--font-sans);font-size:180px;line-height:0.95;font-weight:600;letter-spacing:-0.01em}
+.t-hero-name{font-family:var(--font-sans);font-size:99px;line-height:1;font-weight:900;letter-spacing:-0.03em}
+.t-finale-title{font-family:var(--font-sans);font-size:84.6px;line-height:1.06;font-weight:900;letter-spacing:-0.04em}
+.t-fact-number{font-family:var(--font-sans);font-size:68.4px;line-height:1;font-weight:700;letter-spacing:-0.02em}
+.t-say-line{font-family:var(--font-sans);font-size:50.4px;line-height:1.2;font-weight:900;letter-spacing:-0.035em}
+.t-slide-title{font-family:var(--font-sans);font-size:27.9px;line-height:1.15;font-weight:900;letter-spacing:-0.02em}
+.t-row-time{font-family:var(--font-sans);font-size:27.5px;line-height:1;font-weight:600}
+.t-row-name{font-family:var(--font-sans);font-size:22px;line-height:1.1;font-weight:900;letter-spacing:-0.02em}
+.t-rank{font-family:var(--font-sans);font-size:20.2px;line-height:1;font-weight:600}
+.t-lede{font-family:var(--font-sans);font-size:21.6px;line-height:1.55;font-weight:500}
+.t-sub{font-family:var(--font-sans);font-size:20.7px;line-height:1.6;font-weight:500}
+.t-hero-cap{font-family:var(--font-sans);font-size:17.1px;line-height:1.3;font-weight:500;letter-spacing:0.04em}
+.t-name-chip{font-family:var(--font-sans);font-size:17.1px;line-height:1.3;font-weight:700}
+.t-fact-label{font-family:var(--font-sans);font-size:16.6px;line-height:1.35;font-weight:600}
+.t-head-desc{font-family:var(--font-sans);font-size:13.5px;line-height:1.4;font-weight:500}
+.t-count{font-family:var(--font-sans);font-size:18.9px;line-height:1;font-weight:600}
+.t-marquee{font-family:var(--font-sans);font-size:15.3px;line-height:1;font-weight:700;letter-spacing:0.12em}
+.t-ticket-no{font-family:var(--font-sans);font-size:14.4px;line-height:1;font-weight:600;letter-spacing:0.1em}
+.t-col-value{font-family:var(--font-sans);font-size:14.4px;line-height:1;font-weight:600}
+.t-col-label{font-family:var(--font-sans);font-size:13.5px;line-height:1;font-weight:700}
+.t-ticket-sec{font-family:var(--font-sans);font-size:12.6px;line-height:1;font-weight:600;letter-spacing:0.2em}
+.t-tab{font-family:var(--font-sans);font-size:12px;line-height:1;font-weight:700;letter-spacing:0.02em}
+.t-pill{font-family:var(--font-sans);font-size:11.7px;line-height:1;font-weight:600;letter-spacing:0.18em}
+.t-cite{font-family:var(--font-sans);font-size:11.3px;line-height:1.7;font-weight:500;letter-spacing:0.11em}
+.t-bar{font-family:var(--font-sans);font-size:11px;line-height:1;font-weight:500;letter-spacing:0.14em}

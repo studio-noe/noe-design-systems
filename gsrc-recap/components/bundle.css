@@ -1,0 +1,370 @@
+/* GSRC Recap : 컴포넌트 스타일
+   원본 : studio-noe/gsrc-recap 2026/index.html (main@e9cff13)
+   클래스 이름은 원본 그대로다. 원본 코드를 옮겨 붙이면 그대로 돈다.
+   색, 모서리, 그림자는 tokens.css 의 변수를 읽는다. */
+
+/* ── 바탕. 쓰는 페이지의 body 에 class="gsrc" ── */
+.gsrc{background:var(--bg);color:var(--ink);font-family:var(--font-sans);
+  word-break:keep-all;line-break:strict;font-feature-settings:"tnum" 1;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.gsrc,.gsrc *{box-sizing:border-box}
+.gsrc :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.gsrc :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* ── 티켓 색. 한 장이 색 하나를 고른다 ──
+   --card 면, --on 글자, --ghost 뒤 카드, --pop 포인트 면,
+   --hair 선, --soft 흐린 글자, --deco 장식 도형. 전부 카드 색에서 뽑는다 */
+.h0,.h1,.h2,.h3,.h4,.h5,.h6,.h7{
+  --hair:color-mix(in srgb, var(--on) 16%, transparent);
+  --soft:color-mix(in srgb, var(--on) 66%, transparent);
+  --deco:color-mix(in srgb, var(--on) 15%, transparent);
+  --pop:color-mix(in srgb, var(--on) 13%, transparent)}
+.h0{--card:var(--cream-card); --on:var(--cream-on); --ghost:var(--cream-ghost)}
+.h1{--card:var(--yellow-card);--on:var(--yellow-on);--ghost:var(--yellow-ghost)}
+.h2{--card:var(--purple-card);--on:var(--purple-on);--ghost:var(--purple-ghost)}
+.h3{--card:var(--red-card);   --on:var(--red-on);   --ghost:var(--red-ghost)}
+.h4{--card:var(--blue-card);  --on:var(--blue-on);  --ghost:var(--blue-ghost)}
+.h5{--card:var(--mint-card);  --on:var(--mint-on);  --ghost:var(--mint-ghost)}
+.h6{--card:var(--pink-card);  --on:var(--pink-on);  --ghost:var(--pink-ghost)}
+.h7{--card:var(--yellow-card);--on:var(--yellow-on);--ghost:var(--yellow-ghost)}  /* 여덟째 색은 옐로를 한 번 더 */
+/* 어두운 카드는 선과 흐린 글자를 더 진하게 */
+.h2,.h3,.h4{--hair:color-mix(in srgb, var(--on) 27%, transparent);--soft:color-mix(in srgb, var(--on) 76%, transparent)}
+/* 포인트 면은 글자색을 덮지 않고, 채도를 끌어올린 같은 계열 색으로 칠한다.
+   상대 색 문법을 모르는 옛 브라우저는 위의 13% 덮개를 그대로 쓴다 */
+@supports (color: oklch(from red l c h)){
+  .h0{--pop:var(--cream-pop)}  .h1,.h7{--pop:var(--yellow-pop)} .h2{--pop:var(--purple-pop)}
+  .h3{--pop:var(--red-pop)}    .h4{--pop:var(--blue-pop)}       .h5{--pop:var(--mint-pop)}
+  .h6{--pop:var(--pink-pop)}
+  .h0,.h1,.h2,.h3,.h4,.h5,.h6,.h7{--deco:var(--pop)}
+}
+
+/* ── 덱 카드 : 고스트 두 장 + 티켓 + 스티커 ── */
+.deckcard{position:relative;width:var(--fluid-deck-w);height:var(--fluid-deck-h)}
+.say .deckcard,.cover .deckcard{width:var(--fluid-say-w);height:var(--fluid-say-h)}
+.ghost{position:absolute;inset:0;border-radius:var(--corner-xl-inc);background:var(--ghost);display:block}
+.g1{transform:rotate(2.6deg)}
+.g2{transform:rotate(-3.6deg);opacity:.5}
+.slide.on .g1{animation:fan .55s cubic-bezier(.2,.9,.3,1.1) backwards}
+.slide.on .g2{animation:fan .55s .06s cubic-bezier(.2,.9,.3,1.1) backwards}
+@keyframes fan{from{transform:rotate(0);opacity:0}}
+
+/* ── 티켓 ── */
+.ticket{--stub:var(--fluid-stub);
+  position:relative;height:100%;display:flex;flex-direction:column;
+  background:var(--card);color:var(--on);
+  border-radius:var(--corner-xl-inc);box-shadow:var(--shadow-ticket)}
+.slide.on .ticket{animation:drop .5s cubic-bezier(.2,.9,.3,1.06) backwards}
+@keyframes drop{from{opacity:0;transform:translateY(26px) rotate(-1.4deg)}}
+/* 반쪽으로 뜯는 자리. 점선과 양옆 홈. 홈은 바탕색으로 판다 */
+.ticket::before,.ticket::after{content:"";position:absolute;bottom:var(--stub);
+  width:var(--size-34);height:var(--size-34);border-radius:50%;background:var(--bg);transform:translateY(50%)}
+.ticket::before{left:calc(var(--space-17) * -1)}
+.ticket::after{right:calc(var(--space-17) * -1)}
+.tear{position:absolute;left:var(--space-32);right:var(--space-32);bottom:var(--stub);
+  border-top:3px dashed currentColor;opacity:.24}
+.stub{height:var(--stub);flex:none;display:flex;align-items:center;
+  gap:clamp(10px,2.2vmin,24px);padding:0 var(--fluid-stub-pad-x)}
+.stub .sec{font-weight:600;color:var(--soft);font-size:clamp(10px,1.4vmin,16px);letter-spacing:.2em;white-space:nowrap}
+.bars{margin-left:auto;height:44%;width:clamp(90px,15%,190px);
+  background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,currentColor 5px 8px,transparent 8px 13px);opacity:.8}
+.stub .no{font-weight:600;color:var(--soft);font-size:clamp(11px,1.6vmin,19px);letter-spacing:.1em;white-space:nowrap}
+.face{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;
+  padding:var(--fluid-face-pad-y) var(--fluid-face-pad-x) clamp(12px,2.2vmin,28px)}
+.say .face,.cover .face{justify-content:center}
+/* 전부 둥글면 다 같은 목소리가 된다. 한 덱에 한 장만 각지게 */
+.sharp .ticket,.sharp .ghost{border-radius:var(--corner-none)}
+
+/* ── 알약 라벨 ── */
+.pill{align-self:flex-start;flex:none;padding:.42em 1.1em;border-radius:var(--corner-full);
+  background:var(--on);color:var(--card);font-weight:600;
+  font-size:clamp(10px,1.3vmin,15px);letter-spacing:.18em;margin:0 0 clamp(14px,2.6vmin,30px)}
+.say .face > .pill{margin-top:auto}
+
+/* ── 스티커. 모서리에 이모지 하나 ── */
+.sticker{position:absolute;right:-10px;top:-12px;z-index:3;line-height:1;
+  font-size:clamp(44px,8.6vmin,100px);transform:rotate(12deg);filter:drop-shadow(var(--shadow-sticker))}
+.slide.on .sticker{animation:pop2 .6s .2s cubic-bezier(.2,1.5,.4,1) backwards}
+.say .sticker,.cover .sticker{top:auto;bottom:clamp(72px,10.5vmin,112px);
+  right:clamp(18px,3.6vmin,46px);font-size:clamp(76px,16vmin,180px);transform:rotate(-8deg)}
+.say.on .sticker,.cover.on .sticker{animation-name:pop3}
+@keyframes pop3{from{opacity:0;transform:rotate(-46deg) scale(.3)}}
+@keyframes pop2{from{opacity:0;transform:rotate(-34deg) scale(.3)}}
+
+/* ── 숫자 칩. 한 글자씩 네모 안에, 칠과 테두리를 번갈아 ── */
+.big{display:inline-flex;align-items:center;gap:.06em;vertical-align:-.1em}
+.ch{display:inline-grid;place-items:center;min-width:1.12em;padding:.05em .16em;
+  border-radius:var(--corner-lg);font-weight:600;line-height:1.08}
+.ch.a{background:var(--on);color:var(--card)}
+.ch.b{background:var(--card);color:var(--on);box-shadow:inset 0 0 0 .1em currentColor}
+.sep{font-weight:600;padding:0 .04em}
+.nw{white-space:nowrap}
+
+/* ── 표지 ── */
+.cover .big{font-size:clamp(28px,6.6vmin,92px);margin-bottom:clamp(10px,1.8vmin,22px)}
+.cover h1,.gsrc h1.title{margin:0;font-weight:900;font-size:clamp(50px,12vmin,142px);line-height:1.02;letter-spacing:-.03em}
+.lede{margin:clamp(14px,2.8vmin,32px) 0 0;max-width:30ch;font-weight:500;
+  font-size:clamp(13px,2.4vmin,28px);line-height:1.55;color:var(--soft)}
+.lede b{font-weight:900;color:var(--on)}
+.logo{display:block;flex:none;align-self:flex-start;width:auto;height:clamp(30px,5.6vmin,62px);color:var(--on);margin:0 0 clamp(16px,3vmin,34px)}
+.logo .lg-a{fill:var(--logo-dot)}
+.h1 .logo .lg-a,.h7 .logo .lg-a{fill:var(--on)}   /* 노란 점은 옐로 카드에서 묻힌다 */
+.slide.on .logo{animation:rise .6s cubic-bezier(.2,.8,.3,1) backwards}
+
+/* ── 한 장에 한 문장 ── */
+.line{margin:0;font-weight:900;letter-spacing:-.035em;line-height:1.2;
+  font-size:clamp(26px,5.6vmin,78px);max-width:17ch;text-wrap:balance}
+.line .big{margin:0 .1em}
+.line .ch,.line .sep{font-size:1.3em}
+.sub{margin:clamp(14px,2.6vmin,32px) 0 0;max-width:50ch;font-weight:500;
+  color:var(--soft);font-size:clamp(13px,2.3vmin,27px);line-height:1.6;text-wrap:pretty}
+.sub b{color:var(--on);font-weight:800}
+.cite{margin:clamp(14px,2.4vmin,30px) 0 0;margin-top:auto;max-width:58ch;font-weight:500;color:var(--soft);
+  font-size:clamp(9px,1.25vmin,15px);letter-spacing:.11em;line-height:1.7}
+.slide.on .line{animation:rise .55s cubic-bezier(.2,.8,.3,1) backwards}
+.slide.on .sub{animation:rise .55s .14s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+
+/* ── 숫자 칸 ── */
+.facts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,42%),1fr));
+  gap:var(--fluid-facts-gap);margin:clamp(16px,3vmin,34px) 0 0;max-width:100%}
+.fact{min-width:0;padding:clamp(12px,2vmin,20px) clamp(14px,2.2vmin,22px);
+  border-radius:var(--corner-lg-inc);background:var(--pop)}
+.fact b{display:block;font-weight:700;line-height:1;letter-spacing:-.02em;white-space:nowrap;font-size:clamp(30px,7.6vmin,88px)}
+.fact b small{font-size:.42em;font-weight:700;margin-left:.08em;letter-spacing:0}
+.fact b small.ab{margin:0 .12em 0 0}
+.fact > span{display:block;margin-top:.5em;font-weight:600;color:var(--soft);font-size:clamp(11px,1.85vmin,21px);line-height:1.35}
+.slide.on .fact{animation:rise .55s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(.22s + var(--i,0) * 90ms)}
+.say:has(.facts) .sticker{top:-12px;bottom:auto;right:-10px;font-size:clamp(44px,8.6vmin,100px);transform:rotate(12deg)}
+.say.on:has(.facts) .sticker{animation-name:pop2}
+.say:has(.facts) .d1{display:none}
+
+/* ── 노선 그림. 출발지에서 선이 그어지고 끝에 핀이 튄다 ── */
+.route{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:.6em;
+  margin:clamp(4px,1.2vmin,14px) 0 0;font-weight:800;font-size:clamp(12px,2vmin,22px)}
+.route svg{width:100%;height:clamp(30px,6.5vmin,72px);overflow:visible}
+.route path{fill:none;stroke-linecap:round}
+.route .rt-bg{vector-effect:non-scaling-stroke;stroke:color-mix(in srgb, var(--on) 22%, transparent);stroke-width:2;stroke-dasharray:2 7}
+.route .rt-go{stroke:var(--on);stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1}
+.slide.on .route .rt-go{animation:rtdraw 1.8s .5s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes rtdraw{to{stroke-dashoffset:0}}
+.route .rt-a,.route .rt-b{display:flex;flex-direction:column;align-items:center;line-height:1.1;white-space:nowrap}
+.route .rt-a::before,.route .rt-b::before{content:'';width:.7em;height:.7em;border-radius:50%;background:var(--on);margin-bottom:.35em}
+.route .rt-b::before{content:'\1F4CD';width:auto;height:auto;background:none;font-size:1.6em;margin-bottom:.1em}
+.route .rt-b{transform-origin:50% 100%;opacity:0}
+.slide.on .route .rt-b{animation:rtpin .6s 2.2s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes rtpin{from{opacity:0;transform:translateY(-30%) scale(.4)}to{opacity:1;transform:none}}
+.route small{display:block;font-weight:500;font-size:.72em;color:var(--soft);margin-top:.15em}
+.route.still .rt-go{stroke-dashoffset:0}.route.still .rt-b{opacity:1}
+@media (max-height:650px){.route{display:none}}
+
+/* ── 목록 장 머리 ── */
+.hd{display:flex;align-items:baseline;gap:var(--space-12);flex-wrap:wrap;flex:none;margin-bottom:var(--fluid-head-gap)}
+.hd h2{margin:0;font-weight:900;letter-spacing:-.02em;line-height:1.15;font-size:clamp(17px,3.1vmin,40px)}
+.hd p{margin:0;font-weight:500;color:var(--soft);font-size:clamp(10px,1.5vmin,17px)}
+.hd .cnt{margin-right:clamp(34px,6.4vmin,84px);margin-left:auto;font-weight:600;color:var(--soft);font-size:clamp(13px,2.1vmin,25px)}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+
+/* ── 순위 목록. 아래에서 위로 쌓이고, 줄 수 --n 으로 높이를 나눈다 ── */
+.rows{display:flex;flex-direction:column-reverse;flex:1;min-height:0;overflow:hidden}
+.row{--h:min(12vh,calc(56vh / var(--n)));flex:1 1 0;min-height:0;
+  display:grid;grid-template-columns:clamp(30px,4.4vmin,68px) 1fr auto;align-items:center;
+  gap:0 clamp(10px,2vmin,22px);border-bottom:1px solid var(--hair);
+  opacity:0;transform:translateY(14px);transition:opacity .34s ease,transform .44s cubic-bezier(.2,.75,.3,1)}
+.row.in{opacity:1;transform:none}
+.rk{font-weight:600;color:var(--soft);text-align:right;white-space:nowrap;font-size:calc(var(--h) * .44)}
+.rk i{font-style:normal;font-size:.46em;font-weight:700;margin-left:.1em}
+.rows.cnt .row{grid-template-columns:clamp(48px,7vmin,104px) 1fr auto}
+.rows.cnt.wide .row{--rkf:calc(var(--h) * .58);grid-template-columns:calc(var(--rkf) * (var(--dg,2) * .6 + .62)) 1fr auto}
+.rows.cnt.wide .rk{font-size:var(--rkf);text-align:left}
+.rows.cnt.wide .tm:empty{display:none}
+.rows.cnt.wide .row:has(.tm:empty){grid-template-columns:calc(var(--rkf) * (var(--dg,2) * .6 + .62)) 1fr}
+.rows.cnt.wide .nm{line-height:1.08}
+/* 이름은 어떤 화면에서도 말줄임 없이 끝까지 */
+.nm{font-weight:900;letter-spacing:-.02em;line-height:1.1;font-size:calc(var(--h) * .48);
+  white-space:normal;overflow:visible;overflow-wrap:break-word;min-width:0}
+.nm small{display:block;font-weight:500;letter-spacing:0;color:var(--soft);font-size:max(11px,calc(var(--h) * .18));margin-top:.22em}
+/* 이름 옆 칠한 칩 (횟수) */
+.nm u{display:inline-block;text-decoration:none;margin-left:.4em;vertical-align:.14em;font-weight:600;letter-spacing:0;
+  background:var(--on);color:var(--card);border-radius:var(--corner-full);padding:.08em .6em;font-size:max(11px,calc(var(--h) * .22))}
+/* 이름 옆 테두리 배지 (더 높은 구간 기록) */
+.nm .sub3{display:inline-block;font-style:normal;font-weight:700;letter-spacing:.04em;
+  margin-left:.4em;vertical-align:.14em;padding:.08em .6em;border-radius:var(--corner-full);
+  border:1.5px solid currentColor;color:var(--on);font-size:max(11px,calc(var(--h) * .22));white-space:nowrap}
+.row.one .nm .sub3{font-size:max(11px,calc(var(--h) * .17))}
+/* 한 줄에 여러 기록을 늘어놓는 묶음 */
+.row:has(.gl){flex:1 1 auto;padding-block:.5em;align-items:start}
+.nm .gl{display:flex;flex-wrap:wrap;gap:.15em .9em;font-size:.62em;line-height:1.25}
+.nm .gl>span{white-space:nowrap}
+.nm .gl u{font-size:.62em}
+.tm{font-weight:600;line-height:1;white-space:nowrap;font-size:calc(var(--h) * .6)}
+/* 1위가 혼자일 때만 그 줄을 pop 알약 위에 올린다 */
+.row.one{--h:min(18vh,calc(76vh / var(--n)));flex:1.7 1 0;border-bottom:0;
+  background:var(--pop);border-radius:var(--corner-lg-inc);padding:0 clamp(12px,2vmin,24px)}
+.row.one .rk{color:var(--on)}
+.row.one .nm{font-size:calc(var(--h) * .4)}
+.row.one .tm{font-weight:700;font-size:calc(var(--h) * .54)}
+.row.in.one{animation:land .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes land{from{transform:scale(.94)}}
+
+/* ── 최고 기록 한 사람 ── */
+.hero{display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1.2vmin,14px);
+  opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.3,1)}
+.hero.in{opacity:1;transform:none}
+.hero .cap{font-weight:500;color:var(--soft);letter-spacing:.04em;font-size:clamp(12px,1.9vmin,22px)}
+.hero .nmx{font-weight:900;letter-spacing:-.03em;line-height:1;font-size:clamp(40px,11vmin,142px)}
+.hero .tmx{font-weight:600;line-height:.95;letter-spacing:-.01em;font-size:clamp(58px,20vmin,262px)}
+
+/* ── 이름 알약 ── */
+.roll{display:flex;flex-wrap:wrap;align-content:center;gap:var(--fluid-roll-gap);margin-top:clamp(10px,1.8vmin,20px)}
+.roll b{font-weight:700;font-size:clamp(13px,2.3vmin,26px);background:var(--hair);border-radius:var(--corner-full);padding:.18em .76em;animation:pop .5s backwards}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}}
+.roll.sm{flex:none}
+.roll.sm b{font-weight:600;font-size:clamp(11px,1.9vmin,21px)}
+/* 이름만 있는 명단. 3자 이름 기준 고정 폭 격자. PC 8칸, 폰 4칸 */
+.roll.lg{flex:1;display:grid;grid-template-columns:repeat(8,1fr);align-content:center;gap:clamp(8px,1.4vmin,16px)}
+.roll.lg b{font-size:clamp(15px,min(4.2vmin,2.1vw),40px);padding:.28em .2em;min-width:0;text-align:center}
+.also{flex:none;margin:clamp(10px,1.9vmin,22px) 0 0;font-weight:700;color:var(--soft);letter-spacing:.05em;font-size:clamp(10px,1.4vmin,16px)}
+.fin{margin:clamp(14px,2.6vmin,32px) 0 0;font-weight:900;letter-spacing:-.01em;font-size:clamp(13px,2.2vmin,26px);animation:pop .6s 1.1s backwards}
+
+/* ── 집계 중 자리 표시 ── */
+.tbd{font-weight:900;border-radius:var(--corner-xs);box-shadow:0 0 0 .12em color-mix(in srgb, var(--on) 14%, transparent);
+  background:color-mix(in srgb, var(--on) 14%, transparent);color:var(--on)}
+.tbd-box{margin:auto;padding:1.2em 2em;border:2px dashed var(--hair);border-radius:var(--corner-lg);
+  color:var(--soft);font-weight:700;font-size:clamp(13px,2.2vmin,24px)}
+
+/* ── 세로 막대 차트 ── */
+.cols{flex:1;min-height:0;display:flex;align-items:stretch;gap:var(--fluid-cols-gap);
+  padding-top:clamp(6px,1.4vmin,16px);border-bottom:2px solid var(--hair)}
+.col{flex:1 1 0;min-width:0;display:grid;grid-template-rows:1fr auto;justify-items:center}
+.col .bw{height:100%;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.col .cv{font-weight:600;color:var(--soft);white-space:nowrap;font-size:clamp(9px,1.6vmin,19px);margin-bottom:.3em}
+.col .cv small{font-size:.72em;margin-left:.06em;font-weight:500}
+.col i{display:block;width:min(100%,68px);min-height:4px;height:calc(var(--v) * (100% - 1.9em));
+  background:color-mix(in srgb, var(--on) 30%, transparent);
+  border-radius:var(--corner-sm) var(--corner-sm) 0 0;transform-origin:bottom}
+.col.top i{background:var(--on)}
+.col.top .cv{color:var(--on);font-weight:700}
+.col .cl{font-weight:700;color:var(--soft);white-space:nowrap;font-size:clamp(9px,1.5vmin,17px);padding-top:.5em}
+.col.top .cl{color:var(--on)}
+.slide.on .col i{animation:upbar .7s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes upbar{from{transform:scaleY(0)}}
+
+/* ── 장식 도형. 글 없는 자리에만, 한 장에 둘까지 (하나는 둥글게, 하나는 각지게) ── */
+.deco{position:absolute;z-index:0;fill:var(--deco);pointer-events:none;overflow:visible}
+.d1{left:clamp(18px,3.4vmin,46px);bottom:calc(var(--stub) + clamp(14px,2.6vmin,34px));
+  width:clamp(120px,26vmin,280px);height:clamp(120px,26vmin,280px);transform:rotate(-12deg)}
+.d2{right:clamp(62px,12vmin,132px);top:clamp(16px,3vmin,40px);
+  width:clamp(62px,11vmin,122px);height:clamp(62px,11vmin,122px);transform:rotate(14deg)}
+.slide.on .deco{animation:grow .7s .12s cubic-bezier(.2,.9,.3,1.06) backwards, dspin 46s linear .9s infinite, dzoom 5.5s ease-in-out .9s infinite alternate}
+.slide.on .deco.d2{animation-duration:.7s,30s,4.2s;animation-direction:normal,reverse,alternate}
+@keyframes grow{from{opacity:0;transform:scale(.5) rotate(-42deg)}}
+@keyframes dspin{to{rotate:360deg}}
+@keyframes dzoom{from{scale:1}to{scale:1.12}}
+
+/* ── 마지막 장 ── */
+.finale .ticket{overflow:hidden}
+.finale .sticker{display:none}
+.finale .face{justify-content:center;align-items:center;text-align:center;padding-bottom:clamp(40px,7vmin,80px)}
+.fin-c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.fin-c .pill{align-self:center}
+.fin-k{margin:0;font-weight:700;color:var(--soft);font-size:clamp(14px,2.4vmin,26px)}
+.fin-h{margin:clamp(8px,1.6vmin,18px) 0 0;font-weight:900;font-size:clamp(40px,min(9.4vmin,12vw),118px);line-height:1.06;letter-spacing:-.04em}
+.fin-y{display:block;font-size:.8em;margin-bottom:.12em}
+.fin-y .big{vertical-align:0}
+.fin-n{font-size:.62em;margin-left:.08em;vertical-align:.08em}
+.fin-tap{margin-top:clamp(14px,2.6vmin,30px);padding:.5em 1.2em;border-radius:var(--corner-full);
+  background:var(--pop);font-weight:700;font-size:clamp(11px,1.6vmin,17px);animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.06)}}
+.slide.on .fin-k{animation:rise .55s .15s cubic-bezier(.2,.8,.3,1) backwards}
+.slide.on .fin-h{animation:land2 .8s .3s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes land2{from{opacity:0;transform:scale(.7) rotate(-4deg)}}
+
+/* ── 사선 띠 (마키) ── */
+.marq{position:absolute;z-index:2;left:-6%;right:-6%;bottom:clamp(14px,3vmin,34px);overflow:hidden;
+  padding:.55em 0;background:var(--on);color:var(--card);transform:rotate(-2deg)}
+.marq div{display:inline-block;white-space:nowrap;font-weight:700;letter-spacing:.12em;
+  font-size:clamp(11px,1.7vmin,18px);animation:marq 22s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ── 숫자 릴. 원래 숫자(.ph)가 자리를 잡고, 띠(.sr)가 그 위를 지나 멈춘다 ── */
+.sl{position:relative;display:inline-block;clip-path:inset(0 -.2em)}
+span.sl > span{margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;background:none}
+.sl .ph{visibility:hidden}
+.sr{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center}
+.sr span{display:block}
+.sl.go .sr{transform:var(--y);transition:transform var(--t) cubic-bezier(.16,.84,.24,1) var(--dl)}
+
+/* ── 상단 탭 + 공유. 탭은 화면 정중앙, 공유는 탭 오른쪽 바깥에 매단다 ── */
+.topbar{position:fixed;z-index:30;left:50%;transform:translateX(-50%);
+  top:calc(10px + env(safe-area-inset-top,0px));display:flex;align-items:center}
+.topbar.inline{position:relative;left:auto;top:auto;transform:none}
+.topbar .share{position:absolute;left:calc(100% + var(--space-8));top:50%;transform:translateY(-50%)}
+.tabs{display:flex;gap:var(--space-3);padding:var(--space-3);border-radius:var(--corner-full);background:var(--surface-high)}
+.tabs button{padding:.5em 1.15em;border-radius:var(--corner-full);font-weight:700;font-size:12px;letter-spacing:.02em;
+  white-space:nowrap;color:var(--on-surface-variant)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--active);color:var(--on-active)}
+.share{flex:none;display:flex;align-items:center;gap:.4em;height:var(--size-34);padding:0 .95em 0 .8em;border-radius:var(--corner-full);
+  font-weight:700;font-size:12px;letter-spacing:.02em;white-space:nowrap;background:var(--active);color:var(--on-active)}
+.share svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.share:disabled{opacity:.6;cursor:progress}
+.share.ready{background:var(--md-primary);color:var(--md-on-primary)}
+
+/* ── 하단 바 : 위치, 이전, 장 수만큼 끊은 진행 막대, 다음 ── */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:var(--space-11);
+  padding:7px clamp(18px,3.4vmin,50px);padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));
+  font-weight:500;font-size:11px;letter-spacing:.14em;color:var(--on-surface-variant)}
+.bar.inline{position:relative}
+.bar .pos{flex:none;min-width:5.4em}
+.nav{flex:none;display:grid;place-items:center;width:26px;height:26px;font-size:13px;line-height:1;
+  border-radius:var(--corner-full);background:var(--surface-high);color:var(--on-surface-variant)}
+.nav:hover{background:var(--md-primary);color:var(--md-on-primary)}
+.nav:disabled{opacity:.3;cursor:default;background:var(--surface-high);color:var(--on-surface-variant)}
+.track{flex:1;min-width:0;display:flex;align-items:center;gap:var(--space-3)}
+.seg{flex:1 1 0;min-width:0;position:relative;height:16px;cursor:pointer}
+.seg::before,.seg::after{content:"";position:absolute;left:0;top:6px;height:4px;border-radius:var(--corner-full);transition:height .2s ease,top .2s ease}
+.seg::before{right:0;background:var(--outline-variant)}
+.seg::after{width:calc(var(--p,0) * 100%);background:var(--md-primary);transition:width .3s ease,height .2s ease,top .2s ease}
+.seg:hover::before{background:var(--outline)}
+.seg.now::before,.seg.now::after{height:8px;top:4px}
+
+/* ── 배경 꾸밈 도형. 화면 가장자리에서 돌고, 숨쉬고, 떠다닌다 ── */
+.bgz{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgz svg{position:absolute;overflow:visible;width:var(--s);height:var(--s);opacity:var(--o,.7);
+  animation:bzspin var(--t) linear infinite var(--dir,normal),bzzoom var(--z) ease-in-out infinite alternate,bzfloat var(--f) ease-in-out infinite alternate;
+  animation-delay:var(--dl,0s)}
+@keyframes bzspin{from{rotate:0deg}to{rotate:360deg}}
+@keyframes bzzoom{from{scale:.78}to{scale:1.18}}
+@keyframes bzfloat{from{translate:0 -14px}to{translate:10px 16px}}
+
+/* ── 폰 ── */
+@media (max-width:560px){
+  .nm u{font-size:min(max(10px,calc(var(--h) * .22)), 3.3vw);padding:.1em .55em;margin-left:.35em}
+  .share{padding:0;width:var(--size-34);justify-content:center}.share b{display:none}
+  .roll.lg{grid-template-columns:repeat(4,1fr);gap:10px 6px}
+  .roll.lg b{font-size:min(4.6vw,22px);padding:.5em .2em}
+  .col .cv small{display:none}
+  .row{grid-template-columns:clamp(24px,6vmin,38px) 1fr auto}
+  .nm small{display:none}
+  .nm .sub3,.row.one .nm .sub3{font-size:min(calc(var(--h) * .2), 3.2vw);letter-spacing:.02em}
+  .nm{font-size:min(calc(var(--h) * .48), 6.6vw)}
+  .row.one .nm{font-size:min(calc(var(--h) * .4), 6.6vw)}
+  .tm{font-size:min(calc(var(--h) * .6), 8.4vw)}
+  .row.one .tm{font-size:min(calc(var(--h) * .54), 9vw)}
+  .rk{font-size:min(calc(var(--h) * .44), 6.6vw)}
+  .rows.cnt.wide .row{--rkf:min(calc(var(--h) * .58), 9vw, calc(44vw / (var(--dg,2) * .6 + .62)))}
+  .rows.cnt.wide .row.one{--rkf:min(calc(var(--h) * .44), 11vw, calc(40vw / (var(--dg,2) * .6 + .62)))}
+  .facts:has(.fact:nth-child(3)) .fact:first-child{grid-column:1/-1}
+  .facts:has(.fact:nth-child(3)) .fact:first-child b{font-size:clamp(40px,12vw,60px)}
+  .sticker{font-size:40px;right:-4px;top:-18px}
+  .deckcard{height:min(690px,calc(100vh - 122px))}
+}
+@media (max-height:680px){
+  .facts{margin-top:10px;gap:var(--space-6)}
+  .fact{padding:9px 12px}
+  .fact b{font-size:clamp(24px,5vmin,40px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .gsrc *,.gsrc *::before,.gsrc *::after{animation:none!important;transition-duration:.01ms!important}
+  .route .rt-go{stroke-dashoffset:0}.route .rt-b{opacity:1}
+}

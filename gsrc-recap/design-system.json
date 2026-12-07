@@ -1,0 +1,250 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-07T06:40:00Z"
+ },
+ "title": "GSRC Recap 디자인 시스템",
+ "namespace": "GSRCRecap",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos",
+  "Shapes",
+  "Brand"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "m",
+   "order": [
+    "gsrc-logo-ink.svg",
+    "gsrc-logo-white.svg",
+    "gsrc-logo-ink-mono.svg",
+    "favicon.svg",
+    "apple-touch-icon.png"
+   ],
+   "files": {
+    "gsrc-logo-ink.svg": {
+     "name": "gsrc-logo-ink.svg",
+     "blob": "f8c2e3a2005e5bb2f2004f2684b705f4",
+     "size": 3640,
+     "type": "image/svg+xml"
+    },
+    "gsrc-logo-white.svg": {
+     "name": "gsrc-logo-white.svg",
+     "blob": "1998a33bc7f6f9daaded6a9216bb9460",
+     "size": 3640,
+     "type": "image/svg+xml"
+    },
+    "gsrc-logo-ink-mono.svg": {
+     "name": "gsrc-logo-ink-mono.svg",
+     "blob": "9d7c38ab9947c72bb948d7e0fb143521",
+     "size": 3640,
+     "type": "image/svg+xml"
+    },
+    "favicon.svg": {
+     "name": "favicon.svg",
+     "blob": "ae083f269e55137d7c37564758fab4d9",
+     "size": 1154,
+     "type": "image/svg+xml"
+    },
+    "apple-touch-icon.png": {
+     "name": "apple-touch-icon.png",
+     "blob": "51c26fb211fd83e64bcdcd05b6f715c9",
+     "size": 7044,
+     "type": "image/png"
+    }
+   }
+  },
+  "Shapes": {
+   "name": "Shapes",
+   "tile": "s",
+   "order": [
+    "sunny.svg",
+    "cookie9.svg",
+    "clover4.svg",
+    "softBurst.svg",
+    "flower.svg",
+    "cookie6.svg",
+    "pill.svg",
+    "clover8.svg",
+    "cookie12.svg",
+    "verySunny.svg",
+    "circle.svg",
+    "cookie7.svg",
+    "burst.svg",
+    "triangle.svg",
+    "boom.svg",
+    "pentagon.svg",
+    "square.svg",
+    "diamond.svg",
+    "gem.svg",
+    "cookie4.svg",
+    "softBoom.svg",
+    "oval.svg"
+   ],
+   "files": {
+    "sunny.svg": {
+     "name": "sunny.svg",
+     "blob": "6de2c50082b9cd8618fb765427761399",
+     "size": 670,
+     "type": "image/svg+xml"
+    },
+    "cookie9.svg": {
+     "name": "cookie9.svg",
+     "blob": "abc1bfdfc0341a58193fa2b437cb4aab",
+     "size": 736,
+     "type": "image/svg+xml"
+    },
+    "clover4.svg": {
+     "name": "clover4.svg",
+     "blob": "26df247a4d3709425d135279623395fc",
+     "size": 2938,
+     "type": "image/svg+xml"
+    },
+    "softBurst.svg": {
+     "name": "softBurst.svg",
+     "blob": "f37316acbfabebfb568ffe2f8e15e1d5",
+     "size": 810,
+     "type": "image/svg+xml"
+    },
+    "flower.svg": {
+     "name": "flower.svg",
+     "blob": "bc09c095ee0ed825367998117b912675",
+     "size": 2914,
+     "type": "image/svg+xml"
+    },
+    "cookie6.svg": {
+     "name": "cookie6.svg",
+     "blob": "834fe5fda2c15661200468d2f786a759",
+     "size": 524,
+     "type": "image/svg+xml"
+    },
+    "pill.svg": {
+     "name": "pill.svg",
+     "blob": "b73ac70b1292c00f949d1a8ea2ae47f7",
+     "size": 246,
+     "type": "image/svg+xml"
+    },
+    "clover8.svg": {
+     "name": "clover8.svg",
+     "blob": "15ccdf15b1d39ba87b66d15d99c4c952",
+     "size": 2942,
+     "type": "image/svg+xml"
+    },
+    "cookie12.svg": {
+     "name": "cookie12.svg",
+     "blob": "85ca0dd2d177e149a0eaa127b5ddcc0d",
+     "size": 942,
+     "type": "image/svg+xml"
+    },
+    "verySunny.svg": {
+     "name": "verySunny.svg",
+     "blob": "647a561150fe520e199fef573602d090",
+     "size": 674,
+     "type": "image/svg+xml"
+    },
+    "circle.svg": {
+     "name": "circle.svg",
+     "blob": "149f5d1544768f63fa469ed250d71166",
+     "size": 1782,
+     "type": "image/svg+xml"
+    },
+    "cookie7.svg": {
+     "name": "cookie7.svg",
+     "blob": "1f1dfb5e69550a15b6d245c053026f45",
+     "size": 598,
+     "type": "image/svg+xml"
+    },
+    "burst.svg": {
+     "name": "burst.svg",
+     "blob": "0ba90a4ba5bf4e93c9cbc975654ae219",
+     "size": 950,
+     "type": "image/svg+xml"
+    },
+    "triangle.svg": {
+     "name": "triangle.svg",
+     "blob": "0458c460aefde7f07dae511f99495e3f",
+     "size": 208,
+     "type": "image/svg+xml"
+    },
+    "boom.svg": {
+     "name": "boom.svg",
+     "blob": "8ff816f1a28ef31916a0be475e688abd",
+     "size": 1164,
+     "type": "image/svg+xml"
+    },
+    "pentagon.svg": {
+     "name": "pentagon.svg",
+     "blob": "8d167b40f660bb76d1fd2672bc8cf210",
+     "size": 276,
+     "type": "image/svg+xml"
+    },
+    "square.svg": {
+     "name": "square.svg",
+     "blob": "8eb2fa538848ba2f39f8a7e01e65db47",
+     "size": 246,
+     "type": "image/svg+xml"
+    },
+    "diamond.svg": {
+     "name": "diamond.svg",
+     "blob": "c56168cd7d8f638ccb7678c93530d3ca",
+     "size": 244,
+     "type": "image/svg+xml"
+    },
+    "gem.svg": {
+     "name": "gem.svg",
+     "blob": "492fd27e709f5cc9268de1c95d4c9ff5",
+     "size": 316,
+     "type": "image/svg+xml"
+    },
+    "cookie4.svg": {
+     "name": "cookie4.svg",
+     "blob": "69c664f257ecfa33ea1280091ffe8cce",
+     "size": 390,
+     "type": "image/svg+xml"
+    },
+    "softBoom.svg": {
+     "name": "softBoom.svg",
+     "blob": "9386b6f9da4d760c09c75be53d58156b",
+     "size": 1246,
+     "type": "image/svg+xml"
+    },
+    "oval.svg": {
+     "name": "oval.svg",
+     "blob": "e752705e45d78dcdcf28de8d563d71e0",
+     "size": 1806,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Brand": {
+   "name": "Brand",
+   "tile": "l",
+   "order": [
+    "og-image.png"
+   ],
+   "files": {
+    "og-image.png": {
+     "name": "og-image.png",
+     "blob": "5cf2ad319656191013a3338295309765",
+     "size": 178945,
+     "type": "image/png"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "SOYEON LIM",
+  "at": "2026-12-07T06:40:00Z",
+  "via": "GitHub studio-noe/gsrc-recap@e9cff13",
+  "note": "2026 리캡 사이트에서 첫 구축: 색 48, 글자 26, 컴포넌트 15, 도형 22"
+ }
+}

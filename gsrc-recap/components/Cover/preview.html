@@ -1,0 +1,60 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="ko">
+<head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css">
+<meta charset="utf-8">
+<title>GSRC Recap</title>
+<style>
+  html,body{margin:0;height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);overflow:hidden;word-break:keep-all}
+  .cover{position:relative;width:960px;height:288px;overflow:hidden}
+  .art{position:absolute;left:480px;top:0;width:480px;height:288px;overflow:hidden}
+  .art svg{display:block;width:480px;height:288px}
+  .purple{fill:var(--purple-card)} .purple-g{fill:var(--purple-ghost)}
+  .yellow{fill:var(--yellow-card)} .mint{fill:var(--mint-card)} .red{fill:var(--red-card)}
+  .tk{rx:var(--corner-xl-inc)} .tk-s{rx:var(--corner-lg-inc)}
+  .notch{fill:var(--bg)}
+  .tear-w{stroke:var(--purple-on);stroke-width:3;stroke-dasharray:7 6;opacity:.24}
+  .tear-k{stroke:var(--yellow-on);stroke-width:3;stroke-dasharray:7 6;opacity:.24}
+  .tear-m{stroke:var(--mint-on);stroke-width:3;stroke-dasharray:7 6;opacity:.24}
+  .words{position:absolute;left:40px;bottom:36px;max-width:440px}
+  .name{margin:0;font-size:72px;line-height:.92;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+  .tag{margin:12px 0 0 3px;font-size:14px;line-height:20px;font-weight:500;color:var(--on-surface-variant)}
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288">
+<!--
+  blocks      purple-card 200x232 (the face of the deck, largest) with purple-ghost behind it, yellow-card 160x184 bled off the top, mint-card 120x200 bled off the right, red-card 104x72 small, about 40% of 960x288
+  arrangement a staggered stack of tickets tilted like the ghost cards (-3.6 and 2.6 degrees), the ghost fanned behind the purple face
+  pattern     the ticket motif from the README ("한 장이 티켓 한 장"): each block carries its stub line, a dashed tear in its own on-color at alpha-tear with two notches cut in the bg colour
+  scales      notch diameter size-34; tear inset space-32; corners corner-xl-inc on tickets, corner-lg-inc on the small red tile
+-->
+<rect class="purple-g tk" x="36" y="40" width="200" height="232" rx="32" transform="rotate(2.6 136 156)"/>
+<g transform="rotate(-3.6 136 156)">
+  <rect class="purple tk" x="36" y="40" width="200" height="232" rx="32"/>
+  <line class="tear-w" x1="68" y1="214" x2="204" y2="214"/>
+  <circle class="notch" cx="36" cy="214" r="17"/><circle class="notch" cx="236" cy="214" r="17"/>
+</g>
+<g transform="rotate(2.6 340 52)">
+  <rect class="yellow tk" x="260" y="-40" width="160" height="184" rx="32"/>
+  <line class="tear-k" x1="292" y1="96" x2="388" y2="96"/>
+  <circle class="notch" cx="260" cy="96" r="17"/><circle class="notch" cx="420" cy="96" r="17"/>
+</g>
+<g transform="rotate(-3.6 420 250)">
+  <rect class="mint tk" x="380" y="150" width="120" height="200" rx="32"/>
+  <line class="tear-m" x1="412" y1="196" x2="500" y2="196"/>
+  <circle class="notch" cx="380" cy="196" r="17"/>
+</g>
+<rect class="red tk-s" x="268" y="178" width="104" height="72" rx="20" transform="rotate(8 320 214)"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">GSRC Recap</h1>
+<p class="tag">한 장이 티켓 한 장. 크루의 한 해를 넘기는 덱.</p>
+</div>
+</div>
+</body>
+</html>
