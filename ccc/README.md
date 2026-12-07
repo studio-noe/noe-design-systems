@@ -120,6 +120,17 @@ CCC(Claude Code Coffee) 밋업의 진행 페이지 디자인. CCC-03 화상밋�
 
 `tokens.css` 는 `tokens.json` 에서 만든다. 아카이브 루트에서 `node tokens2css.js ccc`.
 
+## 섹션과 컴포넌트
+
+미리보기는 `components/<이름>/preview.html`, 규칙과 마크업은 같은 폴더의 `README.md` 에 있다. `index.html` 에서 전부 실제 화면으로 볼 수 있다.
+
+- **섹션 6** : 컴포넌트가 한 장에서 만나는 짜임. `Page`(한 장 전체), `Masthead`(머리), `AnswersByPerson`(사전답변 참여자별), `AnswersByQuestion`(사전답변 질문별), `Timeline`(시작 시각과 타임라인), `HostMode`(진행자 모드).
+- **머리** : `Label`, `Topics`, `Panel`, `DataBand`
+- **사전답변** : `SectionHead`, `Tabs`, `ResultBars`, `Roster`, `ByQuestion`, `Notices`
+- **타임라인** : `Setter`, `Block`, `Todo`, `Cue`
+- **진행자 모드** : `AdminBar`, `DeleteButton`
+- **페이지 끝과 바로가기** : `Fab`, `Footer`
+
 ## 미리보기 안의 값
 
 문구와 숫자는 CCC-03 의 실제 값이다. 결과 막대는 실제 응답 13명의 집계다.
