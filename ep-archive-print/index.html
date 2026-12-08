@@ -233,17 +233,17 @@
     <div class="cover"><iframe src="components/Page/preview.html" title="웹판 미리보기" tabindex="-1"></iframe></div>
     <div class="eyebrow">DESIGN SYSTEM / EUNPYEONG MOUNTAIN ARCHIVE / PRINT</div>
     <h1>Red <em>1&nbsp;Colour</em></h1>
-    <p class="lede">은평둘레길 기록집의 QR이 데려가는 웹판. 흰 종이에 빨강 1도로 찍은 판처럼, 거대한 외곽선 글자와 아주 작은 모노 글자 사이에 중간이 없고, 1px 빨강 괘선이 화면을 셀로 나눈다.</p>
-    <div class="status"><b>인쇄물이 아직 진행 중이다.</b> 잉크, 본문 서체, 지면 배분, 문구가 인쇄 쪽 결정에 따라 바뀔 수 있다. 이 문서는 2026-12-07 원본 기준이고, 원본이 바뀌면 다시 뽑는다.</div>
+    <p class="lede">은평둘레길 기록집과 연결되는 웹페이지의 디자인 시스템. 흰색 배경과 빨간색을 중심으로 구성하고, 대형 아웃라인 타이포그래피와 소형 모노스페이스 텍스트, 1px 구분선을 주요 시각 요소로 사용한다.</p>
+    <div class="status"><b>인쇄물은 현재 제작 진행 중이다.</b> 잉크 색상, 본문 서체, 지면 구성과 문구는 인쇄 사양에 따라 변경될 수 있다. 이 문서는 2026-12-07 기준 원본을 바탕으로 작성했다. 원본 디자인이 변경되면 해당 내용을 다시 추출하고 문서를 갱신한다.</div>
     <dl class="meta">
-      <div><dt>원본</dt><dd><a href="https://github.com/studio-noe/ep_mt_archive">studio-noe/ep_mt_archive</a></dd></div>
-      <div><dt>기준</dt><dd class="mono" id="m-ref"></dd></div>
-      <div><dt>글꼴</dt><dd>Gasoek One + Chiron Hei HK + DM Mono</dd></div>
+      <div><dt>저장소</dt><dd><a href="https://github.com/studio-noe/ep_mt_archive">studio-noe/ep_mt_archive</a></dd></div>
+      <div><dt>기준 버전</dt><dd class="mono" id="m-ref"></dd></div>
+      <div><dt>글꼴</dt><dd>Gasoek One / Chiron Hei HK / Gothic A1 / DM Mono</dd></div>
       <div><dt>구성</dt><dd id="m-count"></dd></div>
     </dl>
     <div class="start">
       <div class="box">
-        <h4>쓰는 법</h4>
+        <h4>사용 방법</h4>
 <pre>&lt;link rel="stylesheet" href="tokens.css"&gt;
 &lt;link rel="stylesheet" href="components/bundle.css"&gt;
 &lt;body class="ep-print"&gt;
@@ -253,61 +253,62 @@
 &lt;script&gt;
   const api = EPPRINT.mount({ D, media, boundary });
 &lt;/script&gt;</pre>
-        <p class="note" style="font-size:13px;margin-top:12px">진행 막대, 머리글자 맞춤과 채움, 고도 그래프, 사진 띠, 트랙 전도, 확대 보기, 드러나기가 <code>mount()</code> 한 번에 붙는다. 없는 요소는 건너뛴다.</p>
+        <p class="note" style="font-size:13px;margin-top:12px">진행 막대, 머리글자 크기 조정과 채움, 고도 그래프, 사진 스트립, 트랙 지도, 확대 보기, 스크롤 기반 등장 효과를 <code>mount()</code>에서 초기화한다. 각 기능은 해당 요소가 마크업에 존재할 때만 실행하고, 요소가 없으면 건너뛴다.</p>
       </div>
       <div class="box">
-        <h4>파일</h4>
+        <h4>파일 구성</h4>
         <ul class="files">
-          <li><a href="https://github.com/studio-noe/noe-design-systems/blob/main/ep-archive-print/README.md">README.md</a><span>원칙, 색, 글자, 움직임</span></li>
-          <li><a href="tokens.json">tokens.json</a><span>토큰 원본</span></li>
+          <li><a href="https://github.com/studio-noe/noe-design-systems/blob/main/ep-archive-print/README.md">README.md</a><span>디자인 원칙, 색상, 타이포그래피, 모션 정의</span></li>
+          <li><a href="tokens.json">tokens.json</a><span>디자인 토큰 원본</span></li>
           <li><a href="tokens.css">tokens.css</a><span>CSS 변수</span></li>
-          <li><a href="components/bundle.css">components/bundle.css</a><span>index.html의 style</span></li>
-          <li><a href="motion.js">motion.js</a><span>스크롤, 그래프, 띠, 지도, 확대 보기</span></li>
-          <li><a href="https://studio-noe.github.io/ep_mt_archive/">웹판</a><span>실제 화면</span></li>
+          <li><a href="components/bundle.css">components/bundle.css</a><span>index.html에 적용된 스타일</span></li>
+          <li><a href="motion.js">motion.js</a><span>스크롤, 그래프, 사진 스트립, 지도, 확대 보기 관련 동작</span></li>
+          <li><a href="https://studio-noe.github.io/ep_mt_archive/">웹판</a><span>실제 배포 화면</span></li>
         </ul>
       </div>
     </div>
     <h3 style="margin-top:40px">원칙</h3>
     <ol class="rules">
-      <li><b>유채색은 빨강 하나</b><span>빨강 면을 만들지 않는다. 빨강은 큰 글자, 선, 점에만. 작은 글자는 ink와 dim.</span></li>
-      <li><b>중간 크기가 없다</b><span>화면 폭만 한 디스플레이 글자와 11~12px 모노. 그 사이가 없는 게 이 판의 힘이다.</span></li>
-      <li><b>머리글자는 외곽선</b><span>채움은 시간이 아니라 스크롤 값이 직접 몬다. 빠르게 넘겨도 손가락을 따라온다.</span></li>
-      <li><b>괘선이 판을 나눈다</b><span>1px 빨강 가로줄과 세로 가운뎃줄. 상자, 그림자, 둥근 모서리가 없다.</span></li>
-      <li><b>사진은 빨강 1도</b><span>흑백을 밝혀 빨강을 screen으로 얹는다. 손을 대면 원본 색이 돌아온다.</span></li>
-      <li><b>자간은 세 단계</b><span>타이틀 -.025em, 한글 본문 -.015em, 수치 .03em, 대문자 라벨 .1em. 섞지 않는다.</span></li>
+      <li><b>색상</b><span>유채색은 빨간색 하나만 사용한다. 빨간색 면은 별도로 만들지 않으며, 대형 텍스트와 구분선, 포인트에 적용한다. 작은 텍스트는 ink와 dim으로 구분한다.</span></li>
+      <li><b>타이포그래피</b><span>대형 디스플레이 텍스트와 11~12px 모노스페이스 텍스트를 중심으로 구성한다. 중간 크기의 디스플레이 서체는 사용하지 않는다.</span></li>
+      <li><b>아웃라인</b><span>메인 타이포그래피는 외곽선으로 표현한다. 내부 채움은 시간 기반 애니메이션이 아니라 스크롤 위치에 연동한다.</span></li>
+      <li><b>레이아웃</b><span>1px 빨간색 구분선으로 영역을 나눈다. 가로 구분선은 셀의 상단에, 세로 구분선은 두 번째 열의 왼쪽에 배치한다. 별도의 카드 배경, 그림자, 둥근 모서리는 사용하지 않는다.</span></li>
+      <li><b>이미지</b><span>사진은 흑백 필터를 적용한 뒤 빨간색을 screen 블렌드 모드로 합성한다. 사진에 포인터를 올리면 원본 색상으로 전환한다.</span></li>
+      <li><b>자간</b><span>타이포그래피 유형에 따라 네 가지 자간 값을 사용한다. 타이틀 -.025em, 한글 본문 -.015em, 수치와 캡션 .03em, 영문 대문자 라벨 .1em.</span></li>
     </ol>
     <div class="warn">
-      <h4>원본에서 확인할 점 (고치지 않고 그대로 옮겼다)</h4>
+      <h4>원본 검증 및 확인 사항</h4>
+      <p>다음 항목은 원본 코드와 문서 사이의 차이 또는 구현상 확인이 필요한 사항이다. 원본 값을 임의로 수정하지 않고 검증 결과를 기록한다.</p>
       <ul>
-        <li>02 본문은 점의 농도가 심박을 나타낸다고 적었지만, 실제 점은 농도가 같고 크기(고심박 r 3.6)와 채움(7월)으로만 나뉜다.</li>
-        <li>그래프 읽기 상자의 고도는 커서 자리 값, 심박은 가장 가까운 컷 값이다. 컷이 먼 자리(9.56km 불광천)에서는 서로 다른 자리의 값이 한 상자에 뜬다.</li>
-        <li>컷 수 249가 마크업 다섯 군데에 박혀 있다. 데이터에서 세지 않는다.</li>
-        <li><code>.ch</code>와 <code>.rv.d3</code>은 CSS에만 있고 마크업에서 쓰지 않는다.</li>
-        <li>print/PRINT.md의 미결 항목은 웹 서체를 아직 Gasoek One / Space Mono / Gowun Batang으로 적고 있다.</li>
+        <li><b>02 본문 : 심박 데이터 표현.</b> 설명에는 점의 농도로 심박을 표현한다고 되어 있지만, 실제 구현에서는 점의 농도가 동일하다. 심박에 따른 차이는 점의 크기(고심박 <code>r 3.6</code>)와 채움 여부(7월 데이터)로 표현한다.</li>
+        <li><b>그래프 읽기 상자 : 데이터 기준점.</b> 고도는 현재 커서 위치의 값을 사용하고, 심박은 가장 가까운 사진 컷의 값을 사용한다. 두 데이터의 기준점이 다를 수 있으며, 9.56km 불광천 구간에서는 서로 다른 위치의 값이 동시에 표시된다.</li>
+        <li><b>사진 컷 수 : 고정값 사용.</b> 컷 수 <code>249</code>가 마크업 내 다섯 곳에 직접 입력되어 있다. 데이터에서 자동으로 계산하지 않는다.</li>
+        <li><b>미사용 CSS 클래스.</b> <code>.ch</code>와 <code>.rv.d3</code>은 CSS에 정의되어 있지만 현재 마크업에서는 사용하지 않는다.</li>
+        <li><b>인쇄 문서와 웹 서체 정보 불일치.</b> <code>print/PRINT.md</code>에는 웹 서체가 Gasoek One / Space Mono / Gowun Batang으로 기록되어 있다. 현재 웹 원본은 Gasoek One / Chiron Hei HK / Gothic A1 / DM Mono를 불러온다.</li>
       </ul>
     </div>
   </section>
 
   <section class="doc" id="color">
-    <div class="sh"><i>01</i><h2>색</h2><p>빨강 하나, 흰 종이, 검은 글자. 화면의 빨강과 종이의 빨강은 일부러 다르다.</p></div>
-    <h3>빨강 두 벌</h3>
+    <div class="sh"><i>01</i><h2>색상</h2><p>흰색 배경과 검정 텍스트를 기본으로 사용하며, 빨간색은 화면용과 인쇄용으로 구분한다. 두 색상은 출력 환경의 차이를 고려해 별도로 관리한다.</p></div>
+    <h3>빨간색</h3>
     <div class="sw2">
-      <figure><div class="art" style="background:#FF0000;color:#fff">#FF0000</div><figcaption><b>red : 화면</b>참조 사이트 실측값. 흰 바탕 대비 4.0:1이라 큰 글자(19px 굵게 이상), 선, 점에만 쓴다.</figcaption></figure>
-      <figure><div class="art" style="background:#CD4E37;color:#fff">#CD4E37</div><figcaption><b>print-ink : 종이</b>C3 M82 Y88 K5. #FF0000은 CMYK 색역 밖이라 종이에 그대로 안 찍힌다. 인쇄 진행 중이라 바뀔 수 있다.</figcaption></figure>
+      <figure><div class="art" style="background:#FF0000;color:#fff">#FF0000</div><figcaption><b>Screen / red</b>화면용 빨간색. 참조 사이트에서 실측한 값이다. 흰색 배경 대비 명암비는 4.0:1이다. 큰 텍스트(19px 굵게 이상), 구분선과 포인트에 사용한다.</figcaption></figure>
+      <figure><div class="art" style="background:#CD4E37;color:#fff">#CD4E37</div><figcaption><b>Print / print-ink</b>인쇄용 잉크 색상. CMYK 값은 C3 M82 Y88 K5다. 화면용 #FF0000은 CMYK 색역 밖에 있으므로 인쇄용 색상으로 별도 지정했다. 인쇄 진행 상황에 따라 최종값은 변경될 수 있다.</figcaption></figure>
     </div>
-    <h3>종이와 글자</h3>
+    <h3>배경과 텍스트</h3>
     <div class="wrap"><table class="tbl stack" id="base"></table></div>
-    <h3>빨강 1도 사진</h3>
-    <p class="note" style="margin-bottom:12px">screen(회색, 빨강) = (1, 회색, 회색). 검정은 빨강이 되고 흰색은 흰색으로 남는다. 앞에서 밝혀 두지 않으면 어두운 숲 사진이 통째로 빨개진다.</p>
+    <h3>이미지의 빨간색 합성</h3>
+    <p class="note" style="margin-bottom:12px">사진에 적용하는 합성식은 <code>screen(회색, 빨강) = (1, 회색, 회색)</code>이다. 빨간색 레이어를 screen 모드로 합성하면 검정 영역은 빨간색으로, 흰색 영역은 흰색으로 표시된다. 따라서 원본 사진을 먼저 밝게 보정해야 한다. 보정하지 않으면 어두운 숲이나 그림자 영역이 빨간색으로 넓게 표현된다.</p>
     <div class="duo">
-      <figure><div class="f"><img src="assets/media/IMG_8920.jpg" alt=""></div><figcaption><b>원본</b>마우스를 올렸을 때, 확대 보기</figcaption></figure>
-      <figure><div class="f"><img src="assets/media/IMG_8920.jpg" alt="" style="filter:grayscale(1) brightness(1.55) contrast(.78)"></div><figcaption><b>+ duotone 필터</b>grayscale(1) brightness(1.55) contrast(.78)</figcaption></figure>
-      <figure><div class="f ink"><img src="assets/media/IMG_8920.jpg" alt="" style="filter:grayscale(1) brightness(1.55) contrast(.78)"></div><figcaption><b>+ 빨강 screen</b>isolation:isolate 안에 가둔다</figcaption></figure>
+      <figure><div class="f"><img src="assets/media/IMG_8920.jpg" alt=""></div><figcaption><b>원본 이미지</b>필터를 적용하지 않은 상태. 사진 스트립에 포인터를 올렸을 때와 확대 보기에서 이 상태로 표시한다.</figcaption></figure>
+      <figure><div class="f"><img src="assets/media/IMG_8920.jpg" alt="" style="filter:grayscale(1) brightness(1.55) contrast(.78)"></div><figcaption><b>+ Duotone 필터</b>grayscale(1) brightness(1.55) contrast(.78)</figcaption></figure>
+      <figure><div class="f ink"><img src="assets/media/IMG_8920.jpg" alt="" style="filter:grayscale(1) brightness(1.55) contrast(.78)"></div><figcaption><b>+ Red Screen</b>isolation:isolate 내부에서 빨간색 레이어를 합성한다.</figcaption></figure>
     </div>
   </section>
 
   <section class="doc" id="type">
-    <div class="sh"><i>02</i><h2>글자</h2><p>거대한 디스플레이와 아주 작은 모노. 크기는 1440 폭 값이고, 실제로는 옆의 clamp()로 쓴다. 머리글자는 JS가 판면 폭에 맞춘다.</p></div>
+    <div class="sh"><i>02</i><h2>타이포그래피</h2><p>대형 디스플레이 서체와 소형 모노스페이스 서체를 중심으로 구성한다. 아래 크기는 1440px 화면 기준이며, 실제 CSS에서는 clamp()로 반응형 크기를 적용한다. 메인 아웃라인 텍스트는 JavaScript가 화면 너비에 맞춰 크기를 조정한다.</p></div>
     <h3>서체</h3>
     <div class="fams">
       <div><b style="font-family:var(--font-display);color:var(--red)">MOUNTAINS 249</b><code>var(--font-display) : "Gasoek One",sans-serif</code></div>
@@ -315,53 +316,56 @@
       <div><b style="font-family:var(--font-head);font-weight:900;font-size:32px">249컷 전체보기</b><code>var(--font-head) : "Gothic A1",sans-serif (800, 900)</code></div>
       <div><b style="font-family:var(--font-mono);font-weight:500;font-size:22px;color:var(--dim)">21.25 km / 141 bpm</b><code>var(--font-mono) : "DM Mono",monospace (500)</code></div>
     </div>
-    <h3>자간 세 단계</h3>
+    <h3>자간</h3>
     <div class="track">
-      <div><p style="font:400 34px/1 var(--font-display);letter-spacing:-.025em;color:var(--red)">21.25</p><span>-.025em : 타이틀, 큰 숫자</span></div>
+      <div><p style="font:400 34px/1 var(--font-display);letter-spacing:-.025em;color:var(--red)">21.25</p><span>-.025em : 타이틀 및 대형 숫자</span></div>
       <div><p style="font:400 17px/1.5 var(--font-body);letter-spacing:-.015em">능선은 이어진다</p><span>-.015em : 한글 본문</span></div>
-      <div><p style="font:500 13px/1.5 var(--font-mono);letter-spacing:.03em;color:var(--dim)">18-233 m</p><span>.03em : 수치, 캡션</span></div>
-      <div><p style="font:500 11px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--red)">02 / THE RUN</p><span>.1em : 대문자 라벨</span></div>
+      <div><p style="font:500 13px/1.5 var(--font-mono);letter-spacing:.03em;color:var(--dim)">18-233 m</p><span>.03em : 수치 및 캡션</span></div>
+      <div><p style="font:500 11px/1.5 var(--font-mono);letter-spacing:.1em;color:var(--red)">02 / THE RUN</p><span>.1em : 영문 대문자 라벨</span></div>
     </div>
     <div id="scale"></div>
   </section>
 
   <section class="doc" id="grid">
-    <div class="sh"><i>03</i><h2>판</h2><p>1px 빨강 괘선이 화면을 셀로 나눈다. 가로줄은 셀의 위 테두리, 세로 가운뎃줄은 둘째 칸의 왼쪽 테두리다. 900px 아래에서는 한 칸으로 접힌다.</p></div>
+    <div class="sh"><i>03</i><h2>레이아웃</h2><p>1px 빨간색 구분선을 사용해 콘텐츠 영역을 구분한다. 가로선은 각 셀의 상단에, 세로선은 두 번째 열의 왼쪽에 배치한다. 900px 이하에서는 단일 열 레이아웃으로 전환한다.</p></div>
     <div class="gridmap">
-      <div><b>01 / COURSE</b>.g2u 첫 칸(1.5). 제목과 두 단 본문.</div>
-      <div><b>02 / THE RUN</b>둘째 칸(1). 큰 숫자와 명세.</div>
-      <div class="full"><b>03 / ELEVATION PROFILE</b>.full은 두 칸을 다 쓴다. 고도 그래프는 좌우 여백 없이.</div>
+      <div><b>01 / COURSE</b>.g2u의 첫 번째 열. 1.5 비율을 사용하며 제목과 두 단 본문을 배치한다.</div>
+      <div><b>02 / THE RUN</b>두 번째 열. 1 비율을 사용하며 대형 숫자와 명세 정보를 배치한다.</div>
+      <div class="full"><b>03 / ELEVATION PROFILE</b>.full 영역. 두 열을 모두 사용하며 고도 그래프를 좌우 여백 없이 표시한다.</div>
     </div>
-    <p class="note" style="margin-top:12px">셀 안쪽 여백은 위 26px, 아래 34px, 좌우 --pad(clamp(18px,3.4vw,44px)). 모든 셀 어깨에 번호표 <code>.tag</code>가 붙는다 : 번호 / 영문 이름.</p>
+    <p class="note" style="margin-top:12px">셀 여백은 상단 26px, 하단 34px, 좌우 --pad(clamp(18px,3.4vw,44px))다. 모든 셀의 상단에는 <code>.tag</code>를 배치해 번호와 영문 섹션명을 함께 표시한다.</p>
   </section>
 
   <section class="doc" id="shape">
-    <div class="sh"><i>04</i><h2>모양과 효과</h2><p>각진 판이다. 둥근 것은 작은 점 셋뿐이고 그림자는 하나도 없다. 효과는 사진 필터와 외곽선 굵기 둘이다.</p></div>
-    <div class="shapes" id="shapes"></div>
+    <div class="sh"><i>04</i><h2>형태와 효과</h2><p>직각 형태와 1px 구분선을 기본으로 사용한다. 원형 요소와 스위치에만 예외적으로 radius를 적용한다. 그림자는 사용하지 않는다.</p></div>
+    <h3>Radius</h3>
+    <div class="shapes" id="shapes-r"></div>
+    <h3>이미지 필터와 외곽선</h3>
+    <div class="shapes" id="shapes-e"></div>
   </section>
 
   <section class="doc" id="space">
-    <div class="sh"><i>05</i><h2>간격과 크기</h2><p>판면 여백 하나가 화면 폭을 따라 18px에서 44px 사이로 움직인다. 나머지는 고정이다.</p></div>
-    <h3>고정</h3>
+    <div class="sh"><i>05</i><h2>간격과 크기</h2><p>좌우 여백은 화면 너비에 따라 18~44px 범위에서 유동적으로 변경한다. 그 외의 주요 간격과 크기는 고정값을 사용한다.</p></div>
+    <h3>고정값</h3>
     <div class="wrap"><table class="tbl stack" id="spacing"></table></div>
-    <h3>Fluid</h3>
+    <h3>유동값</h3>
     <div class="wrap"><table class="tbl stack" id="fluid"></table></div>
     <h3>투명도</h3>
     <div class="wrap"><table class="tbl stack" id="opacity"></table></div>
   </section>
 
   <section class="doc" id="motion">
-    <div class="sh"><i>06</i><h2>움직임</h2><p>처음에는 줄이 가림막 뒤에서 올라오고, 스크롤하면 외곽선이 채워지고, 보이면 숫자가 오른다. 시간보다 스크롤이 모는 움직임이 많다.</p></div>
+    <div class="sh"><i>06</i><h2>인터랙션과 모션</h2><p>스크롤 위치와 요소의 가시성을 기준으로 애니메이션을 실행한다. 일부 효과는 스크롤 진행값에 직접 연동하며, 나머지는 요소가 화면에 나타나는 시점에 시작한다.</p></div>
     <div class="demos">
-      <div class="demo"><div class="view"><div class="rise" id="rise"><span>THROUGH</span></div></div><h4>가림막 올라오기</h4><code>rise 1.25s cubic-bezier(.16,.84,.24,1)</code><p>제 줄 높이(105%)만큼 아래에서 올라오고 넘치는 부분은 잘린다. 줄마다 110ms 늦게.</p><button class="btn" id="rise-go">다시</button></div>
-      <div class="demo"><div class="view"><div class="fill" id="fill">A TRAIL</div></div><h4>스크롤 채움</h4><code>color-mix(in srgb, red calc(var(--p)*100%), transparent)</code><p>--p가 0에서 1로 가면 외곽선 속이 찬다. 트랜지션 없이 스크롤 값에 그대로 붙는다.</p><input type="range" id="fill-p" min="0" max="1" step="0.01" value="0.4" aria-label="채움 정도"></div>
-      <div class="demo"><div class="view"><span class="num" id="cnt">0</span></div><h4>숫자 오르기</h4><code>1100ms, 1 - (1 - k)³</code><p>보이면 0에서 오른다. 소수 자리와 천 단위 쉼표를 지킨다.</p><button class="btn" id="cnt-go">다시</button></div>
+      <div class="demo"><div class="view"><div class="rise" id="rise"><span>THROUGH</span></div></div><h4>줄별 등장</h4><code>rise 1.25s cubic-bezier(.16,.84,.24,1)</code><p>각 줄은 자신의 높이(105%)만큼 아래에서 시작해 위로 이동한다. 영역을 벗어난 부분은 잘리며, 줄마다 110ms의 지연을 적용한다.</p><button class="btn" id="rise-go">다시</button></div>
+      <div class="demo"><div class="view"><div class="fill" id="fill">A TRAIL</div></div><h4>스크롤 기반 채움</h4><code>color-mix(in srgb, red calc(var(--p)*100%), transparent)</code><p>--p 값이 0에서 1로 변경되면서 아웃라인 텍스트의 내부가 채워진다. 별도의 트랜지션 없이 스크롤 진행값을 반영한다.</p><input type="range" id="fill-p" min="0" max="1" step="0.01" value="0.4" aria-label="채움 정도"></div>
+      <div class="demo"><div class="view"><span class="num" id="cnt">0</span></div><h4>숫자 카운트업</h4><code>1100ms, 1 - (1 - k)³</code><p>요소가 화면에 나타나면 0부터 목표값까지 증가한다. 소수점 자릿수와 천 단위 쉼표 형식을 유지한다.</p><button class="btn" id="cnt-go">다시</button></div>
     </div>
-    <h3>시간과 곡선</h3>
+    <h3>요소별 동작</h3>
     <div class="wrap"><table class="tbl stack" id="m-table"></table></div>
     <h3>움직임 줄이기</h3>
     <div class="box rm">
-      <div><b>prefers-reduced-motion : reduce</b><p>모든 애니메이션과 트랜지션을 .01ms로 줄이고 드러나기를 끈다. 머리글자는 처음부터 보인다. 부드러운 스크롤도 끈다.</p></div>
+      <div><b>prefers-reduced-motion : reduce</b><p>사용자의 움직임 감소 설정을 감지하면 모든 애니메이션과 트랜지션의 시간을 .01ms로 줄이고 등장 효과를 비활성화한다. 메인 타이틀은 처음부터 표시한다. 부드러운 스크롤도 비활성화한다.</p></div>
 <pre>@media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation-duration:.01ms;
@@ -373,7 +377,7 @@
   </section>
 
   <section class="doc" id="responsive">
-    <div class="sh"><i>07</i><h2>화면 폭</h2><p>900px이 경계다. 그 아래에서는 화면 둘레에 빨간 테두리가 생기고 셀이 한 칸으로 접힌다. 테두리와 바닥 띠는 사파리 툴바 색을 위해 진짜 고정 요소로 그린다.</p></div>
+    <div class="sh"><i>07</i><h2>반응형 레이아웃</h2><p>900px을 기준으로 데스크톱과 모바일 레이아웃을 구분한다. 900px 이하에서는 화면 둘레에 빨간색 테두리를 적용하고, 2열 레이아웃을 1열로 전환한다. 테두리와 하단 띠는 Safari 툴바 색상 처리를 위해 별도의 고정 요소로 구현한다.</p></div>
     <div class="resp">
       <div class="wrap"><table class="tbl stack" id="m-resp"></table></div>
       <div class="phone"><iframe src="components/Page/preview.html" title="폰 폭의 웹판" loading="lazy"></iframe></div>
@@ -381,18 +385,18 @@
   </section>
 
   <section class="doc" id="assets">
-    <div class="sh"><i>08</i><h2>에셋</h2><p>데이터, 인쇄용 경계 지도, 바탕 지형, 사진 열 장, 플라이오버. 경계 지도는 인쇄 잉크값으로 들어 있고 웹판이 색을 떼어 끼운다.</p></div>
+    <div class="sh"><i>08</i><h2>에셋</h2><p>웹페이지에서 사용하는 데이터, 지도, 영상과 이미지를 정리한다. 경계 지도는 인쇄용 잉크 색상으로 제작되어 있으며, 웹판은 이 색상을 currentColor로 바꿔 표시한다.</p></div>
     <div class="assets">
-      <figure><div class="art"><img src="assets/boundary.svg" alt="경계 지도"></div><figcaption><a href="assets/boundary.svg">boundary.svg</a><span>78 x 120mm, 레이어 다섯</span></figcaption></figure>
-      <figure><div class="art"><img src="assets/basemap_web.jpg" alt="바탕 지형"></div><figcaption><a href="assets/basemap_web.jpg">basemap_web.jpg</a><span>OpenTopoMap, 1280px</span></figcaption></figure>
-      <figure><div class="art"><video src="assets/media/flyover.mp4" muted loop playsinline autoplay></video></div><figcaption><a href="assets/media/flyover.mp4">flyover.mp4</a><span>여는 면 바탕</span></figcaption></figure>
+      <figure><div class="art"><img src="assets/boundary.svg" alt="경계 지도"></div><figcaption><a href="assets/boundary.svg">boundary.svg</a><span>78 x 120mm, 5개 레이어로 구성된 경계 지도</span></figcaption></figure>
+      <figure><div class="art"><img src="assets/basemap_web.jpg" alt="바탕 지형"></div><figcaption><a href="assets/basemap_web.jpg">basemap_web.jpg</a><span>OpenTopoMap 기반 배경 지도, 너비 1280px</span></figcaption></figure>
+      <figure><div class="art"><video src="assets/media/flyover.mp4" muted loop playsinline autoplay></video></div><figcaption><a href="assets/media/flyover.mp4">flyover.mp4</a><span>첫 화면 배경 영상</span></figcaption></figure>
     </div>
-    <h3>사진 열 장</h3>
-    <p class="note">사진 띠의 열 장(IMG_8828 / 8841 / 8888 / 8905 / 8920 / 8979 / 9025 / 9064 / 9081 / 9113)을 900px로 줄여 <code>assets/media/</code>에 넣었다. 그래프 썸네일과 확대 보기의 나머지 컷은 배포본에서 읽는다. 데이터는 <a href="assets/data.js">assets/data.js</a>(249컷, 능선 464점, 지도 두 선).</p>
+    <h3>사진 스트립 이미지</h3>
+    <p class="note">사진 스트립에 사용하는 10장(IMG_8828, IMG_8841, IMG_8888, IMG_8905, IMG_8920, IMG_8979, IMG_9025, IMG_9064, IMG_9081, IMG_9113)은 너비 900px로 축소해 <code>assets/media/</code>에 저장했다. 고도 그래프 썸네일과 확대 보기에 사용하는 나머지 사진은 배포본에서 불러온다. <a href="assets/data.js">assets/data.js</a>에는 249개 사진 컷, 464개 능선 좌표와 두 개의 지도 선 데이터가 포함되어 있다.</p>
   </section>
 
   <section class="doc" id="components">
-    <div class="sh"><i>09</i><h2>컴포넌트</h2><p>원본 마크업을 줄째로 잘라 왔다. 각 미리보기는 motion.js의 같은 mount()를 부르고, 없는 부분은 건너뛴다. 각 README에 쓰는 법이 있다.</p></div>
+    <div class="sh"><i>09</i><h2>컴포넌트</h2><p>실제 웹페이지의 마크업을 기반으로 컴포넌트를 분리했다. 각 컴포넌트 미리보기는 motion.js의 공통 mount() 함수를 실행한다. 필요한 마크업 요소가 없으면 해당 기능은 건너뛴다. 각 컴포넌트의 사용 방법은 해당 README에서 확인할 수 있다.</p></div>
     <div id="comps"></div>
   </section>
 </main>
@@ -401,16 +405,16 @@
 const $ = id => document.getElementById(id);
 const GH = 'https://github.com/studio-noe/noe-design-systems/blob/main/ep-archive-print/';
 const COMPS = [
-  ['Page', [['Page', 760, '웹판 한 장 전체. 스크롤하면 머리글자가 채워지고 바닥 능선이 찬다.'],
-    ['Cascade', 640, '여는 면. 여섯 줄 머리글자, 고정 머리, 섹션 점, 바닥 능선 막대.']]],
-  ['Cells', [['Grid', 620, '셀 격자, 번호표, 제목 올라오기, 큰 숫자.'],
-    ['Profile', 540, '고도 그래프. 위를 움직이고 점을 눌러 본다.'],
-    ['Strip', 820, '빨강 1도 사진 띠. 끌고 올리고 누른다.'],
-    ['TrackMap', 960, '경계 지도와 트랙, 컷 점, 지형 스위치.'],
-    ['Index', 780, '컷 수, 명세, 전체보기 링크, 크레딧.'],
-    ['Lightbox', 560, '확대 보기. 사진을 누른다.']]],
+  ['Page', [['Page', 760, '웹페이지 전체 구성. 스크롤에 따라 메인 타이틀이 채워지고 하단 능선 진행 막대가 갱신된다.'],
+    ['Cascade', 640, '첫 화면 구성. 여섯 줄의 타이틀, 고정 헤더, 섹션 내비게이션과 하단 능선 진행 막대를 포함한다.']]],
+  ['Cells', [['Grid', 620, '셀 레이아웃. 구분선, 번호표, 제목 등장 효과와 대형 숫자로 구성한다.'],
+    ['Profile', 540, '고도 그래프. 포인터 이동과 점 선택을 통해 위치별 데이터를 확인한다.'],
+    ['Strip', 820, '빨간색 필터가 적용된 사진 스트립. 드래그, 스크롤과 클릭으로 탐색할 수 있다.'],
+    ['TrackMap', 960, '경계 지도와 GPS 트랙. 사진 컷 위치와 지형 스위치를 포함한다.'],
+    ['Index', 780, '사진 컷 수와 명세, 전체보기 링크와 크레딧을 표시한다.'],
+    ['Lightbox', 560, '사진 확대 보기. 사진을 선택하면 열린다.']]],
 ];
-const SECS = [['overview', '개요'], ['color', '색'], ['type', '글자'], ['grid', '판'], ['shape', '모양과 효과'], ['space', '간격과 크기'], ['motion', '움직임'], ['responsive', '화면 폭'], ['assets', '에셋'], ['components', '컴포넌트']];
+const SECS = [['overview', '개요'], ['color', '색상'], ['type', '타이포그래피'], ['grid', '레이아웃'], ['shape', '형태와 효과'], ['space', '간격과 크기'], ['motion', '인터랙션과 모션'], ['responsive', '반응형 레이아웃'], ['assets', '에셋'], ['components', '컴포넌트']];
 const rows = (cols, list, f) => `<thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${list.map(f).join('')}</tbody>`;
 const chip = (v, label) => `<span class="chip"><i style="background:${v}"></i><code>${label}</code></span>`;
 const pad = n => String(n).padStart(2, '0');
@@ -420,7 +424,7 @@ fetch('tokens.json').then(r => r.json()).then(t => {
   const nType = t.type.groups.reduce((n, g) => n + g.styles.length, 0);
   $('m-ref').textContent = t.meta.ref;
   $('m-count').textContent = `토큰 ${t.color.tokens.length + nType + t.spacing.tokens.length + t.radius.tokens.length + t.shadow.tokens.length + t.opacity.tokens.length + t.fluid.tokens.length}개, 컴포넌트 ${COMPS.flatMap(g => g[1]).length}개`;
-  $('base').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.color.tokens.filter(c => !/^(red|print-ink)$/.test(c.name)),
+  $('base').innerHTML = rows(['토큰', '값', '용도'], t.color.tokens.filter(c => !/^(red|print-ink)$/.test(c.name)),
     c => `<tr><td class="name">${chip(c.value, c.name)}</td><td><code>${c.value}</code></td><td class="use">${c.usage}</td></tr>`);
   $('scale').innerHTML = t.type.groups.map(g => `<h3>${g.name}</h3><div class="scale">${g.styles.map(s => {
     const clamp = (s.usage.match(/clamp\(.*\)/) || [''])[0], use = s.usage.replace(clamp, '').replace(/\s*\.\s*$/, '');
@@ -434,10 +438,12 @@ fetch('tokens.json').then(r => r.json()).then(t => {
     'duotone': '<span style="position:relative;isolation:isolate;display:block;width:100%;height:100%"><img src="assets/media/IMG_9025.jpg" alt="" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.55) contrast(.78)"><i style="position:absolute;inset:0;background:var(--red);mix-blend-mode:screen"></i></span>',
     'stroke': '<span style="font:400 44px/1 var(--font-display);color:transparent;-webkit-text-stroke:1.5px var(--red)">MTN</span>',
   };
-  $('shapes').innerHTML = [...t.radius.tokens, ...t.shadow.tokens].map(x => `<figure><div class="sw">${SH[x.name] || ''}</div><b>${x.name}</b><code>${x.value}</code><p>${x.usage}</p></figure>`).join('');
-  $('spacing').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.spacing.tokens, td3);
-  $('fluid').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.fluid.tokens, td3);
-  $('opacity').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.opacity.tokens, td3);
+  const shp = x => `<figure><div class="sw">${SH[x.name] || ''}</div><b>${x.name}</b><code>${x.value}</code><p>${x.usage}</p></figure>`;
+  $('shapes-r').innerHTML = t.radius.tokens.map(shp).join('');
+  $('shapes-e').innerHTML = t.shadow.tokens.map(shp).join('');
+  $('spacing').innerHTML = rows(['토큰', '값', '용도'], t.spacing.tokens, td3);
+  $('fluid').innerHTML = rows(['토큰', '값', '용도'], t.fluid.tokens, td3);
+  $('opacity').innerHTML = rows(['토큰', '값', '용도'], t.opacity.tokens, td3);
 });
 
 /* ── 움직임 데모 ── */
@@ -450,30 +456,31 @@ function count(el, to, dp) {      /* 원본 count()와 같은 식 */
 }
 $('cnt-go').onclick = () => count($('cnt'), 21.25, 2); count($('cnt'), 21.25, 2);
 const tr = (cols, list) => rows(cols, list, r => `<tr><td class="name">${r[0]}</td><td><code>${r[1]}</code></td><td>${r[2]}</td><td class="use">${r[3]}</td></tr>`);
-$('m-table').innerHTML = tr(['대상', '어디', '시간과 곡선', '설명'], [
-  ['머리글자 올라오기', '.cascade .cl .ln', '1.25s cubic-bezier(.16,.84,.24,1), 줄마다 110ms', '서체가 온 뒤 body.lit가 붙으면.'],
-  ['머리글자 채움', '--p', '스크롤 값 그대로', '데스크톱 줄당 화면 .045, 폰 .022. 한 줄은 그 1.6배 동안 찬다.'],
-  ['섹션 제목', '.ttl .ln', 'transform 1.5s, opacity .7s linear, 줄마다 150ms', '보이면.'],
-  ['드러나기', '.rv', 'opacity, transform 2.2s cubic-bezier(.17,.84,.26,1)', '26px 아래에서. d1 d2 d3은 .26s 씩 늦게.'],
-  ['숫자', '[data-cu]', '1100ms, 1 - (1 - k)³', '보이면 0에서 오른다.'],
-  ['트랙 그리기', '#track path', 'stroke-dashoffset 2.6s cubic-bezier(.3,.7,.2,1)', '지도가 25% 보이면. .9초 뒤 컷 점.'],
-  ['사진 띠', '.pcell img', 'filter .45s, transform .7s cubic-bezier(.2,.8,.2,1)', '빨강이 걷히고 1.06 확대.'],
-  ['그래프 읽기', '#cur, #read, #peep', 'opacity .2s / .25s', '위를 움직이는 동안.'],
-  ['섹션 점', '#nav a i', 'background, transform .25s', '지금 섹션 점이 1.5배로 찬다. 여는 면에서는 숨긴다(.4s).'],
-  ['확대 보기', '#lb', 'opacity .3s', '열 때 display 먼저, 닫힌 뒤 .32초에 display:none.'],
-  ['전체보기 링크', '#go', 'background, color .35s / 화살표 7px', '올리면 빨강 바탕.'],
-  ['지형 스위치', '#bmtog .sw', '.22s', '알맹이가 16px 옮긴다.'],
+$('m-table').innerHTML = tr(['대상', '선택자', '시간과 곡선', '동작'], [
+  ['머리글자 등장', '.cascade .cl .ln', '1.25s cubic-bezier(.16,.84,.24,1), 줄마다 110ms', '서체 로딩이 완료되고 body.lit 클래스가 적용되면 실행한다.'],
+  ['머리글자 채움', '--p', '스크롤 진행값', '데스크톱은 줄당 화면 진행값 .045, 모바일은 .022를 사용한다. 각 줄의 채움 구간은 해당 값의 1.6배다.'],
+  ['섹션 제목', '.ttl .ln', 'transform 1.5s, opacity .7s linear, 줄마다 150ms', '화면에 나타나면 줄 단위로 등장한다.'],
+  ['일반 요소 등장', '.rv', 'opacity, transform 2.2s cubic-bezier(.17,.84,.26,1)', '화면에 나타나면 초기 위치보다 26px 아래에서 시작해 제자리로 이동한다. d1, d2, d3 클래스에 따라 각각 .26초씩 지연한다.'],
+  ['숫자', '[data-cu]', '1100ms, 1 - (1 - k)³', '화면에 나타나면 0부터 목표값까지 증가한다.'],
+  ['트랙 그리기', '#track path', 'stroke-dashoffset 2.6s cubic-bezier(.3,.7,.2,1)', '지도가 화면에 25% 이상 노출되면 시작한다. .9초 후 컷 위치에 점을 표시한다.'],
+  ['사진 스트립', '.pcell img', 'filter .45s, transform .7s cubic-bezier(.2,.8,.2,1)', '포인터를 올리거나 포커스가 가면 빨간색 레이어를 제거하고 1.06배 확대한다.'],
+  ['그래프 읽기', '#cur, #read, #peep', 'opacity .2s / .25s', '포인터가 그래프 영역을 이동하는 동안 현재 위치의 데이터를 표시한다.'],
+  ['섹션 내비게이션', '#nav a i', 'background, transform .25s', '현재 섹션의 점을 1.5배 크기로 표시한다. 첫 화면에서는 숨기며, 이때 .4초의 트랜지션을 적용한다.'],
+  ['확대 보기', '#lb', 'opacity .3s', '열 때 display를 먼저 활성화한다. 닫을 때는 .32초 후 display:none을 적용한다.'],
+  ['전체보기 링크', '#go', 'background, color .35s / 화살표 7px', '포인터를 올리면 빨간색 배경을 적용한다.'],
+  ['지형 스위치', '#bmtog .sw', '.22s', '스위치를 누르면 내부 원형 요소가 16px 이동한다.'],
 ]);
-$('m-resp').innerHTML = tr(['무엇', '어디', '900px 아래', '설명'], [
-  ['테두리', '#ceil, .frs', '14px 빨강', 'body와 고정 요소를 같은 폭만큼 들인다. 바닥 띠(#floor)는 폭 그대로.'],
-  ['셀', '.g2, .g2u', '한 칸', '세로 가운뎃줄을 지운다. 04 BODY는 제목과 본문 사이 괘선도 지운다.'],
-  ['본문', '.lede .cols', '한 단', 'body 15px.'],
-  ['섹션 점', '#nav', '숨김', ''],
-  ['외곽선', '.out', '1px', '1.5px에서.'],
-  ['머리', '#top', '위아래 10px, 워드마크 9px', '두 줄로 접히지 않게.'],
-  ['진행 막대', '#bar', '60px', '100px에서.'],
-  ['사진 띠', '.pcell', '54vh', '썸네일 92 x 118.'],
-  ['지도', '#map .hold', '100%', '460px에서.'],
+$('m-resp').innerHTML = tr(['항목', '선택자', '900px 이하', '변경 내용'], [
+  ['프레임', '#ceil, .frs', '14px 빨간색 테두리', 'body와 고정 요소에 동일한 너비의 안쪽 여백을 적용한다. 하단 띠(#floor)는 기존 너비를 유지한다.'],
+  ['셀', '.g2, .g2u', '1열', '세로 구분선을 제거한다. 04 BODY 영역의 제목과 본문 사이 구분선도 제거한다.'],
+  ['본문', '.lede .cols', '1단', 'body 글자 크기를 15px로 변경한다.'],
+  ['섹션 내비게이션', '#nav', '숨김', '섹션 내비게이션을 숨긴다.'],
+  ['외곽선', '.out', '1px', '1.5px에서 1px로 변경한다.'],
+  ['고정 헤더', '#top', '상하 10px, 워드마크 9px', '헤더가 두 줄로 줄바꿈되지 않도록 여백과 글자 크기를 줄인다.'],
+  ['진행 막대', '#bar', '60px', '높이를 100px에서 60px로 변경한다.'],
+  ['사진 스트립', '.pcell', '54vh', '높이를 54vh로 변경한다.'],
+  ['그래프 썸네일', '#peep', '92 x 118px', '124 x 162px에서 92 x 118px로 변경한다.'],
+  ['지도', '#map .hold', '100%', '너비를 460px에서 100%로 변경한다.'],
 ]);
 
 /* ── 컴포넌트 ── */
