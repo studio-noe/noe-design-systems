@@ -65,6 +65,11 @@
   .rules li::before{content:counter(r,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--mute);display:block;margin-bottom:10px}
   .rules b{display:block;font-weight:900;font-size:17px;letter-spacing:-.02em;margin-bottom:6px}
   .rules span{font-size:14px;line-height:1.6;color:var(--mute)}
+  .verify{margin-top:24px;border-color:var(--line-2)}
+  .verify p,.verify li{font-size:14px;line-height:1.6;color:var(--mute)}
+  .verify p{margin:0 0 8px}
+  .verify ul{margin:0;padding-left:18px}
+  .verify b{color:var(--ink,#17141b)}
 
   /* ── 표 ── */
   .tbl{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
@@ -275,16 +280,16 @@
   <section class="doc hero" id="overview">
     <div class="eyebrow">DESIGN SYSTEM / GSRC RECAP 2026</div>
     <h1>GSRC Recap</h1>
-    <p class="lede">러닝 크루의 한 해를 넘겨 보는 연말 결산 덱. 한 장이 티켓 한 장이다. 뒤로 색 카드가 비스듬히 깔리고, 숫자는 한 글자씩 칩에 담겨 굴러가고, 순위는 아래에서부터 쌓인다.</p>
+    <p class="lede">GSRC 러닝 크루의 2026년 연말 결산 페이지에서 추출한 디자인 시스템이다. 티켓 형태의 슬라이드, 7색 컬러 팔레트, 숫자 중심의 타이포그래피와 인터랙션을 정리했다.</p>
     <dl class="meta">
-      <div><dt>원본</dt><dd><a href="https://github.com/studio-noe/gsrc-recap">studio-noe/gsrc-recap</a></dd></div>
-      <div><dt>기준</dt><dd class="mono" id="m-ref"></dd></div>
-      <div><dt>글꼴</dt><dd>페이퍼로지 4굵기</dd></div>
+      <div><dt>저장소</dt><dd><a href="https://github.com/studio-noe/gsrc-recap">studio-noe/gsrc-recap</a></dd></div>
+      <div><dt>기준 버전</dt><dd class="mono" id="m-ref"></dd></div>
+      <div><dt>글꼴</dt><dd>페이퍼로지 4종 (500, 600, 700, 900)</dd></div>
       <div><dt>구성</dt><dd id="m-count"></dd></div>
     </dl>
     <div class="start">
       <div class="box">
-        <h4>쓰는 법</h4>
+        <h4>사용 방법</h4>
 <pre>&lt;link rel="stylesheet" href="tokens.css"&gt;
 &lt;link rel="stylesheet" href="components/bundle.css"&gt;
 &lt;script src="motion.js"&gt;&lt;/script&gt;
@@ -294,55 +299,65 @@
   &lt;section class="slide on h2"&gt;
     &lt;!-- Ticket 마크업 --&gt;
   &lt;/section&gt;</pre>
-        <p style="font-size:13px;color:var(--mute);line-height:1.6;margin:12px 0 0">색 클래스(<code>.h0</code> ~ <code>.h6</code>) 하나만 고르면 카드, 글자, 선, 장식 색이 함께 정해진다. 장 애니메이션은 <code>.slide.on</code>이 붙는 순간 시작하고, 배경 도형과 숫자 릴과 폭죽은 <code>motion.js</code>가 맡는다.</p>
+        <p style="font-size:13px;color:var(--mute);line-height:1.6;margin:12px 0 0">티켓에 색상 클래스(<code>.h0</code> ~ <code>.h7</code>)를 지정하면 배경, 텍스트, 구분선, 장식 요소에 해당 색상의 토큰이 적용된다. <code>.h7</code>은 옐로를 다시 사용한다. 슬라이드 애니메이션은 <code>.slide.on</code> 클래스가 추가될 때 시작하며, 배경 도형, 숫자 릴, 폭죽 효과는 <code>motion.js</code>에서 처리한다.</p>
       </div>
       <div class="box">
-        <h4>파일</h4>
+        <h4>파일 구성</h4>
         <ul class="files">
-          <li><a href="https://github.com/studio-noe/noe-design-systems/blob/main/gsrc-recap/README.md">README.md</a><span>원칙, 목소리, 색, 글자</span></li>
-          <li><a href="tokens.json">tokens.json</a><span>토큰 원본</span></li>
-          <li><a href="tokens.css">tokens.css</a><span>CSS 변수, 글꼴</span></li>
+          <li><a href="https://github.com/studio-noe/noe-design-systems/blob/main/gsrc-recap/README.md">README.md</a><span>디자인 원칙, 콘텐츠 작성 기준, 색상, 타이포그래피</span></li>
+          <li><a href="tokens.json">tokens.json</a><span>디자인 토큰 원본</span></li>
+          <li><a href="tokens.css">tokens.css</a><span>CSS 변수 및 글꼴 정의</span></li>
           <li><a href="components/bundle.css">components/bundle.css</a><span>컴포넌트 스타일</span></li>
-          <li><a href="motion.js">motion.js</a><span>배경 도형, 모프, 숫자 릴, 폭죽</span></li>
-          <li><a href="https://studio-noe.github.io/gsrc-recap/2026/">2026 리캡 사이트</a><span>실제 화면</span></li>
+          <li><a href="motion.js">motion.js</a><span>배경 도형, 모프, 숫자 릴, 폭죽 애니메이션</span></li>
+          <li><a href="https://studio-noe.github.io/gsrc-recap/2026/">2026 리캡 사이트</a><span>실제 서비스 화면</span></li>
         </ul>
       </div>
     </div>
     <h3 style="margin-top:40px">원칙</h3>
     <ol class="rules">
-      <li><b>한 장에 한 문장</b><span>큰 문장 하나, 풀이 한두 줄, 출처 한 줄이면 충분하다. 핵심 숫자는 숫자 칸에서 한 번 더 크게 보여준다.</span></li>
-      <li><b>이름과 숫자는 끝까지</b><span>어떤 화면에서도 말줄임으로 자르지 않는다. 길면 두 줄로 내리고, 폰에서는 글자를 줄인다.</span></li>
-      <li><b>숫자는 크게, 자리는 맞게</b><span>모든 숫자를 같은 폭으로 맞추고, 숫자와 단위와 뒤 낱말이 줄바꿈으로 떨어지지 않게 묶는다.</span></li>
-      <li><b>색은 카드에서 나온다</b><span>선, 흐린 글자, 장식, 강조 면이 모두 그 장의 카드 색에서 만들어진다. 따로 색을 칠하지 않는다.</span></li>
-      <li><b>한 덱에 한 장만 각지게</b><span>모두 둥글면 모든 장이 같은 목소리를 낸다. 가장 힘주고 싶은 한 장만 모서리를 세운다(<code>.sharp</code>).</span></li>
-      <li><b>PC와 폰이 같은 파일</b><span>발표 화면과 손 안의 화면을 한 파일로 맞춘다. 1440x900, 390x844, 375x667에서 넘치거나 잘리는 곳이 없어야 한다.</span></li>
+      <li><b>한 장에 하나의 핵심 메시지</b><span>각 슬라이드는 하나의 주제를 중심으로 구성한다. 핵심 문장과 보충 설명, 출처를 배치하고 주요 수치는 별도의 숫자 컴포넌트로 강조한다.</span></li>
+      <li><b>이름과 숫자 전체 표시</b><span>이름과 수치는 말줄임 처리하지 않는다. 공간이 부족하면 두 줄로 표시하고, 모바일에서는 글자 크기를 조정한다.</span></li>
+      <li><b>숫자 정렬</b><span>숫자는 동일한 폭의 숫자 글꼴을 사용한다. 숫자와 단위, 뒤에 이어지는 낱말은 하나의 줄바꿈 단위로 처리한다.</span></li>
+      <li><b>카드 색상 기반 스타일링</b><span>텍스트, 구분선, 보조 정보와 장식 요소는 각 티켓의 색상 토큰을 기준으로 생성한다. 개별 요소에 별도 색상을 지정하지 않는다.</span></li>
+      <li><b>모서리 반경</b><span>기본 모서리 반경은 공통 토큰을 사용한다. 각진 모서리는 <code>.sharp</code> 클래스를 지정한 한 장에만 적용한다.</span></li>
+      <li><b>화면 크기 대응</b><span>발표용 데스크톱 화면과 모바일 화면은 동일한 파일을 사용한다. 1440x900, 390x844, 375x667 해상도를 기준으로 레이아웃을 확인한다.</span></li>
     </ol>
+    <div class="box verify">
+      <h4>원본 검증 및 확인 사항</h4>
+      <p>다음 항목은 원본 코드와 문서 사이의 차이 또는 확인이 필요한 사항이다. 원본 값을 임의로 수정하지 않고 검증 결과를 기록한다.</p>
+      <ul>
+        <li><b>색상 클래스 범위.</b> 색상은 7가지이고 클래스는 <code>.h0</code> ~ <code>.h7</code> 여덟 개다. <code>.h7</code>은 옐로 토큰을 다시 사용한다. 원본 색표에는 여덟째 색이 없다.</li>
+        <li><b>블루 티켓 대비.</b> <code>blue-card</code> 위 <code>blue-on</code>의 대비는 2.8:1로, 큰 글자 기준 3:1에도 미달한다. 원본 값을 유지했으며 큰 숫자와 제목에만 사용한다. 레드(3.2:1)와 퍼플(4.2:1)도 24px 이상 굵은 글자에만 사용한다.</li>
+        <li><b>Cover README 없음.</b> 컴포넌트 17개 중 Cover는 미리보기만 있고 README가 없다.</li>
+      </ul>
+    </div>
   </section>
 
   <section class="doc" id="color">
-    <div class="sh"><i>01</i><h2>색</h2><p>분홍빛 종이 바탕 위로 티켓 일곱 색이 장마다 바뀐다. 탭이나 하단 바 같은 화면 장치는 카드와 다투지 않게 무채색으로 둔다.</p></div>
+    <div class="sh"><i>01</i><h2>색상</h2><p>분홍색 배경 위에 7가지 티켓 색상을 적용한다. 상단 탭, 공유 버튼, 하단 진행 막대 등 공통 UI는 무채색으로 구성해 티켓 색상과 구분한다.</p></div>
     <h3>티켓 팔레트</h3>
+    <p class="note" style="margin-bottom:12px">각 색상은 티켓 배경(<code>card</code>), 텍스트(<code>on</code>), 배경 장식(<code>ghost</code>), 강조 영역(<code>pop</code>) 네 토큰으로 구성한다. 오른쪽 열은 <code>card</code> 위 <code>on</code>의 명암비다.</p>
     <div class="pal" id="pal"></div>
-    <h3>바탕과 크롬</h3>
+    <h3>바탕과 공통 UI</h3>
     <div class="wrap"><table class="tbl stack" id="base"></table></div>
-    <h3>머티리얼 3 별칭</h3>
+    <h3>Material 3 색상 별칭</h3>
     <div class="wrap"><table class="tbl stack" id="roles"></table></div>
   </section>
 
   <section class="doc" id="type">
-    <div class="sh"><i>02</i><h2>글자</h2><p>페이퍼로지 한 가족을 네 굵기로 쓴다. 표의 크기는 1440x900 화면 기준이고, 실제로는 옆에 적힌 <code>clamp()</code>를 그대로 쓴다.</p></div>
+    <div class="sh"><i>02</i><h2>타이포그래피</h2><p>페이퍼로지(Paperlogy) 서체의 네 가지 굵기를 사용한다. 크기 표는 1440x900 화면 기준이며, 실제 CSS에는 <code>clamp()</code>를 적용해 화면 크기에 따라 조정한다.</p></div>
     <h3>굵기</h3>
     <div class="weights">
-      <div><b style="font-weight:900">가나 Aa 26</b><span>900 : 제목, 이름, 큰 문장</span></div>
-      <div><b style="font-weight:700">가나 Aa 26</b><span>700 : 숫자 칸, 1위 기록, 버튼</span></div>
+      <div><b style="font-weight:900">가나 Aa 26</b><span>900 : 제목, 이름, 핵심 문장</span></div>
+      <div><b style="font-weight:700">가나 Aa 26</b><span>700 : 숫자 영역, 1위 기록, 버튼</span></div>
       <div><b style="font-weight:600">가나 Aa 26</b><span>600 : 숫자 칩, 순위, 라벨</span></div>
-      <div><b style="font-weight:500">가나 Aa 26</b><span>500 : 풀이, 설명, 출처</span></div>
+      <div><b style="font-weight:500">가나 Aa 26</b><span>500 : 설명, 보충 문장, 출처</span></div>
     </div>
     <div id="scale"></div>
   </section>
 
   <section class="doc" id="shape">
-    <div class="sh"><i>03</i><h2>모양과 그림자</h2><p>모서리는 머티리얼 3의 열 단계에서만 고른다. 그림자는 사실상 티켓 한 장에만 있고, 나머지 둘은 스티커와 이모지에 쓰는 것이다.</p></div>
+    <div class="sh"><i>03</i><h2>형태와 그림자</h2><p>모서리 반경은 Material 3의 10단계 스케일을 사용한다. 티켓 본체에는 <code>shadow-ticket</code>을 사용하고, 스티커와 이모지에는 CSS <code>drop-shadow()</code>를 적용한다.</p></div>
     <h3>모서리</h3>
     <div class="radii" id="radii"></div>
     <h3>그림자</h3>
@@ -350,34 +365,34 @@
   </section>
 
   <section class="doc" id="space">
-    <div class="sh"><i>04</i><h2>간격과 크기</h2><p>고정 값은 몇 개 없다. 여백 대부분은 화면 크기에 따라 함께 늘고 준다.</p></div>
-    <h3>고정</h3>
+    <div class="sh"><i>04</i><h2>간격과 크기</h2><p>탭, 공유 버튼, 하단 진행 막대, 티켓 홈과 점선의 간격은 고정 토큰으로 관리한다. 티켓과 콘텐츠 영역의 크기는 화면에 따라 변하는 <code>clamp()</code> 값으로 관리하며, 1440x900 화면에서는 각 값의 중앙값이 적용된다.</p></div>
+    <h3>고정값</h3>
     <div class="wrap"><table class="tbl" id="spacing"></table></div>
-    <h3>Fluid</h3>
+    <h3>유동값</h3>
     <div class="wrap"><table class="tbl stack" id="fluid"></table></div>
   </section>
 
   <section class="doc" id="alpha">
-    <div class="sh"><i>05</i><h2>투명도</h2><p>카드 위의 선과 흐린 글자는 글자색을 이 비율로 옅게 섞어 만든다. 밝은 카드와 어두운 카드는 비율이 다르다.</p></div>
+    <div class="sh"><i>05</i><h2>투명도</h2><p>티켓 위의 구분선과 보조 텍스트는 <code>on</code> 색상을 아래 비율로 섞어 만든다(<code>color-mix</code>). 밝은 티켓과 어두운 티켓은 비율이 다르다.</p></div>
     <div class="wrap"><table class="tbl stack" id="opacity"></table></div>
   </section>
 
   <section class="doc" id="motion">
-    <div class="sh"><i>06</i><h2>움직임</h2><p>장이 열리면 여러 겹이 차례로 들어온다. 대부분은 짧게 들어와 부드럽게 멈추고, 스티커와 큰 제목만 통통 튄다. 그 뒤로 배경 도형이 쉬지 않고 천천히 돈다.</p></div>
+    <div class="sh"><i>06</i><h2>인터랙션과 모션</h2><p>슬라이드 전환, 콘텐츠 등장, 숫자 카운트, 배경 도형과 마지막 슬라이드의 인터랙션을 정의한다. 애니메이션은 요소의 종류와 실행 조건에 따라 구분한다.</p></div>
     <h3>곡선</h3>
-    <div class="ease-head"><p>점들이 같은 거리를 같은 시간에 간다. 다른 것은 도착할 때의 표정이다. 그냥 멈추는지, 살짝 지나쳤다 돌아오는지.</p><button class="btn" id="ease-play">곡선 다시 재생</button></div>
+    <div class="ease-head"><p>아래 점들은 같은 거리를 같은 시간 동안 이동한다. 각 easing curve에 따라 감속과 오버슈트 정도가 다르다.</p><button class="btn" id="ease-play">곡선 다시 재생</button></div>
     <div class="eases" id="eases"></div>
 
-    <h3>장이 열릴 때</h3>
+    <h3>슬라이드 진입</h3>
     <div class="seq">
       <div class="seq-live">
         <div class="seq-stage"><iframe id="seq-frame" title="SayCard 재생" src="components/SayCard/preview.html"></iframe></div>
-        <button class="btn" id="seq-play">장 다시 열기</button>
+        <button class="btn" id="seq-play">다시 재생</button>
       </div>
       <div class="seq-tl">
         <div class="tl-axis" id="tl-axis"></div>
         <div class="tl" id="tl"><i class="tl-head" id="tl-head"></i></div>
-        <p class="note"><code>.slide.on</code>이 붙는 순간이 0초다. 늦게 시작하는 것들도 기다리는 동안 첫 모습으로 숨어 있다가 제 차례에 들어온다.</p>
+        <p class="note"><code>.slide.on</code> 클래스가 추가된 시점이 0초다. 지연이 있는 요소는 시작 전까지 첫 키프레임 상태로 숨겨 둔다. 각 애니메이션은 해당 슬라이드 유형에 필요한 요소에만 적용한다.</p>
       </div>
     </div>
 
@@ -385,14 +400,14 @@
     <div class="demo2">
       <div class="stage"><iframe src="components/Background/preview.html" title="배경 도형" style="height:360px"></iframe></div>
       <div class="box spec">
-        <div class="morph-demo"><svg viewBox="0 0 100 100" aria-hidden="true"><path id="morph-one"/></svg><div><b id="morph-name"></b><span>도형 하나가 3.6초마다 다음 모양이 된다</span></div></div>
-        <div class="mcurve"><svg class="morph-curve" viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path class="ax" d="M0 60H200"/><path class="gd" d="M0 15H200"/><path class="cv" id="morph-curve"/></svg><i></i><span>머묾 50%</span><span>easeOutBack 50%</span></div>
-        <p class="note">한 주기의 앞 절반은 그대로 머물고, 뒤 절반에 살짝 지나쳤다 돌아오며 다음 모양이 된다. 모든 도형을 같은 점 160개로 다시 그려 두고 점끼리 이어서 바꾼다. 모든 도형의 첫 점을 12시 방향에 맞춰 두어서 바뀌는 동안 모양이 꼬이지 않는다.</p>
+        <div class="morph-demo"><svg viewBox="0 0 100 100" aria-hidden="true"><path id="morph-one"/></svg><div><b id="morph-name"></b><span>데모 도형은 3.6초마다 다음 형태로 바뀐다</span></div></div>
+        <div class="mcurve"><svg class="morph-curve" viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path class="ax" d="M0 60H200"/><path class="gd" d="M0 15H200"/><path class="cv" id="morph-curve"/></svg><i></i><span>유지 50%</span><span>easeOutBack 50%</span></div>
+        <p class="note">한 주기의 앞 절반은 현재 형태를 유지하고, 뒤 절반에는 <code>easeOutBack</code> 곡선을 적용해 다음 형태로 전환한다. 모든 도형을 같은 점 160개로 다시 샘플링하고 대응하는 점끼리 보간한다. 모든 도형의 첫 점을 12시 방향에 맞춰 전환 중 형태가 꼬이지 않게 한다.</p>
         <ul class="facts">
-          <li><b>8개</b><span>둥근 것과 각진 것을 번갈아 화면 가장자리에 둔다</span></li>
-          <li><b>18~52s</b><span>한 바퀴 도는 시간. 하나 건너 반대로 돈다</span></li>
-          <li><b>3.4~7.2s</b><span>0.78배에서 1.18배 사이로 숨쉰다</span></li>
-          <li><b>2.6~4.4s</b><span>모양이 한 번 바뀌는 주기</span></li>
+          <li><b>8개</b><span>Soft 도형과 Spiky 도형을 번갈아 화면 가장자리에 배치한다</span></li>
+          <li><b>18~52s</b><span>한 바퀴 회전 주기. 하나 건너 하나는 반대 방향으로 회전한다</span></li>
+          <li><b>3.4~7.2s</b><span>0.78배에서 1.18배 사이로 확대와 축소를 반복하는 주기</span></li>
+          <li><b>2.6~4.4s</b><span>형태 전환 주기</span></li>
         </ul>
       </div>
     </div>
@@ -400,54 +415,54 @@
     <h3>숫자 릴</h3>
     <div class="demo2">
       <div class="stage"><iframe id="reel-frame" src="components/NumberChips/preview.html" title="숫자 릴" style="height:260px"></iframe>
-        <button class="btn on-stage" data-reload="reel-frame">다시 굴리기</button></div>
+        <button class="btn on-stage" data-reload="reel-frame">다시 재생</button></div>
       <div class="box spec">
-        <p class="note">큰 숫자의 자리마다 0부터 9까지 적힌 띠를 깔고, 화면에 보이는 순간 슬롯처럼 굴려 제 숫자에 세운다. 원래 숫자가 자리 폭을 잡고 있어서 도는 동안에도 글자가 흔들리지 않는다. km 같은 단위는 돌리지 않는다.</p>
+        <p class="note">숫자의 각 자리에 0~9가 적힌 세로 목록을 배치하고, 요소가 화면에 나타나면 목표 숫자 위치까지 이동시킨다. 원래 숫자가 각 자리의 너비를 유지하므로 애니메이션 중에도 전체 숫자의 너비가 변하지 않는다. km 같은 단위는 숫자 릴에서 제외한다.</p>
         <ul class="facts">
-          <li><b>760ms + 70ms</b><span>뒤 자리일수록 더 오래 돈다</span></li>
-          <li><b>55ms</b><span>뒤 자리일수록 조금씩 늦게 출발한다</span></li>
-          <li><b>11 + 숫자</b><span>띠의 칸 수. 한 바퀴를 넘게 돌고 멈춘다</span></li>
-          <li><code>.big .ch</code> <code>.fact &gt; b</code> <code>.rk</code> <code>.tm</code> <code>.cv</code><span>굴러가는 숫자 자리</span></li>
+          <li><b>760ms + 70ms</b><span>자리별 실행 시간. 뒤 자리일수록 70ms씩 길어진다</span></li>
+          <li><b>55ms</b><span>뒤 자리일수록 55ms씩 늦게 시작한다</span></li>
+          <li><b>11 + 숫자</b><span>세로 목록의 칸 수. 0~9를 한 번 넘게 지나간 뒤 멈춘다</span></li>
+          <li><code>.big .ch</code> <code>.fact &gt; b</code> <code>.rk</code> <code>.tm</code> <code>.cv</code><span>숫자 릴을 적용하는 요소</span></li>
         </ul>
       </div>
     </div>
 
     <h3>폭죽</h3>
     <div class="demo2">
-      <div class="stage boom-stage h2" id="boom-stage"><canvas id="boom-cv"></canvas><button class="btn on-stage" id="boom-play">터뜨리기</button></div>
+      <div class="stage boom-stage h2" id="boom-stage"><canvas id="boom-cv"></canvas><button class="btn on-stage" id="boom-play">재생</button></div>
       <div class="box spec">
-        <p class="note">금박 조각 160개가 화면 아래 가운데에서 솟아올랐다가 천천히 떨어진다. 색은 시스템의 강조색 여섯 가지를 돌려 쓴다. 기기에서 움직임 줄이기를 켜 두면 터지지 않는다.</p>
+        <p class="note">금박 조각 160개를 화면 하단 중앙에서 생성해 위로 이동시킨 뒤 중력에 따라 떨어뜨린다. 시스템의 강조 색상 여섯 가지를 순서대로 사용한다. 움직임 감소 설정이 활성화된 경우 실행하지 않는다.</p>
         <div class="wrap"><table class="tbl stack" id="m-boom"></table></div>
       </div>
     </div>
 
-    <h3>마지막 장 인터랙션</h3>
+    <h3>마지막 슬라이드 인터랙션</h3>
     <div class="demo2">
       <div class="stage"><iframe id="fin-frame" src="components/Finale/preview.html" title="마지막 장" style="height:490px"></iframe>
         <button class="btn on-stage" data-reload="fin-frame">다시 열기</button></div>
       <div class="box spec">
-        <p class="note">미리보기 위에서 포인터를 움직이고 카드를 눌러 본다. 마지막 장은 넘길 다음이 없으니, 누르면 그 자리에서 축하가 터진다.</p>
+        <p class="note">미리보기 위에서 포인터를 움직이거나 카드를 클릭해 확인할 수 있다. 마지막 슬라이드는 다음 슬라이드가 없으므로, 클릭하면 슬라이드를 이동하지 않고 아래 동작을 실행한다.</p>
         <ul class="facts">
-          <li><b>포인터</b><span>도형 여섯이 저마다 다른 깊이로 포인터를 따라온다(0.5초)</span></li>
-          <li><b>누르기</b><span>누른 자리에서 이모지 다섯 개가 차례로 솟고 폭죽이 터진다</span></li>
-          <li><b>도형</b><span>22~48초에 한 바퀴씩 돌며 3~5.25초마다 모양이 바뀐다</span></li>
-          <li><b>이모지</b><span>열두 개가 차례로 튀어나온 뒤 3.4초 주기로 흔들린다</span></li>
+          <li><b>포인터</b><span>도형 여섯 개가 서로 다른 이동량으로 포인터 위치를 따라간다(0.5초)</span></li>
+          <li><b>클릭</b><span>클릭 위치에서 이모지 다섯 개가 순차적으로 등장하고 폭죽 애니메이션이 실행된다</span></li>
+          <li><b>도형</b><span>22~48초 주기로 회전하고 3~5.25초마다 형태가 바뀐다</span></li>
+          <li><b>이모지</b><span>열두 개가 순차적으로 등장한 뒤 3.4초 주기로 흔들린다</span></li>
         </ul>
       </div>
     </div>
 
-    <h3>장 넘기기</h3>
+    <h3>슬라이드 탐색</h3>
     <div class="wrap"><table class="tbl stack" id="m-nav"></table></div>
 
     <h3>목록과 숫자</h3>
     <div class="wrap"><table class="tbl stack" id="m-list"></table></div>
 
-    <h3>계속 도는 움직임</h3>
+    <h3>반복 애니메이션</h3>
     <div class="wrap"><table class="tbl stack" id="m-loop"></table></div>
 
-    <h3>움직임 줄이기</h3>
+    <h3>움직임 감소 설정</h3>
     <div class="box rm">
-      <div><b>prefers-reduced-motion : reduce</b><p>모든 애니메이션을 끄고 트랜지션을 0.01ms로 줄인다. 최종 상태만 보인다. 경로 선과 도착 핀은 다 그려진 상태로 둔다.</p></div>
+      <div><b>prefers-reduced-motion : reduce</b><p>애니메이션을 비활성화하고 트랜지션 시간을 .01ms로 줄인다. 모든 요소는 최종 상태로 표시한다. 경로 선과 도착 핀도 애니메이션 없이 최종 상태로 표시한다.</p></div>
 <pre>@media (prefers-reduced-motion:reduce){
   .gsrc *,.gsrc *::before,.gsrc *::after{
     animation:none!important;
@@ -459,24 +474,24 @@
   </section>
 
   <section class="doc" id="assets">
-    <div class="sh"><i>07</i><h2>에셋</h2><p>로고는 원본 페이지에 들어 있던 SVG에서 색만 정해 파일로 뽑았다. 페이지에 넣을 때는 코드째 넣어야 카드 글자색을 따라간다. 사진과 아이콘 세트는 쓰지 않는다.</p></div>
+    <div class="sh"><i>07</i><h2>에셋</h2><p>GSRC 로고와 Material 3 Expressive 도형을 사용한다. 로고는 원본 페이지의 인라인 SVG에서 색상을 지정해 파일로 추출했다. 페이지에서는 SVG를 인라인으로 삽입해야 티켓의 텍스트 색상 토큰을 따른다. 사진과 아이콘 세트는 사용하지 않는다.</p></div>
     <h3>로고와 브랜드</h3>
     <div class="logos">
-      <figure><div class="art" style="background:var(--cream-card)"><img src="assets/Logos/gsrc-logo-ink.svg" alt="GSRC 로고 ink"></div><figcaption><a href="assets/Logos/gsrc-logo-ink.svg">gsrc-logo-ink.svg</a><span>밝은 카드</span></figcaption></figure>
-      <figure><div class="art" style="background:var(--purple-card)"><img src="assets/Logos/gsrc-logo-white.svg" alt="GSRC 로고 white"></div><figcaption><a href="assets/Logos/gsrc-logo-white.svg">gsrc-logo-white.svg</a><span>어두운 카드</span></figcaption></figure>
-      <figure><div class="art" style="background:var(--yellow-card)"><img src="assets/Logos/gsrc-logo-ink-mono.svg" alt="GSRC 로고 mono"></div><figcaption><a href="assets/Logos/gsrc-logo-ink-mono.svg">gsrc-logo-ink-mono.svg</a><span>옐로 카드</span></figcaption></figure>
-      <figure><div class="art"><img src="assets/Logos/favicon.svg" alt="파비콘" style="max-height:64px"></div><figcaption><a href="assets/Logos/favicon.svg">favicon.svg</a><span>탭 아이콘</span></figcaption></figure>
-      <figure><div class="art"><img src="assets/Logos/apple-touch-icon.png" alt="홈 화면 아이콘" style="max-height:72px;border-radius:16px"></div><figcaption><a href="assets/Logos/apple-touch-icon.png">apple-touch-icon.png</a><span>180px</span></figcaption></figure>
-      <figure><div class="art" style="padding:0"><img src="assets/Brand/og-image.png" alt="링크 미리보기 이미지" style="max-height:none;width:100%;height:140px;object-fit:cover"></div><figcaption><a href="assets/Brand/og-image.png">og-image.png</a><span>1200x630</span></figcaption></figure>
+      <figure><div class="art" style="background:var(--cream-card)"><img src="assets/Logos/gsrc-logo-ink.svg" alt="GSRC 로고 ink"></div><figcaption><a href="assets/Logos/gsrc-logo-ink.svg">gsrc-logo-ink.svg</a><span>밝은 티켓용 로고</span></figcaption></figure>
+      <figure><div class="art" style="background:var(--purple-card)"><img src="assets/Logos/gsrc-logo-white.svg" alt="GSRC 로고 white"></div><figcaption><a href="assets/Logos/gsrc-logo-white.svg">gsrc-logo-white.svg</a><span>어두운 티켓용 로고</span></figcaption></figure>
+      <figure><div class="art" style="background:var(--yellow-card)"><img src="assets/Logos/gsrc-logo-ink-mono.svg" alt="GSRC 로고 mono"></div><figcaption><a href="assets/Logos/gsrc-logo-ink-mono.svg">gsrc-logo-ink-mono.svg</a><span>옐로 티켓용 로고</span></figcaption></figure>
+      <figure><div class="art"><img src="assets/Logos/favicon.svg" alt="파비콘" style="max-height:64px"></div><figcaption><a href="assets/Logos/favicon.svg">favicon.svg</a><span>브라우저 탭 아이콘</span></figcaption></figure>
+      <figure><div class="art"><img src="assets/Logos/apple-touch-icon.png" alt="홈 화면 아이콘" style="max-height:72px;border-radius:16px"></div><figcaption><a href="assets/Logos/apple-touch-icon.png">apple-touch-icon.png</a><span>홈 화면 아이콘, 180px</span></figcaption></figure>
+      <figure><div class="art" style="padding:0"><img src="assets/Brand/og-image.png" alt="링크 미리보기 이미지" style="max-height:none;width:100%;height:140px;object-fit:cover"></div><figcaption><a href="assets/Brand/og-image.png">og-image.png</a><span>링크 공유 미리보기, 1200x630</span></figcaption></figure>
     </div>
-    <h3>도형 : 둥근 것 12</h3>
+    <h3>도형 : Soft 12개</h3>
     <div class="shapes" id="soft"></div>
-    <h3>도형 : 각진 것 10</h3>
+    <h3>도형 : Spiky 10개</h3>
     <div class="shapes" id="spiky"></div>
   </section>
 
   <section class="doc" id="components">
-    <div class="sh"><i>08</i><h2>컴포넌트</h2><p>클래스 이름이 원본과 같아서 원본 마크업을 옮겨 붙이면 그대로 돈다. 쓰는 법은 컴포넌트마다 README에 있다.</p></div>
+    <div class="sh"><i>08</i><h2>컴포넌트</h2><p>원본 페이지의 마크업과 CSS를 기준으로 17개 컴포넌트를 분리했다. 클래스 이름이 원본과 같아 원본 마크업을 그대로 옮겨 사용할 수 있다. 각 컴포넌트의 구조와 사용 규칙은 README에서 확인할 수 있다.</p></div>
     <div id="comps"></div>
   </section>
 </main>
@@ -488,23 +503,23 @@ const GH = 'https://github.com/studio-noe/noe-design-systems/blob/main/gsrc-reca
 const SOFT = ['sunny','cookie9','clover4','softBurst','flower','cookie6','pill','clover8','cookie12','verySunny','circle','cookie7'];
 const SPIKY = ['burst','triangle','boom','pentagon','square','diamond','gem','cookie4','softBoom','oval'];
 const COMPS = [
-  ['Slides', [['Cover', 288, '덱을 소개하는 대표 이미지. 960x288 고정 그림.'],
-    ['CoverCard', 470, '덱의 첫 장. 로고, 연도 숫자 칩, 큰 제목, 설명 한 줄.'],
-    ['SayCard', 500, '한 장에 한 문장. 리캡의 기본 장이다.'],
-    ['Finale', 490, '마지막 장. 모든 덱이 같은 장으로 끝난다.']]],
-  ['Surfaces', [['Ticket', 400, '슬라이드 한 장을 담는 티켓. 모든 장이 이 틀 안에 들어간다.'],
-    ['TicketColors', 230, '티켓 일곱 가지 색. 클래스 하나가 카드, 글자, 고스트, pop, 선, 흐린 글자를 정한다.']]],
-  ['Numbers', [['FactTiles', 190, '문장 장 아래에 핵심 숫자를 크게 세우는 칸.'],
-    ['NumberChips', 260, '숫자를 한 글자씩 네모 칩에 넣는다. 칠한 칩과 테두리 칩이 번갈아 나온다.']]],
-  ['Lists', [['RankList', 460, '순위 목록. 명예의 전당, 일정, 챌린지 장 대부분이 이것이다.'],
-    ['NameRoll', 240, '이름 알약 묶음. 명단 장에서 쓴다.']]],
-  ['Charts', [['ColumnChart', 330, '세로 막대 차트. 월별, 요일별, 회차별처럼 한 줄로 늘어선 값에 쓴다.']]],
-  ['Labels', [['Pill', 120, '장 맨 위에 붙는 알약 라벨. 그 장이 무엇인지 짧게 말한다.']]],
-  ['Navigation', [['Topbar', 110, '상단 탭과 공유 버튼. 탭 하나가 덱 하나다.'],
-    ['ProgressBar', 90, '하단 바. 이전, 장 수만큼 끊은 진행 막대, 다음.']]],
-  ['Decoration', [['Marquee', 140, '마지막 장 아래를 가로지르는 사선 띠. 글이 끝없이 흐른다.'],
-    ['Shapes', 230, '머티리얼 3 익스프레시브 도형 22개. 한 장에 둘까지.'],
-    ['Background', 360, '배경 도형 여덟 개. 돌고, 숨쉬고, 떠다니며 모양이 바뀐다. motion.js가 깐다.']]],
+  ['Slides', [['Cover', 288, '덱을 소개하는 대표 이미지. 960x288px 고정 크기.'],
+    ['CoverCard', 470, '덱의 첫 슬라이드. 로고, 연도 숫자 칩, 제목과 한 줄 설명으로 구성한다.'],
+    ['SayCard', 500, '핵심 문장과 보충 설명을 표시하는 기본 콘텐츠 슬라이드.'],
+    ['Finale', 490, '모든 덱의 마지막에 배치하는 공통 슬라이드.']]],
+  ['Surfaces', [['Ticket', 400, '슬라이드의 기본 컨테이너. 배경, 텍스트, 스텁, 점선과 장식 요소를 포함한다.'],
+    ['TicketColors', 230, '7가지 티켓 색상. 클래스 하나로 card, on, ghost, pop과 구분선, 보조 텍스트 색상을 지정한다.']]],
+  ['Numbers', [['FactTiles', 190, '문장 슬라이드 아래에서 핵심 수치를 별도 영역에 표시하는 컴포넌트.'],
+    ['NumberChips', 260, '숫자의 각 자리를 개별 칩으로 표시한다. 채운 칩과 테두리 칩을 번갈아 사용한다.']]],
+  ['Lists', [['RankList', 460, '명예의 전당, 일정, 챌린지 등의 순위 및 기록 목록.'],
+    ['NameRoll', 240, '이름을 알약형 요소로 표시하는 명단 컴포넌트.']]],
+  ['Charts', [['ColumnChart', 330, '월별, 요일별, 회차별 데이터를 세로 막대로 표시하는 차트.']]],
+  ['Labels', [['Pill', 120, '슬라이드 상단에 섹션 번호와 분류를 표시하는 라벨.']]],
+  ['Navigation', [['Topbar', 110, '덱 전환 탭과 공유 버튼. 탭 하나가 덱 하나에 대응한다.'],
+    ['ProgressBar', 90, '이전 버튼, 슬라이드 수만큼 나눈 진행 막대, 다음 버튼으로 구성한 하단 내비게이션.']]],
+  ['Decoration', [['Marquee', 140, '마지막 슬라이드 하단의 사선 텍스트 띠. 문구가 가로 방향으로 반복 이동한다.'],
+    ['Shapes', 230, '티켓과 마지막 슬라이드에 사용하는 Material 3 Expressive 도형 22개. 한 슬라이드에 최대 2개까지 배치한다.'],
+    ['Background', 360, '화면 가장자리에 배치하는 배경 도형 8개. 회전, 확대와 축소, 위치 이동, 형태 전환을 반복한다. motion.js가 생성한다.']]],
 ];
 const HUES = [['cream','크림','h0'],['yellow','옐로','h1'],['purple','퍼플','h2'],['red','레드','h3'],['blue','블루','h4'],['mint','민트','h5'],['pink','핑크','h6']];
 
@@ -530,9 +545,9 @@ fetch('tokens.json').then(r => r.json()).then(t => {
         ${['card', 'on', 'ghost', 'pop'].map(cell).join('')}<div class="ratio"><b>${r.toFixed(1)}:1<small class="ph"> card 위 on 대비</small></b>${verdict(r)}</div></div>`; }).join('');
 
   const hues = new RegExp('^(' + HUES.map(h => h[0]).join('|') + ')-');
-  $('base').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.color.tokens.filter(c => !hues.test(c.name) && !c.name.startsWith('md-')),
+  $('base').innerHTML = rows(['토큰', '값', '용도'], t.color.tokens.filter(c => !hues.test(c.name) && !c.name.startsWith('md-')),
     c => `<tr><td class="name">${chip(c.value, c.name)}</td><td><code>${c.value}</code></td><td class="use">${c.usage}</td></tr>`);
-  $('roles').innerHTML = rows(['롤', '가리키는 토큰', '쓰는 곳'], t.color.tokens.filter(c => c.name.startsWith('md-')),
+  $('roles').innerHTML = rows(['역할', '참조 토큰', '용도'], t.color.tokens.filter(c => c.name.startsWith('md-')),
     c => `<tr><td class="name">${chip(`var(--${c.name})`, c.name)}</td><td><code>${c.value.replace(/[{}]/g, '')}</code></td><td class="use">${c.usage}</td></tr>`);
 
   /* 글자 */
@@ -546,25 +561,25 @@ fetch('tokens.json').then(r => r.json()).then(t => {
   $('shadows').innerHTML = t.shadow.tokens.map((x, i) => `<figure><i style="${i ? `filter:drop-shadow(${x.value})` : `box-shadow:${x.value}`}"></i><b>${x.name}</b><code>${x.value}</code><p>${x.usage}</p></figure>`).join('');
 
   /* 간격 */
-  $('spacing').innerHTML = rows(['토큰', '값', '', '쓰는 곳'], t.spacing.tokens,
+  $('spacing').innerHTML = rows(['토큰', '값', '', '용도'], t.spacing.tokens,
     x => `<tr><td class="name"><code>${x.name}</code></td><td><code>${x.value}</code></td><td style="width:60px"><span class="bar" style="width:${x.value}"></span></td><td class="use">${x.usage}</td></tr>`);
-  $('fluid').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.fluid.tokens,
+  $('fluid').innerHTML = rows(['토큰', '값', '용도'], t.fluid.tokens,
     x => `<tr><td class="name"><code>${x.name}</code></td><td><code>${x.value}</code></td><td class="use">${x.usage}</td></tr>`);
-  $('opacity').innerHTML = rows(['토큰', '값', '밝은 카드 / 어두운 카드', '쓰는 곳'], t.opacity.tokens,
+  $('opacity').innerHTML = rows(['토큰', '값', '밝은 티켓 / 어두운 티켓', '용도'], t.opacity.tokens,
     x => `<tr><td class="name"><code>${x.name}</code></td><td><code>${x.value}</code></td>
       <td><span class="alpha">${['cream', 'yellow', 'purple', 'blue'].map(k => `<i style="background:var(--${k}-card);--on:var(--${k}-on);--a:${x.value}"></i>`).join('')}</span></td><td class="use">${x.usage}</td></tr>`);
 });
 
 /* ── 움직임 : 값은 components/bundle.css 그대로 ── */
 const EASES = [
-  ['정착', [.2, .8, .3, 1], '기본. 글, 숫자 칸, 막대, 로고, 최고 기록이 들어오며 멈춘다.'],
-  ['목록 줄', [.2, .75, .3, 1], '순위 목록 한 줄이 솟을 때. 정착보다 조금 덜 빠르게 붙는다.'],
-  ['살짝 넘침', [.2, .9, .3, 1.06], '티켓이 떨어질 때, 장식 도형이 자랄 때.'],
-  ['넘침', [.2, .9, .3, 1.1], '고스트 카드가 부채처럼 펴질 때.'],
-  ['튐', [.2, 1.3, .4, 1], '마지막 장 큰 제목이 내려앉을 때.'],
-  ['크게 튐', [.2, 1.5, .4, 1], '스티커, 경로 도착 핀. 한 장에 한 번만.'],
-  ['릴', [.16, .84, .24, 1], '숫자 릴이 돌다가 멈출 때. 오래 감속한다.'],
-  ['그리기', [.5, 0, .3, 1], '경로 선. 천천히 출발해 천천히 닿는다.'],
+  ['정착', [.2, .8, .3, 1], '기본 곡선. 문장, 숫자 영역, 막대, 로고, 최고 기록의 등장.'],
+  ['목록 줄', [.2, .75, .3, 1], '순위 목록의 행 등장. 정착보다 감속이 약하다.'],
+  ['살짝 넘침', [.2, .9, .3, 1.06], '티켓 등장, 장식 도형 확대.'],
+  ['넘침', [.2, .9, .3, 1.1], '고스트 카드 전개.'],
+  ['튐', [.2, 1.3, .4, 1], '마지막 슬라이드의 메인 제목 등장.'],
+  ['크게 튐', [.2, 1.5, .4, 1], '스티커와 경로 도착 핀. 한 슬라이드에 한 번만 사용한다.'],
+  ['릴', [.16, .84, .24, 1], '숫자 릴의 감속. 감속 구간이 길다.'],
+  ['그리기', [.5, 0, .3, 1], '경로 선 그리기. 시작과 끝이 모두 느리다.'],
 ];
 const bz = p => `cubic-bezier(${p.join(',')})`;
 $('eases').innerHTML = EASES.map(([n, p, d]) => { const y = v => 80 - v * 60;
@@ -579,12 +594,12 @@ $('ease-play').onclick = playEases;
 
 /* 장이 열릴 때 : [이름, 클래스, 지연, 길이, 종류, 어느 장] */
 const SEQ = [
-  ['고스트 1', '.g1 fan', 0, .55, '', '모든 장'], ['고스트 2', '.g2 fan', .06, .55, '', '모든 장'],
-  ['티켓', '.ticket drop', 0, .5, '', '모든 장'], ['큰 문장', '.line rise', 0, .55, '', '문장 장'],
-  ['풀이', '.sub rise', .14, .55, '', '문장 장'], ['장식 도형', '.deco grow', .12, .7, '', '모든 장'],
-  ['스티커', '.sticker pop3', .2, .6, 'spring', '모든 장'], ['숫자 칸 3개', '.fact rise', .22, .73, '', '+90ms 씩'],
-  ['경로 선', '.rt-go rtdraw', .5, 1.8, 'slow', '거리 장'], ['도착 핀', '.rt-b rtpin', 2.2, .6, 'spring', '거리 장'],
-  ['마지막 장 제목', '.fin-h land2', .3, .8, 'spring', '마지막 장'], ['마지막 문구', '.fin pop', 1.1, .6, '', '마지막 장'],
+  ['고스트 카드 1', '.g1 fan', 0, .55, '', '모든 슬라이드'], ['고스트 카드 2', '.g2 fan', .06, .55, '', '모든 슬라이드'],
+  ['티켓', '.ticket drop', 0, .5, '', '모든 슬라이드'], ['메인 문장', '.line rise', 0, .55, '', '문장 슬라이드'],
+  ['보충 설명', '.sub rise', .14, .55, '', '문장 슬라이드'], ['장식 도형', '.deco grow', .12, .7, '', '모든 슬라이드'],
+  ['스티커', '.sticker pop3', .2, .6, 'spring', '모든 슬라이드'], ['숫자 영역 3개', '.fact rise', .22, .73, '', '+90ms씩'],
+  ['경로 선', '.rt-go rtdraw', .5, 1.8, 'slow', '거리 슬라이드'], ['도착 핀', '.rt-b rtpin', 2.2, .6, 'spring', '거리 슬라이드'],
+  ['마지막 슬라이드 제목', '.fin-h land2', .3, .8, 'spring', '마지막 슬라이드'], ['마지막 슬라이드 문구', '.fin pop', 1.1, .6, '', '마지막 슬라이드'],
 ];
 const END = 3;
 $('tl-axis').innerHTML = `<span></span><div>${[0, .5, 1, 1.5, 2, 2.5, 3].map(s => `<span style="left:${s / END * 100}%">${s}s</span>`).join('')}</div>`;
@@ -606,38 +621,38 @@ lazyPlay.observe($('eases')); lazyPlay.observe($('tl'));
 
 const mrows = (cols, list) => `<thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${list.map(r =>
   `<tr><td class="name">${r[0]}</td><td><code>${r[1]}</code></td><td>${r[2]}</td><td class="use">${r[3]}</td></tr>`).join('')}</tbody>`;
-$('m-list').innerHTML = mrows(['대상', '움직임', '시간', '설명'], [
-  ['목록 한 줄', '.row → .row.in', '투명도 .34s ease<br>위치 .44s 목록 줄', '14px 아래에서 솟는다. 아래 줄부터 차례로 <code>.in</code>을 붙인다.'],
-  ['1위 줄', '.row.in.one / land', '.5s 정착', '0.94 배에서 커지며 내려앉는다. 1위가 혼자일 때만.'],
-  ['최고 기록', '.hero → .hero.in', '투명도 .5s ease<br>위치 .6s 정착', '18px 아래에서. 1위가 나타나고 0.25초 뒤 폭죽이 터진다.'],
-  ['숫자 릴', '.sl.go .sr', 'var(--t) 릴, 지연 var(--dl)', '자리마다 숫자 띠가 돌다 멈춘다. 시간과 지연은 motion.js가 자리별로 넣는다. 위 데모 참고.'],
-  ['숫자 칸', '.fact / rise', '.55s 정착', '.22s 뒤부터 칸마다 90ms 씩 늦게.'],
-  ['막대', '.col i / upbar', '.7s 정착', '바닥에서 자란다. 막대마다 45ms 씩 늦게.'],
-  ['이름 알약', '.roll b / pop', '.5s', '8px 아래, 0.9 배에서 튀어나온다.'],
-  ['진행 막대', '.seg', '너비 .3s ease', '장을 넘길 때 채움이 늘어난다. hover 하면 칸이 두꺼워진다(.2s).'],
+$('m-list').innerHTML = mrows(['대상', '선택자와 키프레임', '시간', '동작'], [
+  ['목록 행', '.row → .row.in', '투명도 .34s ease<br>위치 .44s 목록 줄', '14px 아래에서 위로 이동하며 나타난다. 아래 행부터 순서대로 <code>.in</code> 클래스를 추가한다.'],
+  ['1위 행', '.row.in.one / land', '.5s 정착', '0.94배에서 1배로 확대되며 나타난다. 단독 1위일 때만 적용한다.'],
+  ['최고 기록', '.hero → .hero.in', '투명도 .5s ease<br>위치 .6s 정착', '18px 아래에서 위로 이동하며 나타난다. 1위가 나타나고 0.25초 뒤 폭죽이 실행된다.'],
+  ['숫자 릴', '.sl.go .sr', 'var(--t) 릴, 지연 var(--dl)', '자리마다 세로 목록이 이동한 뒤 목표 숫자에서 멈춘다. 시간과 지연은 motion.js가 자리별로 지정한다. 위 데모 참고.'],
+  ['숫자 영역', '.fact / rise', '.55s 정착', '.22s 뒤부터 영역마다 90ms씩 지연한다.'],
+  ['막대', '.col i / upbar', '.7s 정착', '아래에서 위로 높이가 늘어난다. 막대마다 45ms씩 지연한다.'],
+  ['이름 칩', '.roll b / pop', '.5s', '8px 아래, 0.9배 크기에서 시작해 나타난다.'],
+  ['진행 막대', '.seg', '너비 .3s ease', '슬라이드를 이동하면 채움 너비가 늘어난다. 포인터를 올리면 칸 높이가 커진다(.2s).'],
 ]);
-$('m-loop').innerHTML = mrows(['대상', '움직임', '주기', '설명'], [
-  ['장식 도형', '.deco / dspin + dzoom', '46s 회전<br>5.5s 확대', '자란 뒤 .9s부터 돈다. 두 번째 도형(.d2)은 30s 반대로, 4.2s.'],
-  ['배경 도형', '.bgz svg / bzspin + bzzoom + bzfloat', '18~52s 회전<br>3.4~7.2s 숨<br>4.4~8s 떠다님', '세 움직임을 겹친다. 주기는 <code>--t --z --f</code>로 도형마다 다르고, 시작을 1.7초씩 어긋나게 준다.'],
-  ['도형 모프', 'motion.js / GSRC.morphPath', '배경 2.6~4.4s<br>마지막 장 3~5.25s', '앞 절반은 머물고 뒤 절반에 다음 모양으로 튀며 바뀐다. 배경 도형, 마지막 장 도형이 모두 모프한다.'],
-  ['마지막 장 도형', '.fs path / spin', '22~48s', '여섯 개가 각자 돈다. 둘째와 여섯째는 반대로.'],
-  ['마지막 장 이모지', '.fe span / bob', '3.4s', '위아래 18px, -8도에서 9도 사이를 오간다. 이모지마다 0.37초씩 어긋난다.'],
-  ['사선 띠', '.marq div / marq', '22s linear', '글 두 벌을 이어 붙여 절반만큼 흘러가면 처음으로 돌아온다.'],
-  ['누르기 버튼', '.fin-tap / breathe', '1.8s', '마지막 장 Click 버튼이 1.06 배로 숨쉰다.'],
+$('m-loop').innerHTML = mrows(['대상', '선택자와 키프레임', '주기', '동작'], [
+  ['장식 도형', '.deco / dspin + dzoom', '46s 회전<br>5.5s 확대', '등장 후 .9s부터 회전한다. 두 번째 도형(.d2)은 30s 주기로 반대 방향으로 회전하고 확대 주기는 4.2s다.'],
+  ['배경 도형', '.bgz svg / bzspin + bzzoom + bzfloat', '18~52s 회전<br>3.4~7.2s 확대와 축소<br>4.4~8s 위치 이동', '세 애니메이션을 겹쳐 적용한다. 주기는 <code>--t --z --f</code> 변수로 도형마다 다르게 지정하고, 시작 시점을 1.7초씩 어긋나게 한다.'],
+  ['도형 모프', 'motion.js / GSRC.morphPath', '배경 2.6~4.4s<br>마지막 슬라이드 3~5.25s', '주기의 앞 절반은 현재 형태를 유지하고, 뒤 절반에 다음 형태로 전환한다. 배경 도형과 마지막 슬라이드 도형에 적용한다.'],
+  ['마지막 슬라이드 도형', '.fs path / spin', '22~48s', '여섯 개가 각각 회전한다. 두 번째와 여섯 번째는 반대 방향으로 회전한다.'],
+  ['마지막 슬라이드 이모지', '.fe span / bob', '3.4s', '위아래 18px, -8도에서 9도 사이를 반복한다. 이모지마다 0.37초씩 지연한다.'],
+  ['사선 띠', '.marq div / marq', '22s linear', '같은 문구 두 벌을 이어 붙이고, 전체 너비의 절반만큼 이동하면 처음 위치로 돌아간다.'],
+  ['Click 버튼', '.fin-tap / breathe', '1.8s', '마지막 슬라이드의 Click 버튼이 1배와 1.06배 사이로 확대와 축소를 반복한다.'],
 ]);
-$('m-boom').innerHTML = `<thead><tr><th>언제</th><th>지연</th></tr></thead><tbody>${[
-  ['1위 줄이 올라올 때(혼자 1위일 때만)', '.25s. 그 사이 다른 장으로 가면 안 터진다'],
-  ['큰 숫자 하나로 말하는 장에 들어설 때 : 등재 기록, 3시간의 벽, 송년회, 챌린지 거리, 챌린지 기부', '.35s'],
-  ['마지막 장에 들어설 때', '.45s'],
-  ['마지막 장을 누를 때', '바로, 이모지와 함께'],
+$('m-boom').innerHTML = `<thead><tr><th>실행 조건</th><th>지연</th></tr></thead><tbody>${[
+  ['1위 행이 나타날 때(단독 1위인 경우만)', '.25s. 그 전에 다른 슬라이드로 이동하면 실행하지 않는다'],
+  ['주요 수치 슬라이드에 진입할 때 : 등재 기록, 3시간의 벽, 송년회, 챌린지 거리, 챌린지 기부', '.35s'],
+  ['마지막 슬라이드에 진입할 때', '.45s'],
+  ['마지막 슬라이드를 클릭할 때', '즉시, 이모지와 함께'],
 ].map(([a, b]) => `<tr><td>${a}</td><td class="use">${b}</td></tr>`).join('')}</tbody>`;
-$('m-nav').innerHTML = mrows(['동작', '입력', '단위', '설명'], [
-  ['다음', '화면 오른쪽 75% 누르기<br>→ Space PageDown Enter<br>왼쪽으로 50px 넘게 밀기', '한 줄', '장 안의 줄을 하나씩 펼친다(.in). 다 펼치면 다음 장으로.'],
-  ['이전', '화면 왼쪽 25% 누르기<br>← PageUp Backspace<br>오른쪽으로 밀기', '한 줄', '펼친 줄을 하나씩 접는다. 다 접으면 앞 장을 다 펼친 채로.'],
-  ['건너뛰기', '진행 막대 칸 누르기', '한 장', '그 장으로 간다. 건너뛴 장은 다 펼친 채로 보여준다. 접힌 채로 가면 빈 카드만 뜬다.'],
-  ['처음과 끝', 'Home / End', '한 덱', '끝 장은 다 펼친 채로.'],
-  ['덱 바꾸기', '상단 탭', '한 덱', '무대와 진행 막대를 통째로 다시 짓는다. 주소 뒤 #cal, #ch로 바로 연다.'],
-  ['공유', '공유 버튼', '한 장', '지금 장을 PNG로 떠서 공유 시트로. 없으면 내려받는다. 캡처 라이브러리는 처음 누를 때 불러온다.'],
+$('m-nav').innerHTML = mrows(['동작', '입력', '단위', '결과'], [
+  ['다음', '화면 오른쪽 75% 클릭<br>→ Space PageDown Enter<br>왼쪽으로 50px 넘게 스와이프', '행', '슬라이드 안의 행을 하나씩 표시한다(.in). 모든 행이 표시되면 다음 슬라이드로 이동한다.'],
+  ['이전', '화면 왼쪽 25% 클릭<br>← PageUp Backspace<br>오른쪽으로 스와이프', '행', '표시된 행을 하나씩 숨긴다. 모두 숨기면 이전 슬라이드를 모든 행이 표시된 상태로 연다.'],
+  ['건너뛰기', '진행 막대 칸 클릭', '슬라이드', '해당 슬라이드로 이동하며 모든 행을 표시한 상태로 연다. 행을 숨긴 상태로 열면 빈 카드만 표시되기 때문이다.'],
+  ['처음과 끝', 'Home / End', '덱', '마지막 슬라이드는 모든 행을 표시한 상태로 연다.'],
+  ['덱 전환', '상단 탭', '덱', '슬라이드와 진행 막대를 다시 생성한다. 주소 끝에 #cal, #ch를 붙이면 해당 덱을 바로 연다.'],
+  ['공유', '공유 버튼', '슬라이드', '현재 슬라이드를 PNG로 생성해 공유 시트를 연다. 공유 시트를 지원하지 않으면 파일을 내려받는다. 캡처 라이브러리는 처음 클릭할 때 불러온다.'],
 ]);
 
 /* 모프 데모 : 도형 하나가 무른 도형 열둘을 차례로 돈다 */
@@ -677,7 +692,7 @@ let rw = innerWidth; addEventListener('resize', () => { if (innerWidth === rw) r
   frames.forEach(f => { if (f !== cover) { f.style.height = f.dataset.h + 'px'; fit(f); } }); });
 
 /* 목차 : 지금 읽는 곳을 표시한다 */
-const SECS = [['overview', '개요'], ['color', '색'], ['type', '글자'], ['shape', '모양과 그림자'], ['space', '간격과 크기'], ['alpha', '투명도'], ['motion', '움직임'], ['assets', '에셋'], ['components', '컴포넌트']];
+const SECS = [['overview', '개요'], ['color', '색상'], ['type', '타이포그래피'], ['shape', '형태와 그림자'], ['space', '간격과 크기'], ['alpha', '투명도'], ['motion', '인터랙션과 모션'], ['assets', '에셋'], ['components', '컴포넌트']];
 $('toc').innerHTML = SECS.map(([id, ko], i) => `<li><a href="#${id}"><i>${String(i).padStart(2, '0')}</i>${ko}</a></li>`).join('') +
   `<li class="sub">${COMPS.flatMap(g => g[1]).map(([n]) => `<a href="#c-${n}">${n}</a>`).join('')}</li>`;
 const watch = (targets, links, onMark) => { const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
