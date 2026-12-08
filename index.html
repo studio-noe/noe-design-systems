@@ -6,41 +6,54 @@
 <title>NOE Design Systems</title>
 <meta name="description" content="직접 제작한 웹페이지의 디자인 요소와 규칙을 정리한 아카이브.">
 <style>
-  :root{--bg:#f3f1ec;--panel:#fff;--ink:#17141b;--mute:#6b6570;--line:rgba(23,20,27,.1);--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  /* 목차 페이지. 썸네일이 주인공이고 나머지는 물러선다. 모서리 0, 그림자 0, 줄 사이는 선 하나 */
+  :root{--bg:#f4f4f4;--ink:#141414;--mute:#5f5f5f;--line:#d4d4d4;--thumb:#e6e6e6;
+    --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  @media (prefers-color-scheme:dark){:root{--bg:#121212;--ink:#ededed;--mute:#9d9d9d;--line:#2e2e2e;--thumb:#1c1c1c}}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
-  main{max-width:1040px;margin:0 auto;padding:72px 24px 96px}
-  header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:28px;margin-bottom:28px}
-  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--mute);margin:0 0 14px}
-  h1{font-size:clamp(40px,7vw,72px);line-height:1;letter-spacing:-.04em;margin:0 0 20px;font-weight:800}
-  .lede{margin:0;font-size:clamp(16px,1.8vw,19px);line-height:1.65;max-width:34em;color:#3a353e}
-  .count{margin:0;font-size:14px;color:var(--mute);text-align:right;line-height:1.5;white-space:nowrap}
-  .count b{display:block;font-family:system-ui,-apple-system,sans-serif;font-size:44px;line-height:1;color:var(--ink);font-weight:800;letter-spacing:-.03em}
-  ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-  li a{display:flex;flex-direction:column;gap:12px;height:100%;padding:0 22px 18px;border-radius:18px;background:var(--panel);color:inherit;text-decoration:none;border:1px solid var(--line);overflow:hidden;transition:border-color .15s,transform .15s}
-  .thumb{display:block;margin:0 -22px 6px;aspect-ratio:16/10;background:#e9e6df;border-bottom:1px solid var(--line);overflow:hidden}
-  .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .4s cubic-bezier(.2,.8,.3,1)}
-  li a:hover .thumb img{transform:scale(1.03)}
-  li a:hover{border-color:var(--ink);transform:translateY(-2px)}
-  li a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-  .sw{display:flex;gap:4px}
-  .sw i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-  h2{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:800}
-  .tag{margin:-8px 0 0;font-size:16px;line-height:1.5;font-weight:600}
-  .desc{margin:0;font-size:14px;line-height:1.65;color:var(--mute);flex:1}
-  .meta{display:flex;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--mute)}
-  .meta span:last-child{color:var(--ink)}
-  footer{margin-top:40px;font-size:13px;color:var(--mute);line-height:1.7}
-  footer a{color:inherit}
-  @media (max-width:640px){
-    main{padding:48px 20px 72px}
-    header{grid-template-columns:minmax(0,1fr)}
-    .count{text-align:left;display:flex;align-items:baseline;gap:8px}
-    .count b{font-size:32px}
-    ul{grid-template-columns:minmax(0,1fr)}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased}
+  main{max-width:1240px;margin:0 auto;padding:64px 40px 96px}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+  header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;padding-bottom:28px;border-bottom:2px solid var(--ink)}
+  .eyebrow{margin:0 0 18px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--mute)}
+  h1{margin:0 0 16px;font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.035em;font-weight:700}
+  .lede{margin:0;max-width:40em;font-size:16px;line-height:1.7;color:var(--mute)}
+  .count{margin:0;font-size:14px;color:var(--mute);white-space:nowrap}
+  .count b{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-right:2px;font-variant-numeric:tabular-nums}
+
+  ul{list-style:none;margin:0;padding:0}
+  li{border-bottom:1px solid var(--line)}
+  li a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto 1fr auto auto;column-gap:48px;
+    padding:40px 0;text-decoration:none}
+  .thumb{grid-row:1/-1;display:block;aspect-ratio:16/10;background:var(--thumb);outline:1px solid var(--line);outline-offset:-1px;overflow:hidden}
+  .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+  h2{margin:4px 0 6px;font-size:28px;line-height:1.15;letter-spacing:-.025em;font-weight:700}
+  h2::after{content:"\2192";display:inline-block;margin-left:.35em;font-weight:400;color:var(--mute);transition:transform .25s cubic-bezier(.16,1,.3,1),color .25s}
+  .tag{margin:0 0 18px;font-size:16px;line-height:1.5;font-weight:600}
+  .desc{margin:0;max-width:34em;font-size:15px;line-height:1.75;color:var(--mute)}
+  .sw{display:flex;margin:24px 0 0;align-self:end}
+  .sw i{width:20px;height:20px;outline:1px solid var(--line);outline-offset:-1px}
+  .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:12px;color:var(--mute)}
+  li a:hover .thumb img{transform:scale(1.025)}
+  li a:hover h2::after{transform:translateX(4px);color:var(--ink)}
+
+  footer{margin-top:28px;font-size:13px;line-height:1.7;color:var(--mute)}
+
+  @media (max-width:860px){
+    main{padding:40px 20px 72px}
+    header{grid-template-columns:minmax(0,1fr);gap:16px}
+    li a{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:28px 0}
+    .thumb{grid-row:auto;margin-bottom:18px}
+    h2{font-size:24px}
   }
-  @media (prefers-reduced-motion:reduce){li a,.thumb img{transition:none}li a:hover,li a:hover .thumb img{transform:none}}
+  @media (prefers-reduced-motion:reduce){.thumb img,h2::after{transition:none}li a:hover .thumb img,li a:hover h2::after{transform:none}}
 </style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
 <body>
 <main>
@@ -60,7 +73,6 @@
       <p class="tag">티켓 형식으로 구성한 연말 결산</p>
       <p class="desc">러닝 크루의 한 해를 기록한 인터랙티브 슬라이드. 일곱 가지 색상의 티켓을 페이지마다 적용하고, 숫자가 순차적으로 전환되는 애니메이션을 사용했다.</p>
       <div class="sw"><i style="background:#fff4e2"></i><i style="background:#ffc02e"></i><i style="background:#8f5cf7"></i><i style="background:#ff5257"></i><i style="background:#4a9bff"></i><i style="background:#2bd49b"></i><i style="background:#ff8ab4"></i></div>
-
       <div class="meta"><span>gsrc-recap / 2026</span><span>컴포넌트 17</span></div>
     </a></li>
     <li><a href="gsrc-race-dday/">
@@ -69,7 +81,6 @@
       <p class="tag">어두운 무대와 빛으로 표현한 대회 카운트다운</p>
       <p class="desc">다음 대회까지 남은 날짜를 표시하는 카운트다운 페이지. 대회가 가까워질수록 무대 조명의 밝기와 색감이 다섯 단계로 변화한다.</p>
       <div class="sw"><i style="background:#16161a"></i><i style="background:#ff6169"></i><i style="background:#f0983c"></i><i style="background:#25a98d"></i><i style="background:#8b83c9"></i><i style="background:#2f5bff"></i><i style="background:#8a3ffb"></i></div>
-
       <div class="meta"><span>gsrc-race-dday / 2027</span><span>컴포넌트 10</span></div>
     </a></li>
     <li><a href="gsrc-guestbook/">
@@ -78,7 +89,6 @@
       <p class="tag">게시판에 붙이는 디지털 포스트잇</p>
       <p class="desc">송년회 현장에서 사용하는 실시간 방명록. 모바일에서 메시지와 색상, 글꼴을 선택해 등록하면 행사장 스크린에 물결 테두리의 쪽지 형태로 표시된다.</p>
       <div class="sw"><i style="background:#FFD600"></i><i style="background:#0f0f02"></i><i style="background:#ffffff"></i><i style="background:#e9e8e0"></i><i style="background:#77776f"></i><i style="background:#d6382a"></i></div>
-
       <div class="meta"><span>gsrc-guestbook / 2026.12</span><span>컴포넌트 10</span></div>
     </a></li>
     <li><a href="ep-archive-crt/">
@@ -87,7 +97,6 @@
       <p class="tag">CRT 화면으로 재생하는 21km의 기록</p>
       <p class="desc">은평둘레길을 달리며 촬영한 249장의 사진을 탐색하는 인터랙티브 아카이브. 심박 데이터에 따라 화면의 글리치 강도가 달라지며, GPS 트랙과 고도 프로파일을 함께 보여준다.</p>
       <div class="sw"><i style="background:#000000"></i><i style="background:#0a0f0c"></i><i style="background:#ece9dd"></i><i style="background:#8d8378"></i><i style="background:#8F0000"></i><i style="background:#FF0000"></i><i style="background:#FF5252"></i></div>
-
       <div class="meta"><span>ep_mt_archive / archive</span><span>컴포넌트 8</span></div>
     </a></li>
     <li><a href="ep-archive-print/">
@@ -96,7 +105,6 @@
       <p class="tag">인쇄물의 그래픽을 웹으로 확장한 아카이브</p>
       <p class="desc">인쇄 기록집의 QR 코드로 연결되는 웹페이지. 대형 아웃라인 타이포그래피와 모노스페이스 텍스트, 1px 빨간 선을 주요 그래픽 요소로 사용했다. 인쇄물의 최종 디자인에 맞춰 웹페이지도 업데이트할 예정이다.</p>
       <div class="sw"><i style="background:#FF0000"></i><i style="background:#FFFFFF"></i><i style="background:#141414"></i><i style="background:#767676"></i><i style="background:#CD4E37"></i></div>
-
       <div class="meta"><span>ep_mt_archive / 메인</span><span>컴포넌트 8</span></div>
     </a></li>
     <li><a href="broadsheet/">
@@ -105,7 +113,6 @@
       <p class="tag">신문 조판을 바탕으로 한 데이터 레이아웃</p>
       <p class="desc">JTR 40J 코스 안내와 G-LAB 훈련표에 공통으로 적용한 디자인 시스템. 카드와 그림자, 둥근 모서리 없이 선과 흑백 대비를 중심으로 정보와 수치를 배치했다. 노란색은 강조가 필요한 부분에만 사용한다.</p>
       <div class="sw"><i style="background:#000000"></i><i style="background:#ffffff"></i><i style="background:#ffc800"></i><i style="background:#ffeaa8"></i><i style="background:#767676"></i><i style="background:#dcdcdc"></i></div>
-
       <div class="meta"><span>jtr-40j / g-lab</span><span>컴포넌트 19</span></div>
     </a></li>
     <li><a href="ccc/">
@@ -114,7 +121,6 @@
       <p class="tag">인쇄물 형식의 밋업 진행 안내</p>
       <p class="desc">참여자 안내와 진행자 큐시트를 겸하는 한 장짜리 페이지. 종이색 배경과 검정 텍스트를 기본으로, 빨간색 포인트와 직각 형태, 굵은 선을 사용해 정보를 구분했다.</p>
       <div class="sw"><i style="background:#E8E7E4"></i><i style="background:#131313"></i><i style="background:#E0231A"></i><i style="background:#8A8987"></i></div>
-
       <div class="meta"><span>ccc-03 / 2026.09</span><span>섹션 6 / 컴포넌트 18</span></div>
     </a></li>
   </ul>
