@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>NOE dashboard 디자인 시스템</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+/* 이 문서 페이지에만 쓰는 스타일. 색, 글꼴, 반경은 토큰에서 읽는다. 클래스는 bundle.css 와 겹치지 않게 ds- 로 시작한다 */
+html{scroll-padding-top:20px}
+body{background:var(--paper)}
+code{font-size:.92em;background:var(--tile);border-radius:6px;padding:1px 5px}
+.ds-side{position:fixed;left:16px;top:16px;bottom:16px;width:220px;background:var(--hero);color:var(--ink-on-hero);border-radius:var(--r-card);padding:18px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.ds-side .home{font-size:12px;font-weight:600;color:var(--muted-on-hero);text-decoration:none;padding:0 8px}
+.ds-side .home:hover{color:var(--ink-on-hero)}
+.ds-side .id{margin:0;padding:0 8px;font-size:17px;font-weight:600;letter-spacing:-.03em}
+.ds-side .id span{display:block;font-size:12px;font-weight:500;color:var(--muted-on-hero);margin-top:2px}
+.ds-toc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.ds-toc>li:not(.ds-tocsub)>a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:var(--r-tile);font-size:14px;font-weight:500;color:var(--muted-on-hero);text-decoration:none}
+.ds-toc>li:not(.ds-tocsub)>a i{font-style:normal;font-size:11px;font-variant-numeric:tabular-nums}
+.ds-toc>li:not(.ds-tocsub)>a:hover{color:var(--ink-on-hero)}
+.ds-toc>li:not(.ds-tocsub)>a.on{background:var(--lime);color:var(--on-color);font-weight:600}
+.ds-tocsub{padding:6px 0 0}
+.ds-tocsub a{display:block;padding:3px 10px 3px 34px;font-size:12.5px;color:var(--muted-on-hero);text-decoration:none}
+.ds-tocsub a:hover,.ds-tocsub a.on{color:var(--ink-on-hero)}
+.ds-main{margin-left:252px;padding:16px 20px 64px;max-width:1220px}
+.ds-card{background:var(--surface);border-radius:var(--r-card);padding:22px 22px 24px;margin-bottom:12px;scroll-margin-top:16px}
+.ds-card>h2{margin:0 0 4px;font-size:20px;font-weight:600;letter-spacing:-.03em;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.ds-card>h2 span{font-size:13px;font-weight:500;color:var(--muted)}
+.ds-lead{margin:4px 0 0;max-width:46em;color:var(--muted);font-size:14px;line-height:1.6}
+.ds-sub{margin:26px 0 8px;font-size:13px;font-weight:600;color:var(--muted)}
+.ds-spec{display:block;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ds-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.ds-hero h1{margin:0;font-size:34px;font-weight:600;letter-spacing:-.04em;line-height:1.15}
+.ds-hero .ds-lead{font-size:15px;color:var(--ink)}
+.ds-facts{display:flex;flex-wrap:wrap;gap:8px}
+.ds-fact{display:flex;gap:8px;align-items:baseline;padding:8px 14px;border-radius:var(--r-pill);font-size:12.5px;font-weight:600}
+.ds-fact b{font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ds-fact:nth-child(1){background:var(--fact-1);color:#fff}.ds-fact:nth-child(2){background:var(--fact-2)}.ds-fact:nth-child(3){background:var(--fact-3)}.ds-fact:nth-child(4){background:var(--lime)}
+.ds-two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px;margin-top:18px}
+.ds-two>div{min-width:0}
+pre{margin:0;background:var(--hero);color:var(--ink-on-hero);border-radius:var(--r-tile);padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.7}
+.ds-files{list-style:none;margin:0;padding:0}
+.ds-files li{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;background:var(--tile);border-radius:12px;margin-bottom:6px;font-size:13.5px}
+.ds-files a{font-weight:600;color:var(--ink)}
+.ds-files span{color:var(--muted);text-align:right}
+.ds-princ{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ds-princ li{background:var(--tile);border-radius:var(--r-tile);padding:14px 16px;font-size:13.5px;line-height:1.6}
+.ds-princ b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.ds-sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.ds-sw i{display:block;height:76px;border-radius:var(--r-tile);box-shadow:inset 0 0 0 1px var(--line)}
+.ds-sw b{display:block;margin-top:8px;font-size:14px;font-weight:600}
+.ds-hex{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ds-sw p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.ds-pair{display:grid;grid-template-columns:120px 190px 70px 110px minmax(0,1fr);gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.ds-chipx{padding:5px 10px;border-radius:var(--r-pill);font-weight:600;box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+.ds-ratio{font-weight:600;font-variant-numeric:tabular-nums}
+.ds-v{font-weight:600}.ds-v.no{color:var(--ink);text-decoration:underline;text-decoration-color:var(--range);text-decoration-thickness:2px;text-underline-offset:3px}
+.ds-ts{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ds-ts b{font-size:14px;font-weight:600}
+.ds-ts div p{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.ds-fam{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.ds-fam .big{font-size:48px;font-weight:600;letter-spacing:-.04em;line-height:1.1}
+.ds-rads{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.ds-rad i{display:block;height:64px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line)}
+.ds-rad b{display:block;margin-top:8px;font-size:14px;font-weight:600}
+.ds-rad p{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.ds-kv{margin:0;display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 14px;font-size:13.5px;line-height:1.55}
+.ds-kv dt{font-weight:600}
+.ds-kv dd{margin:0;color:var(--muted)}
+.ds-val{color:var(--ink);font-weight:600;margin-right:8px;font-variant-numeric:tabular-nums}
+.ds-demo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+.ds-bp{width:100%;border-collapse:collapse;font-size:13.5px}
+.ds-bp th,.ds-bp td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ds-bp th{font-weight:600;white-space:nowrap;width:120px}
+.ds-bp td{color:var(--muted)}
+.ds-issues{margin:10px 0 0;padding:0 0 0 20px;font-size:13.5px;line-height:1.65;max-width:62em}
+.ds-issues>li{padding:6px 0}
+.ds-issues ul{margin:4px 0 0;padding-left:18px;color:var(--muted)}
+.ds-comp{border-top:1px solid var(--line);padding:16px 0 22px;scroll-margin-top:16px}
+.ds-comp header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:flex-start;margin-bottom:12px}
+.ds-comp h4{margin:0;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.ds-comp header p{margin:3px 0 0;font-size:13.5px;color:var(--muted);max-width:46em}
+.ds-comp nav{display:flex;gap:6px}
+.ds-comp nav a{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:var(--r-pill);background:var(--tile);color:var(--ink);text-decoration:none;white-space:nowrap}
+.ds-comp nav a:hover{background:var(--ink);color:var(--surface)}
+.ds-canvas{border-radius:var(--r-tile);overflow:hidden;box-shadow:0 0 0 1px var(--line);background:var(--paper)}
+.ds-canvas iframe{display:block;width:100%;border:0}
+.ds-foot{margin:22px 4px 0;font-size:13px;color:var(--muted)}
+.ds-foot a{color:inherit}
+@media (max-width:1000px){
+  .ds-side{position:sticky;top:0;left:auto;bottom:auto;width:auto;border-radius:0;flex-direction:row;align-items:center;padding:8px 12px;z-index:5;gap:10px}
+  .ds-side .home,.ds-side .id span,.ds-tocsub{display:none}
+  .ds-side .id{font-size:15px;white-space:nowrap}
+  .ds-toc{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+  .ds-toc>li>a{white-space:nowrap;padding:6px 10px;font-size:13px}
+  .ds-toc>li:not(.ds-tocsub)>a i{display:none}
+  .ds-main{margin-left:0;padding:12px 12px 48px}
+  html{scroll-padding-top:64px}.ds-card,.ds-comp{scroll-margin-top:64px}
+}
+@media (max-width:720px){
+  .ds-hero,.ds-two{grid-template-columns:1fr}
+  .ds-princ{grid-template-columns:1fr}
+  .ds-pair{grid-template-columns:1fr auto}.ds-pair>b,.ds-pair>span:last-child{grid-column:1/-1}
+  .ds-ts{grid-template-columns:1fr}
+  .ds-kv{grid-template-columns:1fr}.ds-kv dd{margin-bottom:6px}
+  .ds-card{padding:16px 14px 18px;border-radius:18px}
+}
+</style>
+</head>
+<body data-tab="doc">
+<aside class="ds-side">
+  <a class="home" href="../">← 디자인 시스템 목록</a>
+  <p class="id">NOE dashboard<span>v1 / 1797492354-71ad</span></p>
+  <ul class="ds-toc" id="toc"><li><a href="#overview"><i>00</i>개요</a></li><li><a href="#color"><i>01</i>색</a></li><li><a href="#type"><i>02</i>글자</a></li><li><a href="#shape"><i>03</i>모양</a></li><li><a href="#layout"><i>04</i>배치와 간격</a></li><li><a href="#motion"><i>05</i>움직임과 상태</a></li><li><a href="#issues"><i>06</i>검증 사항</a></li><li><a href="#components"><i>07</i>컴포넌트</a></li><li class="ds-tocsub"><a href="#c-Page">Page</a><a href="#c-SideNav">SideNav</a><a href="#c-MonthStrip">MonthStrip</a><a href="#c-MonthHead">MonthHead</a><a href="#c-TodayCard">TodayCard</a><a href="#c-ItemList">ItemList</a><a href="#c-Chips">Chips</a><a href="#c-CategoryColors">CategoryColors</a><a href="#c-Calendar">Calendar</a><a href="#c-DayList">DayList</a><a href="#c-EventList">EventList</a><a href="#c-KilnTable">KilnTable</a><a href="#c-KilnNotes">KilnNotes</a><a href="#c-DailyChart">DailyChart</a><a href="#c-MonthStats">MonthStats</a><a href="#c-States">States</a><a href="#c-Footer">Footer</a></li></ul>
+</aside>
+<main class="ds-main">
+
+<section class="ds-card" id="overview">
+  <div class="ds-hero">
+    <div>
+      <p class="ds-spec" style="margin:0 0 8px">STUDIO NOE / DESIGN SYSTEMS</p>
+      <h1>NOE dashboard</h1>
+      <p class="ds-lead">월별 운영 대시보드의 디자인 시스템. 회색 배경 위에 흰 카드를 놓고, 검정 카드 하나와 라임색 상태 표시, 파스텔 분류 색 8개로 정보를 구분한다. 미리보기는 가상의 도자 공방을 예로 들어 점토 사용량, 작업과 수업 일정, 주문 메모, 마켓 모집 공고, 가마 예약표를 한 페이지에 보여 준다.</p>
+    </div>
+    <div class="ds-facts"><span class="ds-fact">색 <b>47</b></span><span class="ds-fact">글자 스타일 <b>25</b></span><span class="ds-fact">분류 <b>17</b></span><span class="ds-fact">컴포넌트 <b>17</b></span></div>
+  </div>
+  <div class="ds-two">
+    <div>
+      <p class="ds-sub" style="margin-top:0">사용 방법</p>
+<pre>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"&gt;
+&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;link rel="stylesheet" href="components/bundle.css"&gt;
+&lt;body data-tab="home"&gt;
+  &lt;div class="wrap"&gt; ... components/Page/preview.html 의 마크업 ... &lt;/div&gt;
+  &lt;script src="assets/sample-data.js"&gt;&lt;/script&gt;   &lt;!-- window.NOEDASH_DATA --&gt;
+  &lt;script src="dashboard.js"&gt;&lt;/script&gt;</pre>
+      <p class="ds-lead">선언 순서는 원본과 같다. 이름 일부는 내용이 드러나지 않게 바꿨다. 상태는 속성으로 표시한다. 선택된 칩과 메뉴는 <code>aria-pressed="true"</code>, 선택된 달은 <code>aria-current="true"</code>, 보이는 메뉴는 <code>body[data-tab]</code>.</p>
+    </div>
+    <div>
+      <p class="ds-sub" style="margin-top:0">파일</p>
+      <ul class="ds-files">
+        <li><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/README.md">README.md</a><span>원칙, 검증 사항, 토큰 표</span></li>
+        <li><a href="tokens.json">tokens.json</a><span>토큰 원본</span></li>
+        <li><a href="tokens.css">tokens.css</a><span>CSS 변수, 글자 스타일</span></li>
+        <li><a href="components/bundle.css">components/bundle.css</a><span>원본 CSS, 선언 순서 그대로</span></li>
+        <li><a href="dashboard.js">dashboard.js</a><span>화면을 그리는 스크립트</span></li>
+        <li><a href="assets/sample-data.js">assets/sample-data.js</a><span>견본 데이터</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="ds-sub">원칙</p>
+  <ul class="ds-princ">
+    <li><b>면 세 단계</b>배경 paper, 카드 surface, 카드 안 2단 면 tile. 카드 사이 간격은 12px.</li>
+    <li><b>검정 카드 하나</b>hero 면은 오늘 카드, 선택된 달, 데스크톱 메뉴에만 쓴다.</li>
+    <li><b>상태는 lime 면</b>오늘, 선택된 메뉴, 개수, 신청 상태. lime 은 글자나 선으로 쓰지 않는다.</li>
+    <li><b>분류 색 8개</b>분류 16개가 두 개씩 나눠 쓴다. 분류 색 위 글자는 모두 #141414.</li>
+    <li><b>계열 색 두 가지</b>series-a, series-b. 미리보기에서는 물레 점토와 핸드빌딩 점토. 월별 띠, 차트, 범례가 같은 색을 쓴다.</li>
+    <li><b>메뉴 하나에 영역 하나</b>메뉴는 화면 아래 가운데 흰 알약. 721px 이상 폭 384px, 720px 이하 전체 폭.</li>
+  </ul>
+  <p class="ds-lead" style="margin-top:14px">미리보기 내용은 가상의 도자 공방 운영 기록이다. 분류, 작업 종류, 가마, 출처, 메뉴 이름과 화면 문구가 모두 원본과 다르다.</p>
+</section>
+
+<section class="ds-card" id="color">
+  <h2>색 <span>01 / 47 토큰</span></h2>
+  <p class="ds-lead">원본 :root 는 세 번 선언된다. 기본 층을 스킨 2 가 덮어쓰고 마지막에 계열 색 두 개가 더해진다. 화면에 적용되는 최종 값만 토큰으로 두었다.</p>
+  <p class="ds-sub">기본 색</p>
+  <div class="ds-sws"><div class="ds-sw"><i style="background:var(--paper)"></i><b>paper</b><span class="ds-hex">#F2F2F2</span><p>페이지 배경. 기본 층 값 #F4F4F1 은 스킨 2 가 덮어쓴다.</p></div><div class="ds-sw"><i style="background:var(--surface)"></i><b>surface</b><span class="ds-hex">#FFFFFF</span><p>카드 배경. 월별 띠, 날짜별 기록, 주문 메모 카드, 작업량 카드, 달력 칸.</p></div><div class="ds-sw"><i style="background:var(--tile)"></i><b>tile</b><span class="ds-hex">#F7F7F7</span><p>카드 안의 2단 면. 칩, 요일 머리, 모집 공고 줄, 예약표 줄, 가마 안내, 입력 칸, 빈 달력 칸.</p></div><div class="ds-sw"><i style="background:var(--ink)"></i><b>ink</b><span class="ds-hex">#141414</span><p>본문 글자, 선택된 칩, 버튼 면.</p></div><div class="ds-sw"><i style="background:var(--muted)"></i><b>muted</b><span class="ds-hex">#5E5E5E</span><p>보조 글자. 시각, 단위, 요일, 출처, 빈 상태 문구. surface 위 6.48:1, tile 위 6.05:1, paper 위 5.79:1.</p></div><div class="ds-sw"><i style="background:var(--line)"></i><b>line</b><span class="ds-hex">#E9E9E9</span><p>구분선, 달력 칸 사이 1px 간격, 칩 외곽선(inset box-shadow).</p></div><div class="ds-sw"><i style="background:var(--lime)"></i><b>lime</b><span class="ds-hex">#DDF36B</span><p>상태 표시. 오늘 날짜, 선택된 칩, 주문 메모 개수, 새 공고 테두리(.erow.new), 오늘 카드의 오늘 시각과 D-n 글자, 가마 사용 안내의 &#x27;바로 사용&#x27; 배지. 흰 면 위에서는 1.23:1 이라 면 색으로만 쓴다. 검정 오늘 카드 위 글자로는 15.01:1.</p></div><div class="ds-sw"><i style="background:var(--lav)"></i><b>lav</b><span class="ds-hex">#D9D3F5</span><p>예약표 줄의 표시 배지. 스킨 2 의 둘째 수치 칸에도 정의되어 있지만 마지막 규칙이 #DCDCDC 로 덮어쓴다.</p></div><div class="ds-sw"><i style="background:var(--hero)"></i><b>hero</b><span class="ds-hex">#141414</span><p>검정 카드. 오늘 카드, 선택된 달, 하단 메뉴의 선택 항목.</p></div><div class="ds-sw"><i style="background:var(--series-a)"></i><b>series-a</b><span class="ds-hex">#8A5A3B</span><p>첫째 계열 막대. 월별 띠, 작업량 차트, 범례. surface 위 5.82:1.</p></div><div class="ds-sw"><i style="background:var(--series-b)"></i><b>series-b</b><span class="ds-hex">#3F8F5B</span><p>둘째 계열 막대. 월별 띠, 작업량 차트, 범례. surface 위 3.97:1.</p></div><div class="ds-sw"><i style="background:var(--range)"></i><b>range</b><span class="ds-hex">#E86AA6</span><p>달력 칸 아래 3px 기간 표시선. 기록은 불투명, 예측은 투명도 0.35. surface 위 2.98:1 로 그래픽 기준(3:1)에 조금 못 미친다.</p></div><div class="ds-sw"><i style="background:var(--accent)"></i><b>accent</b><span class="ds-hex">#6A54D6</span><p>작업량 차트에서 오늘 날짜를 표시하는 점 하나에만 화면에 나온다. 다른 참조는 이후 규칙이 덮어쓴다.</p></div></div>
+  <p class="ds-sub">검정 면 위의 색 / 원본은 규칙에 값을 직접 쓴다</p>
+  <div class="ds-sws"><div class="ds-sw"><i style="background:var(--ink-on-hero)"></i><b>ink-on-hero</b><span class="ds-hex">#F2F2EE</span><p>검정 면 위 글자. 원본은 규칙에 값을 직접 쓴다.</p></div><div class="ds-sw"><i style="background:var(--muted-on-hero)"></i><b>muted-on-hero</b><span class="ds-hex">#B4B8B3</span><p>검정 면 위 보조 글자.</p></div><div class="ds-sw"><i style="background:var(--line-on-hero)"></i><b>line-on-hero</b><span class="ds-hex">#3A3A3A</span><p>오늘 카드 안의 구분선.</p></div><div class="ds-sw"><i style="background:var(--series-a-on-hero)"></i><b>series-a-on-hero</b><span class="ds-hex">#D2A682</span><p>선택된 달(검정 칸) 안의 첫째 계열 막대. 원본은 규칙에 값을 직접 쓴다.</p></div><div class="ds-sw"><i style="background:var(--series-b-on-hero)"></i><b>series-b-on-hero</b><span class="ds-hex">#7FD19A</span><p>선택된 달(검정 칸) 안의 둘째 계열 막대. 원본은 규칙에 값을 직접 쓴다.</p></div></div>
+  <p class="ds-sub">분류 색</p>
+  <div class="ds-sws"><div class="ds-sw"><i style="background:var(--cat-grey)"></i><b>cat-grey</b><span class="ds-hex">#EBEBEB</span><p>분류 색. 주문 / 장비.</p></div><div class="ds-sw"><i style="background:var(--cat-green)"></i><b>cat-green</b><span class="ds-hex">#CFE6DA</span><p>분류 색. 작업 / 휴무.</p></div><div class="ds-sw"><i style="background:var(--cat-pink)"></i><b>cat-pink</b><span class="ds-hex">#F6CFE3</span><p>분류 색. 수업 / 재료.</p></div><div class="ds-sw"><i style="background:var(--cat-yellow)"></i><b>cat-yellow</b><span class="ds-hex">#F5E3A1</span><p>분류 색. 가마 / 공부.</p></div><div class="ds-sw"><i style="background:var(--cat-blue)"></i><b>cat-blue</b><span class="ds-hex">#CFE0F2</span><p>분류 색. 회의 / 출장.</p></div><div class="ds-sw"><i style="background:var(--cat-violet)"></i><b>cat-violet</b><span class="ds-hex">#D9D3F5</span><p>분류 색. 납품 / 견학.</p></div><div class="ds-sw"><i style="background:var(--cat-peach)"></i><b>cat-peach</b><span class="ds-hex">#F9D9C2</span><p>분류 색. 전시 / 마켓.</p></div><div class="ds-sw"><i style="background:var(--cat-lime)"></i><b>cat-lime</b><span class="ds-hex">#E6F3A8</span><p>분류 색. 촬영 / 메모.</p></div></div>
+  <p class="ds-sub">그 밖의 토큰</p>
+  <dl class="ds-kv"><dt>accent-t</dt><dd><span class="ds-val">#5A44C4</span>정의만 남아 있다. 참조하는 규칙은 모두 이후 규칙이 덮어쓰거나 마크업에 없다.</dd><dt>accent-ink</dt><dd><span class="ds-val">#FFFFFF</span>정의만 남아 있다. 참조하는 규칙이 없다.</dd><dt>point</dt><dd><span class="ds-val">#DDF36B</span>기본 층의 오늘 표시 색 이름. 스킨 2 에서 lime 과 같은 값이다.</dd><dt>point-ink</dt><dd><span class="ds-val">#141414</span>point 면 위 글자.</dd><dt>on-color</dt><dd><span class="ds-val">#141414</span>lime, lav 면 위 글자.</dd><dt>fact-1</dt><dd><span class="ds-val">#141414</span>수치 3칸 중 첫째 칸(점토) 배경. 글자 #FFFFFF.</dd><dt>fact-2</dt><dd><span class="ds-val">#DCDCDC</span>수치 3칸 중 둘째 칸(작업일) 배경.</dd><dt>fact-3</dt><dd><span class="ds-val">#F6CFE3</span>수치 3칸 중 셋째 칸(수업) 배경. 분류 색 cat-pink 와 같은 값.</dd><dt>week-rule</dt><dd><span class="ds-val">#8E8E8E</span>날짜별 기록에서 주가 바뀌는 자리의 구분선.</dd><dt>dot</dt><dd><span class="ds-val">#C9C9C9</span>주문 메모 줄 앞의 점, 분류가 없는 달력 점.</dd></dl>
+  <p class="ds-sub">대비 / 글자 기준 4.5:1 / 그래픽 기준 3:1</p>
+  <div><div class="ds-pair"><span class="ds-chipx" style="background:#FFFFFF;color:#141414">가나다 Aa 12</span><b>ink / surface</b><span class="ds-ratio">18.42:1</span><span class="ds-v">통과</span><span>어디든</span></div><div class="ds-pair"><span class="ds-chipx" style="background:#F2F2F2;color:#141414">가나다 Aa 12</span><b>ink / paper</b><span class="ds-ratio">16.46:1</span><span class="ds-v">통과</span><span>어디든</span></div><div class="ds-pair"><span class="ds-chipx" style="background:#FFFFFF;color:#5E5E5E">가나다 Aa 12</span><b>muted / surface</b><span class="ds-ratio">6.48:1</span><span class="ds-v">통과</span><span>보조 글자</span></div><div class="ds-pair"><span class="ds-chipx" style="background:#F7F7F7;color:#5E5E5E">가나다 Aa 12</span><b>muted / tile</b><span class="ds-ratio">6.05:1</span><span class="ds-v">통과</span><span>줄 안 보조 글자</span></div><div class="ds-pair"><span class="ds-chipx" style="background:#F2F2F2;color:#5E5E5E">가나다 Aa 12</span><b>muted / paper</b><span class="ds-ratio">5.79:1</span><span class="ds-v">통과</span><span>카드 밖 안내</span></div><div class="ds-pair"><span class="ds-chipx" style="background:#141414;color:#F2F2EE">가나다 Aa 12</span><b>ink-on-hero / hero</b><span class="ds-ratio">16.41:1</span><span class="ds-v">통과</span><span>검정 카드 글자</span></div><div class="ds-pair"><span class="ds-chipx" style="background:#141414;color:#B4B8B3">가나다 Aa 12</span><b>muted-on-hero / hero</b><span class="ds-ratio">9.17:1</span><span class="ds-v">통과</span><span>검정 카드 보조 글자</span></div><div class="ds-pair"><span class="ds-chipx" style="background:#DDF36B;color:#141414">가나다 Aa 12</span><b>ink / lime</b><span class="ds-ratio">15.01:1</span><span class="ds-v">통과</span><span>상태 면 위 글자</span></div><div class="ds-pair"><span class="ds-chipx" style="background:#F6CFE3;color:#141414">가나다 Aa 12</span><b>ink / cat-pink</b><span class="ds-ratio">13.12:1</span><span class="ds-v">통과</span><span>분류 색 중 가장 낮은 값</span></div><div class="ds-pair"><span class="ds-chipx" style="background:#F6CFE3;color:#3A3A3A">가나다 Aa 12</span><b>#3A3A3A / cat-pink</b><span class="ds-ratio">8.10:1</span><span class="ds-v">통과</span><span>날짜별 기록 라벨</span></div><div class="ds-pair"><span class="ds-chipx" style="background:#FFFFFF;color:#3F8F5B">가나다 Aa 12</span><b>series-b / surface</b><span class="ds-ratio">3.97:1</span><span class="ds-v">통과</span><span>막대. 그래픽 기준 3:1</span></div><div class="ds-pair"><span class="ds-chipx" style="background:#FFFFFF;color:#E86AA6">가나다 Aa 12</span><b>range / surface</b><span class="ds-ratio">2.98:1</span><span class="ds-v no">그래픽 미달</span><span>기간 표시선. 그래픽 기준 3:1</span></div><div class="ds-pair"><span class="ds-chipx" style="background:#FFFFFF;color:#DDF36B">가나다 Aa 12</span><b>lime / surface</b><span class="ds-ratio">1.23:1</span><span class="ds-v no">글자 사용 안 함</span><span>면 색으로만 쓴다</span></div></div>
+</section>
+
+<section class="ds-card" id="type">
+  <h2>글자 <span>02 / 25 스타일 / 1440x900 에서 잰 값</span></h2>
+  <div class="ds-fam"><span class="big">가나다 Aa 0123</span><div><b>Pretendard Variable</b><span class="ds-spec">font-body, font-num / 400 500 600 700</span></div></div>
+  <p class="ds-lead">한 서체만 쓴다. 숫자는 표 숫자(tabular-nums)에 자간 -0.02em. 모든 글자에 자간 -0.01em 이 이어진다. 기본 층의 Barlow Condensed 는 불러오지 않고 스킨 2 가 덮어쓴다.</p>
+  <p class="ds-sub">Heading / font-body</p><div class="ds-ts"><div><b>month</b><span class="ds-spec">22px / 600 / 1.2 / -0.03em</span><p>.month 달 제목. 860px 이하 20px.</p></div><p class="t-month" style="margin:0">2026년 12월</p></div><div class="ds-ts"><div><b>section</b><span class="ds-spec">20px / 600 / 1.5 / -0.03em</span><p>.sec-h h2 영역 제목. 마켓 모집, 가마 예약표, 작업량 메뉴.</p></div><p class="t-section" style="margin:0">마켓 모집</p></div><div class="ds-ts"><div><b>section-today</b><span class="ds-spec">17px / 600 / 1.5 / -0.03em</span><p>section.today .sec-h h2 오늘 카드 제목.</p></div><p class="t-section-today" style="margin:0">오늘</p></div><p class="ds-sub">Numerals / font-num</p><div class="ds-ts"><div><b>day-number</b><span class="ds-spec">26px / 700 / 1 / -0.02em</span><p>.day .d b 날짜별 기록의 날짜. 720px 이하 19px.</p></div><p class="t-day-number" style="margin:0">13</p></div><div class="ds-ts"><div><b>value</b><span class="ds-spec">19px / 600 / 1.5 / -0.02em</span><p>.row b 작업량 수치, .tbrow time 가마 예약표 시각. 420px 이하 가마 예약표 시각 17px.</p></div><p class="t-value" style="margin:0">36.0</p></div><div class="ds-ts"><div><b>month-cell</b><span class="ds-spec">19px / 600 / 1 / -0.02em</span><p>.cell .mm 월별 띠의 달. 뒤의 &#x27;월&#x27;은 12px.</p></div><p class="t-month-cell" style="margin:0">12월</p></div><div class="ds-ts"><div><b>fact</b><span class="ds-spec">17px / 600 / 1 / -0.02em</span><p>.fact b 수치 3칸. 단위(small)는 11.5px 500. 860px 이하 15px.</p></div><p class="t-fact" style="margin:0">50.2kg</p></div><div class="ds-ts"><div><b>cal-date</b><span class="ds-spec">17px / 600 / 1 / -0.02em</span><p>.cc .n 달력 날짜. 오늘은 15px 에 lime 알약. 720px 이하 13px.</p></div><p class="t-cal-date" style="margin:0">10</p></div><div class="ds-ts"><div><b>event-date</b><span class="ds-spec">15px / 600 / 1.5 / -0.02em</span><p>.erow .dd 모집 공고 다음 날짜.</p></div><p class="t-event-date" style="margin:0">12.19</p></div><div class="ds-ts"><div><b>best-value</b><span class="ds-spec">16px / 600 / 1.5 / -0.02em</span><p>.best .km 점토 사용 상위 기록 값.</p></div><p class="t-best-value" style="margin:0">14.18 kg</p></div><div class="ds-ts"><div><b>pill-value</b><span class="ds-spec">14px / 600 / 1.2 / -0.02em</span><p>.pill b 달력 칸의 기록 합계.</p></div><p class="t-pill-value" style="margin:0">6.6kg / 57&#x27;</p></div><p class="ds-sub">Body / font-body</p><div class="ds-ts"><div><b>body</b><span class="ds-spec">15px / 400 / 1.5 / -0.01em</span><p>body 기본. 자간 -0.01em 이 모든 글자에 이어진다.</p></div><p class="t-body" style="margin:0">수강생 개인 정보는 제외했습니다.</p></div><div class="ds-ts"><div><b>item-title</b><span class="ds-spec">15px / 600 / 1.4 / -0.01em</span><p>.day .item .t 날짜별 기록 제목. 예정 날짜는 500. 720px 이하 14.5px.</p></div><p class="t-item-title" style="margin:0">주문 접시 마무리 / 물레 9.40kg / 68&#x27;</p></div><div class="ds-ts"><div><b>title</b><span class="ds-spec">15px / 600 / 1.5 / -0.01em</span><p>.tbrow b 가마 예약 작업 이름. 모집 공고 제목(.erow b)은 14px 1.4.</p></div><p class="t-title" style="margin:0">라쿠 다완</p></div><div class="ds-ts"><div><b>row-title</b><span class="ds-spec">14px / 600 / 1.35 / -0.01em</span><p>.trow b, .urow b 오늘 카드와 주문 메모 줄. 오늘 카드 제목은 두 줄을 넘으면 가운데를 줄인다(.tt).</p></div><p class="t-row-title" style="margin:0">겨울 컬렉션 촬영</p></div><div class="ds-ts"><div><b>label</b><span class="ds-spec">14px / 400 / 1.5 / -0.01em</span><p>.row span 작업량 수치 이름, .best .nm 기록 이름.</p></div><p class="t-label" style="margin:0">물레 점토</p></div><div class="ds-ts"><div><b>note</b><span class="ds-spec">13px / 400 / 1.5 / -0.01em</span><p>.foot, .callegend, .legend(500), .tbbar label(600).</p></div><p class="t-note" style="margin:0">저장본: 2026-12-10 기준.</p></div><div class="ds-ts"><div><b>plink</b><span class="ds-spec">11.5px / 600 / 1.5 / -0.01em</span><p>.elink 모집 공고 링크 버튼. 반경 99px, 안쪽 여백 3px 10px.</p></div><p class="t-plink" style="margin:0">공예 마켓 협회 목록 ↗</p></div><div class="ds-ts"><div><b>meta</b><span class="ds-spec">12.5px / 500 / 1.5 / -0.01em</span><p>.tbrow small, #tdDate. 모집 공고 줄의 .erow small 은 12px. .fnote 는 400.</p></div><p class="t-meta" style="margin:0">큰 전기가마 / 4단 / 600분, 04:35 종료 / 1250℃</p></div><div class="ds-ts"><div><b>chip</b><span class="ds-spec">12.5px / 500 / 1.35 / -0.01em</span><p>.chip 분류 칩. 선택된 칩은 600.</p></div><p class="t-chip" style="margin:0">전체</p></div><div class="ds-ts"><div><b>cal-item</b><span class="ds-spec">12.5px / 600 / 1.3 / -0.01em</span><p>.ci 달력 칸 안의 일정. 시각(time)은 500 muted. 예정 날짜는 500 muted.</p></div><p class="t-cal-item" style="margin:0">연말 정산 회의</p></div><div class="ds-ts"><div><b>small</b><span class="ds-spec">11.5px / 500 / 1.5 / -0.01em</span><p>.trow small, .urow small 줄 아래 설명.</p></div><p class="t-small" style="margin:0">2027 상반기</p></div><div class="ds-ts"><div><b>badge</b><span class="ds-spec">11.5px / 600 / 1.35 / -0.01em</span><p>.erow .st 상태(흰 면, line 외곽선), .tbrow .fl 표시, .kw 구분 낱말(11px, 종류별 색).</p></div><p class="t-badge" style="margin:0">신청가능</p></div><div class="ds-ts"><div><b>tag</b><span class="ds-spec">11px / 600 / 1.35 / -0.01em</span><p>.tg 달력 분류 라벨. 날짜별 기록의 .day .tag 는 10.5px 500 #3A3A3A.</p></div><p class="t-tag" style="margin:0">작업</p></div><div class="ds-ts"><div><b>nav</b><span class="ds-spec">11.5px / 500 / 1.5 / 0</span><p>.bnav button 721px 이상 하단 가운데 메뉴. 선택 600. 720px 이하 10.5px.</p></div><p class="t-nav" style="margin:0">가마 예약</p></div>
+</section>
+
+<section class="ds-card" id="shape">
+  <h2>모양 <span>03 / 반경 8 / 그림자 2</span></h2>
+  <p class="ds-lead">원본 변수는 --r-card 와 --r-tile 둘이다. 나머지 반경은 규칙에 값을 직접 쓴다. 그 값도 같이 적었다.</p>
+  <p class="ds-sub">반경</p>
+  <div class="ds-rads"><div class="ds-rad"><i style="border-radius:22px"></i><b>r-card</b><span class="ds-spec">22px</span><p>흰 카드. 월별 띠, 날짜별 기록, 작업량 카드, 주문 메모 등록 상자. 420px 이하에서는 18px.</p></div><div class="ds-rad"><i style="border-radius:14px"></i><b>r-tile</b><span class="ds-spec">14px</span><p>카드 안 2단 면. 월별 띠의 달 칸, 모집 공고 줄, 예약표 줄, 가마 안내.</p></div><div class="ds-rad"><i style="border-radius:18px"></i><b>r-today</b><span class="ds-spec">18px</span><p>오늘 카드와 주문 메모 카드. 원본 값 직접 지정.</p></div><div class="ds-rad"><i style="border-radius:16px"></i><b>r-cal</b><span class="ds-spec">16px</span><p>달력 바깥 모서리. 720px 이하에서는 14px. 원본 값 직접 지정.</p></div><div class="ds-rad"><i style="border-radius:12px"></i><b>r-field</b><span class="ds-spec">12px</span><p>입력 칸, 예약표 날짜 칩. 원본 값 직접 지정.</p></div><div class="ds-rad"><i style="border-radius:5px"></i><b>r-check</b><span class="ds-spec">5px</span><p>주문 메모 체크 칸. 원본 값 직접 지정.</p></div><div class="ds-rad"><i style="border-radius:3px"></i><b>r-bar</b><span class="ds-spec">3px</span><p>막대 위쪽 두 모서리, 범례 막대. 원본 값 직접 지정.</p></div><div class="ds-rad"><i style="border-radius:99px"></i><b>r-pill</b><span class="ds-spec">99px</span><p>칩, 배지, 버튼, 수치 3칸, 폰 하단 메뉴. 원본 값 직접 지정.</p></div></div>
+  <p class="ds-sub">그림자와 외곽선</p>
+  <dl class="ds-kv"><dt>shadow-bnav</dt><dd><span class="ds-val">0 6px 20px rgba(0,0,0,.12),0 0 0 1px var(--line)</span>721px 이상 하단 가운데 메뉴.</dd><dt>shadow-bnav-phone</dt><dd><span class="ds-val">0 4px 16px rgba(0,0,0,.10),0 0 0 1px var(--line)</span>720px 이하 하단 메뉴.</dd><dt>ring-line</dt><dd><span class="ds-val">inset 0 0 0 1px var(--line)</span>하위 칩(.chip.sm), 모집 공고 구분 낱말(.kw), 가마 칩(.chip.aside)의 외곽선.</dd><dt>ring-cal</dt><dd><span class="ds-val">0 0 0 1px var(--line)</span>달력 바깥 외곽선.</dd><dt>ring-new</dt><dd><span class="ds-val">inset 0 0 0 2px var(--lime)</span>새 공고 줄(.erow.new).</dd><dt>ring-sel</dt><dd><span class="ds-val">inset 0 0 0 1.5px #141414</span>가마 칩에서 고른 가마의 안내 덩어리(.nrow.sel).</dd></dl>
+  <p class="ds-sub">투명도</p>
+  <dl class="ds-kv"><dt>alpha-plan-tag</dt><dd><span class="ds-val">0.75</span>예정 날짜의 분류 라벨(.cc.plan .tg, .day.plan .tag). 720px 이하 달력 점은 0.6.</dd><dt>alpha-range-plan</dt><dd><span class="ds-val">0.35</span>예측 기간 표시선(.cc.pdp::after).</dd><dt>alpha-done</dt><dd><span class="ds-val">0.6</span>오늘 카드에서 이미 한 일(.trow.dn b).</dd><dt>alpha-disabled</dt><dd><span class="ds-val">0.3</span>달 넘기기 버튼의 끝 달(.nav button:disabled).</dd></dl>
+</section>
+
+<section class="ds-card" id="layout">
+  <h2>배치와 간격 <span>04 / 분기점 6</span></h2>
+  <p class="ds-lead">배치 치수만 토큰으로 뽑았다. 컴포넌트 안쪽 여백은 bundle.css 에 원본 px 값 그대로 있다. 분기점은 1000 / 860 / 720 / 560 / 420 / 300px 이다.</p>
+  <p class="ds-sub">치수</p>
+  <dl class="ds-kv"><dt>wrap-max</dt><dd><span class="ds-val">1240px</span>본문 최대 폭(721px 이상). 그 아래에서는 1200px.</dd><dt>wrap-pad-bottom</dt><dd><span class="ds-val">104px</span>721px 이상 본문 아래 여백. 하단 가운데 메뉴가 내용을 가리지 않게 둔다. 720px 이하는 84px.</dd><dt>col-today</dt><dd><span class="ds-val">332px</span>1000px 이상 홈에서 오른쪽 오늘 열의 폭.</dd><dt>gap-card</dt><dd><span class="ds-val">12px</span>카드와 카드 사이. 열 사이, 날짜별 기록과 작업량 카드 사이.</dd><dt>cal-cell-h</dt><dd><span class="ds-val">116px</span>달력 칸 최소 높이. 720px 이하에서는 46px.</dd><dt>bnav-btn</dt><dd><span class="ds-val">92px</span>721px 이상 하단 메뉴 버튼 폭. 메뉴 전체 폭 384px.</dd><dt>bnav-bottom</dt><dd><span class="ds-val">20px</span>721px 이상 하단 메뉴와 화면 아래 사이. 720px 이하 8px + safe-area.</dd></dl>
+  <p class="ds-sub">분기점</p>
+  <table class="ds-bp"><tbody>
+    <tr><th>1000px 이상</th><td>홈 2열. 왼쪽 기록 열, 오른쪽 332px 오늘 열</td></tr>
+    <tr><th>999px 이하</th><td>홈 1열. 오늘, 범례, 월별 띠, 달 제목, 기록 순서</td></tr>
+    <tr><th>860px 이하</th><td>작업량 카드 1열, 수치 칸 15px, 달 제목 20px</td></tr>
+    <tr><th>720px 이하</th><td>하단 알약 메뉴. 달력은 날짜와 색 점만 보여 주고 내용은 날짜별 기록 목록에 적는다</td></tr>
+    <tr><th>560px 이하</th><td>모집 공고 줄 2열(날짜와 상태 / 내용)</td></tr>
+    <tr><th>420px 이하</th><td>본문 여백 10px, 카드 반경 18px</td></tr>
+    <tr><th>300px 이하</th><td>수치 칸 한 열, 메뉴 글자 10px</td></tr>
+  </tbody></table>
+</section>
+
+<section class="ds-card" id="motion">
+  <h2>움직임과 상태 <span>05</span></h2>
+  <p class="ds-lead">아래 요소는 bundle.css 를 그대로 쓴다. 포인터를 올리거나 Tab 키로 이동해 상태를 확인할 수 있다.</p>
+  <dl class="ds-kv" style="margin-top:14px">
+    <dt>칩 : 선택</dt><dd><div class="ds-demo"><button class="chip" aria-pressed="true">전체</button><button class="chip cat-chip" data-c="작업" aria-pressed="false">작업</button><button class="chip cat-chip" data-c="수업" aria-pressed="false">수업</button><button class="chip sm" aria-pressed="false">물레</button></div>선택된 칩은 분류와 관계없이 ink 면에 흰 글자. 올리면 배경이 line 으로 바뀐다(0.15s).</dd>
+    <dt>상태 배지</dt><dd><div class="ds-demo"><span class="cnt">2</span><span class="tg" data-c="촬영">촬영</span><span class="erow" style="display:inline-block;padding:0;background:none;margin:0"><span class="st">신청가능</span></span></div>개수와 신청 상태는 lime 알약, 분류 라벨은 분류 색 알약.</dd>
+    <dt>달력 칸 클릭</dt><dd>일정이 있는 칸을 누르면 날짜별 기록의 그 날짜로 스크롤하고, 도착한 줄 배경이 lime 에서 투명으로 1.4초 동안 바뀐다(@keyframes dayhit, ease-out).</dd>
+    <dt>하단 메뉴 숨김</dt><dd>720px 이하에서 아래로 48px 넘게 스크롤하면 메뉴가 translateY(160%), opacity 0 으로 0.22s 동안 이동한다. 위로 24px 넘게 스크롤하면 다시 나타난다. 721px 이상에서는 숨기지 않는다.</dd>
+    <dt>새 공고 표시</dt><dd><div class="ds-demo"><span class="nbadge" style="position:static">N</span><span class="erow new" style="display:inline-block;padding:6px 12px;margin:0">새 공고 줄</span></div>처음 확인한 날이 2일 안인 공고는 맨 위로 올리고 2px lime 안쪽 테두리와 빨간 N 배지를 붙인다. 하단 메뉴 버튼에도 N 배지를 붙인다.</dd>
+    <dt>긴 제목 줄임</dt><dd>제목이 두 줄을 넘으면 앞부분과 마지막 낱말을 남기고 가운데를 … 로 줄인다. 누르거나 0.45초 길게 누르면 펼치고, 다시 누르면 접는다.</dd>
+    <dt>달 넘기기</dt><dd>달 띠의 칸, 달 제목 옆 화살표 버튼, 키보드 왼쪽과 오른쪽 화살표. 주소에 #m-YYYY-MM 을 남긴다.</dd>
+    <dt>포커스</dt><dd>2px ink 외곽선, 바깥 2px. 달력 칸은 안쪽 -2px.</dd>
+    <dt>움직임 줄이기</dt><dd>prefers-reduced-motion 이면 모든 animation 과 transition 을 끈다. 달력 칸 클릭의 강조는 tile 배경으로 남는다.</dd>
+  </dl>
+</section>
+
+<section class="ds-card" id="issues">
+  <h2>원본 검증 및 확인 사항 <span>06 / 15건</span></h2>
+  <p class="ds-lead">원본 코드에서 확인한 불일치, 미사용 코드, 구현 한계다. 원본 값을 임의로 수정하지 않고 기록한다.</p>
+  <ol class="ds-issues"><li><b>CSS 덮어쓰기 구조.</b> 원본 CSS 는 기본 층(종이색 #F4F4F1, 빨강 #E0261F, 숫자 서체 Barlow Condensed) 위에 스킨 2 와 이후 수정 규칙 40여 묶음을 차례로 덮어쓴다. 미디어 쿼리 안을 포함해 <code>.fact b</code> 는 8번, <code>.fact</code> 와 <code>.facts</code> 는 7번, <code>.nav .state</code> 는 6번 선언된다. <code>bundle.css</code> 는 순서를 바꾸지 않고 그대로 옮겼다. 정리하면 원본과 화면이 달라질 위험이 있어 정리하지 않았다.</li><li><b>불러오지 않는 서체.</b> 기본 층의 <code>--num</code> 은 Barlow Condensed 를 지정하지만 원본은 이 서체를 불러오지 않는다. 스킨 2 가 <code>--num</code> 을 Pretendard 로 덮어써서 화면에는 나오지 않는다.</li><li><b>쓰이지 않는 색 변수.</b> <code>accent-t</code>(#5A44C4)와 <code>accent-ink</code>(#FFFFFF)는 정의만 남아 있다. <code>accent-t</code> 를 참조하는 규칙은 모두 이후 규칙이 덮어쓰거나 해당 마크업이 없다. <code>accent</code>(#6A54D6)는 작업량 차트의 오늘 점 하나에만 나온다. 둘째 수치 칸의 <code>lav</code> 배경은 마지막 규칙이 #DCDCDC 로 덮어쓴다.</li><li><b>마크업이 없는 CSS.</b> <code>.detail</code>, <code>.drow</code>, <code>.cat</code>, <code>.cat.subrow</code>, <code>.upanels</code>, <code>.tday</code>, <code>.callegend b.sw</code>, <code>.cc .km</code>, <code>.more</code>, <code>.ci.log</code>, <code>.urow .dt</code>, <code>.frm input[type=time]</code> 은 원본 스크립트가 만들지 않는 요소를 가리킨다. <code>.tcol.is-empty</code> 는 스크립트가 클래스를 붙이지 않는다.</li><li><b>숨긴 요소.</b> <code>.label</code>, <code>.nav .state</code>, <code>#modes</code>(보기 전환 탭), <code>#tbCount</code> 는 마크업과 스크립트에 남아 있지만 CSS 로 숨긴다. 보기 전환은 메뉴(<code>#bnav</code>)가 맡는다.</li><li><b>쓰이지 않는 스크립트.</b> 원본에는 부르는 곳이 없는 함수 세 개와 읽는 곳이 없는 변수 세 개가 있다. 함수는 원본 마크업에 없는 요소를 찾지만 부르지 않아 오류는 나지 않는다. 이 시스템의 <code>dashboard.js</code> 에는 옮기지 않았다.</li><li><b>날짜별 기록의 표시 조건.</b> <code>#timeline</code> 은 721px 이상에서 <code>display:none</code> 이지만 스크립트는 폭과 관계없이 매번 그린다. 데스크톱에서 달력 칸을 누르면 숨은 목록을 찾지 못해 스크롤하지 않는다.</li><li><b>예약표 확인 시각.</b> 확인 시각 값은 UTC 로 저장하고 화면은 브라우저 시간대로 적는다. 같은 값이 시간대에 따라 다르게 보인다.</li><li><b>수치 칸 색의 기준.</b> 수치 3칸 색은 <code>:nth-child(1~3)</code> 순서로 정한다. 칸 순서를 바꾸면 색이 따라가지 않는다.</li><li><b>대비.</b> <code>range</code>(#E86AA6)는 흰 배경 위 2.98:1 로 그래픽 기준(3:1)에 조금 못 미친다. <code>lime</code> 은 흰 배경 위 1.23:1 이라 면 색으로만 쓰고, 그 위 글자는 #141414(15.01:1)로 쓴다. 날짜별 기록 라벨 글자 #3A3A3A 는 분류 색 위 8.1:1 이상이다.</li><li><b>문구와 현재 문구 규칙의 차이.</b> 원본 문구 일부가 2026-12-14 에 정한 NOE 화면 문구 규칙과 다르다. 이 시스템은 문구를 바꿨으므로 차이의 유형만 적는다.<ul><li>빈 상태 문구에 구어체 낱말을 쓴다.</li><li>상태 값을 붙여 쓴다(<code>신청가능</code>, <code>모집예정</code>, <code>접수중</code>, <code>진행전</code>). 규칙은 띄어 쓴다. 이 값은 스크립트 비교에 쓰여 그대로 두었다.</li><li>범례에서 단위를 괄호에 넣지 않는다.</li></ul></li><li><b>덮어쓴 메뉴 규칙.</b> 원본에는 721px 이상에서 왼쪽 세로 메뉴(폭 72px, 검정 면)와 본문 왼쪽 여백 112px 를 만드는 규칙이 그대로 남아 있다. 맨 끝의 규칙이 메뉴를 하단 가운데 알약으로, 본문 여백을 20px 24px 104px 로 덮어쓴다. 데스크톱 메뉴 높이를 줄이는 <code>.bnav{bottom:auto}</code> 도 남아 있다.</li><li><b>새 공고 표시의 시험 값.</b> 원본 스크립트에는 N 배지를 확인하려고 넣은 시험 값(NEW_SAMPLE)이 있고, 날짜가 지나면 표시되지 않게 되어 있다. 새 공고 기준일(NEW_SINCE)도 날짜로 고정되어 있다. 이 시스템은 시험 값을 옮기지 않고 견본 데이터의 <code>firstSeen</code> 으로 배지를 보여 준다. 기준일은 견본의 오늘(2026-12-10)에 맞춰 2026-12-08 로 두었다.</li><li><b>배지 대비.</b> <code>badge-new</code>(#E5484D) 위 흰 글자는 3.91:1 로 작은 글자 기준(4.5:1)에 못 미친다. N 한 글자 표시에만 쓰고, 새 공고 여부는 <code>lime</code> 테두리와 정렬 순서로도 함께 보여 준다.</li><li><b>완료 기록의 외부 저장.</b> 원본은 완료 체크한 메모를 외부 캘린더에 일정으로 넣고, 체크를 풀면 지운다. 이 시스템은 저장소의 완료 값만 바꾼다.</li></ol>
+</section>
+
+<section class="ds-card" id="components">
+  <h2>컴포넌트 <span>07 / 17</span></h2>
+  <p class="ds-lead">미리보기는 실제 화면에서 스크립트가 만든 마크업을 그대로 옮긴 것이다. 값은 가상의 도자 공방 견본 데이터다. Page 는 원본 스크립트를 견본 데이터로 실행한다.</p>
+  <p class="ds-sub">화면</p><article class="ds-comp" id="c-Page"><header><div><h4>Page</h4><p>홈, 마켓 모집, 가마 예약, 작업량 네 메뉴를 한 파일에 담은 전체 화면. 견본 데이터로 원본 스크립트를 실행한다.</p></div><nav><a href="components/Page/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/Page/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/Page/preview.html" title="Page" loading="lazy" style="height:760px"></iframe></div></article><article class="ds-comp" id="c-SideNav"><header><div><h4>SideNav</h4><p>메뉴 하나에 영역 하나를 보여 주는 하단 알약 메뉴. 721px 이상은 가운데 384px, 720px 이하는 전체 폭.</p></div><nav><a href="components/SideNav/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/SideNav/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/SideNav/preview.html" title="SideNav" loading="lazy" style="height:200px"></iframe></div></article><p class="ds-sub">홈</p><article class="ds-comp" id="c-MonthStrip"><header><div><h4>MonthStrip</h4><p>월마다 물레 점토와 핸드빌딩 점토 사용량을 막대 두 개로 보여 주고, 누르면 그 달로 이동한다.</p></div><nav><a href="components/MonthStrip/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/MonthStrip/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/MonthStrip/preview.html" title="MonthStrip" loading="lazy" style="height:220px"></iframe></div></article><article class="ds-comp" id="c-MonthHead"><header><div><h4>MonthHead</h4><p>달 제목, 넘기기 버튼, 수치 3칸.</p></div><nav><a href="components/MonthHead/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/MonthHead/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/MonthHead/preview.html" title="MonthHead" loading="lazy" style="height:110px"></iframe></div></article><article class="ds-comp" id="c-TodayCard"><header><div><h4>TodayCard</h4><p>오늘 끝난 작업과 남은 일정, 다가오는 일정을 최대 3줄로 보여 주는 검정 카드.</p></div><nav><a href="components/TodayCard/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/TodayCard/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/TodayCard/preview.html" title="TodayCard" loading="lazy" style="height:280px"></iframe></div></article><article class="ds-comp" id="c-ItemList"><header><div><h4>ItemList</h4><p>주문 메모 개수, 등록 폼, 목록. 저장은 페이지 저장소에 한다.</p></div><nav><a href="components/ItemList/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/ItemList/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/ItemList/preview.html" title="ItemList" loading="lazy" style="height:380px"></iframe></div></article><article class="ds-comp" id="c-Chips"><header><div><h4>Chips</h4><p>분류로 거르는 칩. 아래 줄은 작업 를 고른 상태.</p></div><nav><a href="components/Chips/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/Chips/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/Chips/preview.html" title="Chips" loading="lazy" style="height:160px"></iframe></div></article><article class="ds-comp" id="c-CategoryColors"><header><div><h4>CategoryColors</h4><p>일정 분류 17개와 분류 색 8개.</p></div><nav><a href="components/CategoryColors/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/CategoryColors/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/CategoryColors/preview.html" title="CategoryColors" loading="lazy" style="height:190px"></iframe></div></article><article class="ds-comp" id="c-Calendar"><header><div><h4>Calendar</h4><p>한 달을 7열로 보여 주는 달력. 720px 이하에서는 날짜와 색 점만.</p></div><nav><a href="components/Calendar/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/Calendar/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/Calendar/preview.html" title="Calendar" loading="lazy" style="height:760px"></iframe></div></article><article class="ds-comp" id="c-DayList"><header><div><h4>DayList</h4><p>날짜별 기록. 원본은 720px 이하에서만 보인다.</p></div><nav><a href="components/DayList/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/DayList/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/DayList/preview.html" title="DayList" loading="lazy" style="height:900px"></iframe></div></article><article class="ds-comp" id="c-Footer"><header><div><h4>Footer</h4><p>기준일, 출처, 제외한 정보.</p></div><nav><a href="components/Footer/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/Footer/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/Footer/preview.html" title="Footer" loading="lazy" style="height:140px"></iframe></div></article><p class="ds-sub">마켓 모집과 가마 예약</p><article class="ds-comp" id="c-EventList"><header><div><h4>EventList</h4><p>신청할 수 있는 마켓, 공모, 워크숍 모집 공고.</p></div><nav><a href="components/EventList/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/EventList/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/EventList/preview.html" title="EventList" loading="lazy" style="height:560px"></iframe></div></article><article class="ds-comp" id="c-KilnTable"><header><div><h4>KilnTable</h4><p>가마 9대의 날짜별 소성 예약표.</p></div><nav><a href="components/KilnTable/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/KilnTable/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/KilnTable/preview.html" title="KilnTable" loading="lazy" style="height:680px"></iframe></div></article><article class="ds-comp" id="c-KilnNotes"><header><div><h4>KilnNotes</h4><p>가마마다 위치와 사용 조건을 적은 안내.</p></div><nav><a href="components/KilnNotes/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/KilnNotes/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/KilnNotes/preview.html" title="KilnNotes" loading="lazy" style="height:560px"></iframe></div></article><p class="ds-sub">작업량</p><article class="ds-comp" id="c-DailyChart"><header><div><h4>DailyChart</h4><p>그 달의 날마다 점토 사용량을 쌓은 막대 차트.</p></div><nav><a href="components/DailyChart/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/DailyChart/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/DailyChart/preview.html" title="DailyChart" loading="lazy" style="height:230px"></iframe></div></article><article class="ds-comp" id="c-MonthStats"><header><div><h4>MonthStats</h4><p>그 달의 작업량 수치와 점토 사용 상위 기록.</p></div><nav><a href="components/MonthStats/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/MonthStats/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/MonthStats/preview.html" title="MonthStats" loading="lazy" style="height:300px"></iframe></div></article><p class="ds-sub">공통</p><article class="ds-comp" id="c-States"><header><div><h4>States</h4><p>데이터가 없거나 저장할 수 없을 때의 문구.</p></div><nav><a href="components/States/preview.html">미리보기</a><a href="https://github.com/studio-noe/noe-design-systems/blob/main/noe-dashboard/components/States/README.md">README</a></nav></header><div class="ds-canvas"><iframe src="components/States/preview.html" title="States" loading="lazy" style="height:300px"></iframe></div></article>
+</section>
+
+<p class="ds-foot">원본은 claude.ai 아티팩트 NOE dashboard(버전 1797492354-71ad)다. 소스는 <a href="https://github.com/studio-noe/noe-design-systems/tree/main/noe-dashboard">GitHub</a>에서 확인할 수 있다.</p>
+</main>
+<script>
+// 목차 : 보이는 섹션을 표시한다
+(function(){const links=[...document.querySelectorAll('.ds-toc a')],map={};links.forEach(a=>map[a.getAttribute('href').slice(1)]=a);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const a=map[e.target.id];if(!a)return;
+const top=a.closest('.ds-tocsub')?null:a;links.forEach(x=>x.classList.toggle('on',x===a||(top===null&&x.getAttribute('href')==='#components')))}),{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.ds-card,.ds-comp').forEach(s=>io.observe(s))})();
+</script>
+</body>
+</html>

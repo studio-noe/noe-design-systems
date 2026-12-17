@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>KilnTable</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+</head>
+<body data-tab="table">
+<div class="pv" style="padding:20px">
+<div class="main"><section data-mode="table">
+<div class="sec-h"><h2 id="recTitle">가마 예약</h2><button id="tbNotesBtn" aria-expanded="false">사용 안내</button></div>
+<div id="tbBox">
+<div class="tbdates" id="tbDates" role="group" aria-label="날짜"><button class="chip" data-d="2026-12-10" aria-pressed="true"><small>오늘</small><b>10</b></button><button class="chip" data-d="2026-12-11" aria-pressed="false"><small>금</small><b>11</b></button><button class="chip" data-d="2026-12-12" aria-pressed="false"><small>토</small><b>12</b></button></div>
+<div class="tbbar"><label for="tbAfter">시작 시각</label><select id="tbAfter"><option value="">전체</option><option value="17:00">17:00 이후</option><option value="17:30">17:30 이후</option><option value="18:00">18:00 이후</option><option value="18:30" selected>18:30 이후</option><option value="19:00">19:00 이후</option><option value="19:30">19:30 이후</option><option value="20:00">20:00 이후</option><option value="21:00">21:00 이후</option></select><span id="tbCount" hidden="">6회</span></div>
+<div class="chips" id="tbVenues" role="group" aria-label="가마"><button class="chip" data-v="" aria-pressed="true">전체 가마</button><button class="chip" data-v="a" aria-pressed="false">큰 전기가마 2</button><button class="chip" data-v="b" aria-pressed="false">작은 전기가마</button><button class="chip" data-v="c" aria-pressed="false">시유 전기가마</button><button class="chip" data-v="d" aria-pressed="false">가스가마</button><button class="chip" data-v="e" aria-pressed="false">라쿠가마 1</button><button class="chip" data-v="f" aria-pressed="false">시험가마 2</button><button class="chip" data-v="g" aria-pressed="false">장작가마 1</button><button class="chip" data-v="h" aria-pressed="false">공동가마 동</button><button class="chip" data-v="i" aria-pressed="false">공동가마 서</button></div>
+<div id="tbList" style="margin-top:10px"><div class="tbrow"><time>18:35</time><div><b>접시 재벌</b><small><a href="https://example.com/kiln-a" target="_blank" rel="noopener">큰 전기가마</a> / 4단 / 600분, 04:35 종료 / 1250℃</small></div><span class="fl">환원</span></div><div class="tbrow"><time>19:00</time><div><b>장작 소성 준비</b><small><a href="https://example.com/kiln-g" target="_blank" rel="noopener">장작가마</a></small></div><span class="fl">공동</span></div><div class="tbrow"><time>19:10</time><div><b>유약 테스트 타일</b><small><a href="https://example.com/kiln-f" target="_blank" rel="noopener">시험가마</a> / 1단 / 240분, 23:10 종료 / 1230℃</small></div><span class="fl">시험</span></div><div class="tbrow"><time>19:30</time><div><b>라쿠 다완</b><small><a href="https://example.com/kiln-e" target="_blank" rel="noopener">라쿠가마</a> / 1단 / 90분, 21:00 종료 / 1000℃</small></div><span></span></div><div class="tbrow"><time>20:55</time><div><b>소품 초벌</b><small><a href="https://example.com/kiln-f" target="_blank" rel="noopener">시험가마</a> / 2단 / 420분, 03:55 종료 / 850℃</small></div><span></span></div><div class="tbrow so"><time>21:25</time><div><b>화병 재벌</b><small><a href="https://example.com/kiln-a" target="_blank" rel="noopener">큰 전기가마</a> / 3단 / 660분, 08:25 종료 / 1260℃</small></div><span class="fl so">마감</span></div></div>
+<p class="fnote" id="tbNote">12.10 06:30에 읽음. 출처: 가마 예약 시트. 소성 시간은 적재량과 날씨에 따라 달라질 수 있습니다. 가마 이름을 누르면 사용 기록 시트가 열립니다.</p>
+</div>
+</section></div>
+<p class="fnote">미리보기 값 : 가상의 도자 공방 견본 데이터</p>
+</div>
+</body>
+</html>

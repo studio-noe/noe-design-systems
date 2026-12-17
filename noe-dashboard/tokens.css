@@ -1,0 +1,102 @@
+/* NOE dashboard : tokens.json 에서 만든 파일. 고치려면 tokens.json 을 고치고 다시 만든다 */
+:root{
+  --font-body:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --font-num:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --paper:#F2F2F2;
+  --surface:#FFFFFF;
+  --tile:#F7F7F7;
+  --ink:#141414;
+  --muted:#5E5E5E;
+  --line:#E9E9E9;
+  --lime:#DDF36B;
+  --lav:#D9D3F5;
+  --hero:#141414;
+  --on-color:#141414;
+  --accent:#6A54D6;
+  --accent-t:#5A44C4;
+  --accent-ink:#FFFFFF;
+  --point:#DDF36B;
+  --point-ink:#141414;
+  --range:#E86AA6;
+  --series-a:#8A5A3B;
+  --series-b:#3F8F5B;
+  --series-a-on-hero:#D2A682;
+  --series-b-on-hero:#7FD19A;
+  --ink-on-hero:#F2F2EE;
+  --muted-on-hero:#B4B8B3;
+  --line-on-hero:#3A3A3A;
+  --fact-1:#141414;
+  --fact-2:#DCDCDC;
+  --fact-3:#F6CFE3;
+  --week-rule:#8E8E8E;
+  --dot:#C9C9C9;
+  --cat-grey:#EBEBEB;
+  --cat-green:#CFE6DA;
+  --cat-pink:#F6CFE3;
+  --cat-yellow:#F5E3A1;
+  --cat-blue:#CFE0F2;
+  --cat-violet:#D9D3F5;
+  --cat-peach:#F9D9C2;
+  --cat-lime:#E6F3A8;
+  --badge-new:#E5484D;
+  --kind-forum:#D6E6FF;
+  --kind-talk:#DDF36B;
+  --kind-exhibit:#F6CFE3;
+  --kind-screen:#FFE38F;
+  --kind-theater:#E2D6FF;
+  --kind-show:#FFD5B8;
+  --kind-edu:#C8EFD9;
+  --kind-fest:#FFCACA;
+  --kind-etc:#E6E6E6;
+  --outline:#BDBDBD;
+  --wrap-max:1240px;
+  --wrap-pad-bottom:104px;
+  --col-today:332px;
+  --gap-card:12px;
+  --cal-cell-h:116px;
+  --bnav-btn:92px;
+  --bnav-bottom:20px;
+  --r-card:22px;
+  --r-tile:14px;
+  --r-today:18px;
+  --r-cal:16px;
+  --r-field:12px;
+  --r-check:5px;
+  --r-bar:3px;
+  --r-pill:99px;
+  --shadow-bnav:0 6px 20px rgba(0,0,0,.12),0 0 0 1px var(--line);
+  --shadow-bnav-phone:0 4px 16px rgba(0,0,0,.10),0 0 0 1px var(--line);
+  --ring-line:inset 0 0 0 1px var(--line);
+  --ring-cal:0 0 0 1px var(--line);
+  --ring-new:inset 0 0 0 2px var(--lime);
+  --ring-sel:inset 0 0 0 1.5px #141414;
+  --alpha-plan-tag:0.75;
+  --alpha-range-plan:0.35;
+  --alpha-done:0.6;
+  --alpha-disabled:0.3;
+}
+.t-month{font-family:var(--font-body);font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-0.03em}
+.t-section{font-family:var(--font-body);font-size:20px;line-height:1.5;font-weight:600;letter-spacing:-0.03em}
+.t-section-today{font-family:var(--font-body);font-size:17px;line-height:1.5;font-weight:600;letter-spacing:-0.03em}
+.t-day-number{font-family:var(--font-num);font-size:26px;line-height:1;font-weight:700;letter-spacing:-0.02em}
+.t-value{font-family:var(--font-num);font-size:19px;line-height:1.5;font-weight:600;letter-spacing:-0.02em}
+.t-month-cell{font-family:var(--font-num);font-size:19px;line-height:1;font-weight:600;letter-spacing:-0.02em}
+.t-fact{font-family:var(--font-num);font-size:17px;line-height:1;font-weight:600;letter-spacing:-0.02em}
+.t-cal-date{font-family:var(--font-num);font-size:17px;line-height:1;font-weight:600;letter-spacing:-0.02em}
+.t-event-date{font-family:var(--font-num);font-size:15px;line-height:1.5;font-weight:600;letter-spacing:-0.02em}
+.t-best-value{font-family:var(--font-num);font-size:16px;line-height:1.5;font-weight:600;letter-spacing:-0.02em}
+.t-pill-value{font-family:var(--font-num);font-size:14px;line-height:1.2;font-weight:600;letter-spacing:-0.02em}
+.t-body{font-family:var(--font-body);font-size:15px;line-height:1.5;font-weight:400;letter-spacing:-0.01em}
+.t-item-title{font-family:var(--font-body);font-size:15px;line-height:1.4;font-weight:600;letter-spacing:-0.01em}
+.t-title{font-family:var(--font-body);font-size:15px;line-height:1.5;font-weight:600;letter-spacing:-0.01em}
+.t-row-title{font-family:var(--font-body);font-size:14px;line-height:1.35;font-weight:600;letter-spacing:-0.01em}
+.t-label{font-family:var(--font-body);font-size:14px;line-height:1.5;font-weight:400;letter-spacing:-0.01em}
+.t-note{font-family:var(--font-body);font-size:13px;line-height:1.5;font-weight:400;letter-spacing:-0.01em}
+.t-plink{font-family:var(--font-body);font-size:11.5px;line-height:1.5;font-weight:600;letter-spacing:-0.01em}
+.t-meta{font-family:var(--font-body);font-size:12.5px;line-height:1.5;font-weight:500;letter-spacing:-0.01em}
+.t-chip{font-family:var(--font-body);font-size:12.5px;line-height:1.35;font-weight:500;letter-spacing:-0.01em}
+.t-cal-item{font-family:var(--font-body);font-size:12.5px;line-height:1.3;font-weight:600;letter-spacing:-0.01em}
+.t-small{font-family:var(--font-body);font-size:11.5px;line-height:1.5;font-weight:500;letter-spacing:-0.01em}
+.t-badge{font-family:var(--font-body);font-size:11.5px;line-height:1.35;font-weight:600;letter-spacing:-0.01em}
+.t-tag{font-family:var(--font-body);font-size:11px;line-height:1.35;font-weight:600;letter-spacing:-0.01em}
+.t-nav{font-family:var(--font-body);font-size:11.5px;line-height:1.5;font-weight:500;letter-spacing:0}

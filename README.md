@@ -9,6 +9,7 @@ Design systems archive. One folder per system.
 - `ep-archive-print/` : Eunpyeong Mountain Archive, one-color print web edition
 - `broadsheet/` : Newspaper layout from JTR 40J and G-LAB
 - `ccc/` : CCC meetup page, from CCC-03
+- `noe-dashboard/` : NOE dashboard, monthly dashboard layout (fictional ceramics studio sample)
 
 Site: https://studio-noe.github.io/noe-design-systems/
 
