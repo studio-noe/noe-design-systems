@@ -1,0 +1,69 @@
+/* Hackathon HQ : tokens.json 에서 만든 파일. 고치려면 tokens.json 을 고치고 다시 만든다 */
+:root{
+  --font-display:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;
+  --font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"Space Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --paper:#FBFAF6;
+  --surface:#FFFFFF;
+  --ink:#1B1530;
+  --muted:#5E5873;
+  --faint:#8F89A3;
+  --edge:#1B1530;
+  --soft:#EFEDF5;
+  --yellow:#FFC93C;
+  --pink:#FF6FA8;
+  --blue:#3D6BFF;
+  --green:#22B07D;
+  --orange:#FF7B3A;
+  --violet:#8E6CF0;
+  --on-color:#1B1530;
+  --danger:#D62F45;
+  --scrim:rgba(27, 21, 48, .5);
+  --wrap-max:1200px;
+  --pad-page:20px;
+  --pad-page-phone:16px;
+  --aside-width:290px;
+  --gap-main:32px;
+  --card-min:264px;
+  --gap-card-row:22px;
+  --gap-card-col:18px;
+  --line-1:2px;
+  --line-2:2.5px;
+  --line-3:3px;
+  --r-pill:99px;
+  --r-dialog:20px;
+  --r-card:18px;
+  --r-card-inner:15px;
+  --r-ticket:14px;
+  --r-field:12px;
+  --r-slot:10px;
+  --lift-1:2px 2px 0 var(--edge);
+  --lift-2:3px 3px 0 var(--edge);
+  --lift-3:4px 4px 0 var(--edge);
+  --lift-4:5px 5px 0 var(--edge);
+  --lift-5:6px 6px 0 var(--edge);
+  --alpha-off:0.45;
+  --alpha-dim:0.6;
+  --alpha-unit:0.7;
+  --alpha-key:0.75;
+  --alpha-sub:0.85;
+  --fluid-event-name:clamp(48px,8.4vw,112px);
+  --fluid-countdown:clamp(30px,3.6vw,40px);
+}
+.t-event-name{font-family:var(--font-display);font-size:112px;line-height:0.88;font-weight:800;letter-spacing:-0.04em}
+.t-section{font-family:var(--font-display);font-size:28px;line-height:1;font-weight:800;letter-spacing:-0.02em}
+.t-dialog-title{font-family:var(--font-display);font-size:26px;line-height:1.5;font-weight:800;letter-spacing:-0.02em}
+.t-award{font-family:var(--font-display);font-size:24px;line-height:1.05;font-weight:800;letter-spacing:-0.02em}
+.t-card-title{font-family:var(--font-display);font-size:22px;line-height:1.05;font-weight:800;letter-spacing:-0.02em}
+.t-countdown{font-family:var(--font-mono);font-size:40px;line-height:1.05;font-weight:700;letter-spacing:-0.03em}
+.t-count{font-family:var(--font-mono);font-size:13px;line-height:1.5;font-weight:700}
+.t-slot-time{font-family:var(--font-mono);font-size:12px;line-height:1.5;font-weight:400}
+.t-tag{font-family:var(--font-mono);font-size:11px;line-height:1.5;font-weight:700;letter-spacing:0.04em}
+.t-now{font-family:var(--font-mono);font-size:10px;line-height:1.5;font-weight:700;letter-spacing:0.05em}
+.t-you-value{font-family:var(--font-body);font-size:17px;line-height:1.3;font-weight:700}
+.t-button-big{font-family:var(--font-body);font-size:16px;line-height:1.5;font-weight:700}
+.t-body{font-family:var(--font-body);font-size:15px;line-height:1.5;font-weight:400}
+.t-button{font-family:var(--font-body);font-size:14px;line-height:1.5;font-weight:700}
+.t-pitch{font-family:var(--font-body);font-size:14px;line-height:1.5;font-weight:400}
+.t-meta{font-family:var(--font-body);font-size:13px;line-height:1.5;font-weight:500}
+.t-small{font-family:var(--font-body);font-size:12px;line-height:1.5;font-weight:700}

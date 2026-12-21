@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dialog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+</head>
+<body>
+<div class="wrap" style="padding-top:24px;padding-bottom:24px">
+<dialog open aria-labelledby="projDlgT" style="position:static;margin:0">
+  <form method="dialog" novalidate>
+    <div class="dlg-scroll"><div class="dlg-body">
+      <h3 id="projDlgT">New project</h3>
+      <div class="field"><label for="pTitle">Name</label><input class="inp" id="pTitle" maxlength="60" autocomplete="off" placeholder="Flaky test hunter"></div>
+      <div class="field"><label for="pPitch">Pitch</label><textarea class="inp" id="pPitch" maxlength="160" rows="2" placeholder="What it does"></textarea></div>
+      <div class="field"><label for="pNeeds">Needs</label><input class="inp" id="pNeeds" maxlength="80" autocomplete="off" placeholder="design, backend"></div>
+      <div class="err" role="alert">Add a name.</div>
+    </div></div>
+    <div class="dlg-foot">
+      <button type="button" class="btn ghost danger">Delete</button>
+      <div class="right">
+        <button type="button" class="btn ghost">Cancel</button>
+        <button type="submit" class="btn ink">Create</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+<p class="hint" style="margin-top:18px">미리보기 값 : 원본 문구.</p>
+</div>
+</body>
+</html>

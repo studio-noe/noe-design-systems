@@ -10,6 +10,7 @@ Design systems archive. One folder per system.
 - `broadsheet/` : Newspaper layout from JTR 40J and G-LAB
 - `ccc/` : CCC meetup page, from CCC-03
 - `noe-dashboard/` : NOE dashboard, monthly dashboard layout (fictional ceramics studio sample)
+- `hackathon-hq/` : Hackathon HQ, sticker-style hackathon event page (claude.ai artifact)
 
 Site: https://studio-noe.github.io/noe-design-systems/
 

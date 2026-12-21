@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+</head>
+<body>
+<header class="poster">
+  <svg class="shapes" id="shapes" viewBox="0 0 640 330" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="head-row">
+      <div class="title-block">
+        <div class="eyebrow"><span class="tag y" id="dates">Hackathon</span><span id="exChip" class="tag dash" hidden>Example</span></div>
+        <h1 id="evName">Hack Week</h1>
+      </div>
+      <div class="ticket" id="next" aria-live="off">
+        <div class="ticket-label" id="nextLabel">Up next</div>
+        <div class="ticket-time" id="nextTime">--:--:--</div>
+      </div>
+    </div>
+    <ol class="phases" id="phases" aria-label="Event phase"></ol>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="projH">
+    <div id="winners"></div>
+    <div class="you" id="you"></div>
+    <div class="sec-head">
+      <h2 id="projH">Projects <span class="count" id="projCount" hidden></span></h2>
+      <div class="seg" id="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="open" aria-pressed="false">Open</button>
+        <button type="button" data-f="ready" aria-pressed="false">Ready</button>
+      </div>
+    </div>
+    <div class="examples-note" id="exNote" hidden><span class="tag dash">Example</span><span>Sample projects</span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <aside class="schedule" aria-labelledby="schedH">
+    <div class="sec-head">
+      <h2 id="schedH">Schedule</h2>
+      <button class="btn ghost small" id="settingsBtn" hidden>Settings</button>
+    </div>
+    <div id="schedule"></div>
+  </aside>
+</main>
+
+<!-- Project dialog -->
+<dialog id="projDlg" aria-labelledby="projDlgT">
+  <form method="dialog" id="projForm" novalidate>
+    <div class="dlg-scroll"><div class="dlg-body">
+      <h3 id="projDlgT">New project</h3>
+      <div class="field"><label for="pTitle">Name</label><input class="inp" id="pTitle" maxlength="60" autocomplete="off" placeholder="Flaky test hunter"></div>
+      <div class="field"><label for="pPitch">Pitch</label><textarea class="inp" id="pPitch" maxlength="160" rows="2" placeholder="What it does"></textarea></div>
+      <div class="field"><label for="pNeeds">Needs</label><input class="inp" id="pNeeds" maxlength="80" autocomplete="off" placeholder="design, backend"></div>
+      <div class="err" id="pErr" role="alert"></div>
+    </div></div>
+    <div class="dlg-foot">
+      <button type="button" class="btn ghost danger" id="pDelete" hidden>Delete</button>
+      <div class="right">
+        <button type="button" class="btn ghost" id="pCancel">Cancel</button>
+        <button type="submit" class="btn ink" id="pSave">Create</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Submit dialog -->
+<dialog id="subDlg" aria-labelledby="subT">
+  <form method="dialog" id="subForm" novalidate>
+    <div class="dlg-scroll"><div class="dlg-body">
+      <h3 id="subT">Submit demo</h3>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add a screenshot">
+        <div class="msg">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="8" width="32" height="24" rx="4" fill="var(--yellow)" stroke="var(--edge)" stroke-width="2.5"/><circle cx="14" cy="17" r="3.5" fill="var(--pink)" stroke="var(--edge)" stroke-width="2"/><path d="M6 30l10-9 7 6 5-4 8 7" fill="none" stroke="var(--edge)" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <b>Add a screenshot</b>
+        </div>
+        <button type="button" class="btn small swap" id="dropSwap" hidden>Replace</button>
+      </div>
+      <input type="file" id="shotFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+      <div class="field"><label for="sDemo">Demo link</label><input class="inp" id="sDemo" maxlength="300" inputmode="url" autocomplete="off" placeholder="https://"></div>
+      <div class="field"><label for="sSummary">Summary</label><textarea class="inp" id="sSummary" maxlength="280" rows="2"></textarea></div>
+      <div class="err" id="subErr" role="alert"></div>
+    </div></div>
+    <div class="dlg-foot">
+      <div class="right">
+        <button type="button" class="btn ghost" id="subCancel">Cancel</button>
+        <button type="submit" class="btn g big" id="subSave">Submit</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Settings dialog -->
+<dialog id="setDlg" aria-labelledby="setDlgT">
+  <form method="dialog" id="setForm" novalidate>
+    <div class="dlg-scroll"><div class="dlg-body">
+      <h3 id="setDlgT">Settings</h3>
+      <p class="hint">Click a phase to switch.</p>
+      <div class="field"><label for="sName">Name</label><input class="inp" id="sName" maxlength="48" autocomplete="off"></div>
+      <div class="row2">
+        <div class="field"><label for="sTeam">Team size</label><input class="inp mono" id="sTeam" type="number" min="1" max="20"></div>
+        <div class="field"><label for="sVotes">Votes each</label><input class="inp mono" id="sVotes" type="number" min="1" max="10"></div>
+      </div>
+      <div class="dlg-section">
+        <span class="lbl">Schedule</span>
+        <div class="rows" id="sRows"></div>
+        <div><button type="button" class="btn small" id="sAddRow">Add</button></div>
+      </div>
+      <div class="dlg-section">
+        <span class="lbl">Awards</span>
+        <span class="hint">People's choice comes from votes.</span>
+        <div class="rows" id="aRows"></div>
+        <div><button type="button" class="btn small" id="aAddRow">Add</button></div>
+      </div>
+      <div class="err" id="sErr" role="alert"></div>
+    </div></div>
+    <div class="dlg-foot">
+      <div class="right">
+        <button type="button" class="btn ghost" id="sCancel">Cancel</button>
+        <button type="submit" class="btn ink" id="sSave">Save</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Access dialog -->
+<dialog id="accDlg" aria-labelledby="accT">
+  <div class="dlg-body">
+    <h3 id="accT">Sign in</h3>
+    <p id="accP">Sign in to claude.ai to join.</p>
+  </div>
+  <div class="dlg-foot"><div class="right"><button type="button" class="btn ink" id="accOk">Got it</button></div></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../hackathon.js"></script>
+</body>
+</html>

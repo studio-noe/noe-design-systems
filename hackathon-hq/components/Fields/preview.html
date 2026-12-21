@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fields</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+</head>
+<body>
+<div class="wrap" style="padding-top:24px;padding-bottom:24px">
+<div class="dlg-body" style="padding:0">
+  <div class="field"><label for="sName">Name</label><input class="inp" id="sName" value="Hack Week"></div>
+  <div class="row2">
+    <div class="field"><label for="sTeam">Team size</label><input class="inp mono" id="sTeam" type="number" min="1" max="20" value="5"></div>
+    <div class="field"><label for="sVotes">Votes each</label><input class="inp mono" id="sVotes" type="number" min="1" max="10" value="3"></div>
+  </div>
+  <div class="dlg-section">
+    <span class="lbl">Schedule</span>
+    <div class="rows">
+      <div class="srow"><input class="inp mono" type="datetime-local" value="2026-12-21T09:00" aria-label="Date and time"><input class="inp" placeholder="What" value="Kickoff" aria-label="What"><input class="inp" placeholder="Where" value="Main hall" aria-label="Where"><button type="button" class="x" aria-label="Remove item">×</button></div>
+      <div class="srow"><input class="inp mono" type="datetime-local" value="2026-12-21T10:00" aria-label="Date and time"><input class="inp" placeholder="What" value="Teams lock" aria-label="What"><input class="inp" placeholder="Where" value="" aria-label="Where"><button type="button" class="x" aria-label="Remove item">×</button></div>
+    </div>
+    <div><button type="button" class="btn small">Add</button></div>
+  </div>
+  <div class="dlg-section">
+    <span class="lbl">Awards</span>
+    <span class="hint">People's choice comes from votes.</span>
+    <div class="rows">
+      <div class="arow"><input class="inp" placeholder="Award name" value="Best overall" aria-label="Award name"><select class="inp" aria-label="Winner"><option>No winner yet</option><option selected>#01 Flaky test hunter</option></select><button type="button" class="x" aria-label="Remove award">×</button></div>
+    </div>
+  </div>
+  <div class="err" role="alert">Every item needs a time.</div>
+</div>
+<p class="hint" style="margin-top:18px">미리보기 값 : 원본 설정 다이얼로그 문구.</p>
+</div>
+</body>
+</html>
