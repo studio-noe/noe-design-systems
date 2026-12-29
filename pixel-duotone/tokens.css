@@ -1,0 +1,36 @@
+/* Pixel Duotone : tokens.json 에서 만든 파일. 고치려면 tokens.json 을 고치고 다시 만든다 */
+:root{
+  --font-display:"Playfair Display", "Gowun Batang", Georgia, serif;
+  --font-body:"IBM Plex Sans KR", system-ui, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, monospace;
+  --ink:#141414;
+  --tone:#ffb3ad;
+  --tone-muted:#ad7b77;
+  --ink-muted:#56413f;
+  --ink-line:#433433;
+  --tone-line:#d0938e;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-6:24px;
+  --space-8:32px;
+  --space-12:48px;
+  --space-16:64px;
+  --radius-none:0;
+  --grade-s:2px;
+  --grade-m:4px;
+  --grade-l:6px;
+  --cell:16px;
+}
+[data-theme="cobalt"]{--ink:#0d1233;--tone:#b4c0ff;--tone-muted:#7a83b8;--ink-muted:#3c436c;--ink-line:#2e355c;--tone-line:#939dd6}
+[data-theme="butter"]{--ink:#17150c;--tone:#f2d66b;--tone-muted:#a5924a;--ink-muted:#544b27;--ink-line:#433c1f;--tone-line:#c6af58}
+.t-display-xl{font-family:var(--font-display);font-size:96px;line-height:0.95;font-weight:700;letter-spacing:-0.01em}
+.t-display-l{font-family:var(--font-display);font-size:64px;line-height:1;font-weight:700;letter-spacing:-0.01em}
+.t-display-m{font-family:var(--font-display);font-size:40px;line-height:1.1;font-weight:700}
+.t-display-s{font-family:var(--font-display);font-size:28px;line-height:1.2;font-weight:700}
+.t-display-accent{font-family:var(--font-display);font-size:40px;line-height:1.1;font-weight:700}
+.t-body{font-family:var(--font-body);font-size:16px;line-height:26px;font-weight:400}
+.t-body-s{font-family:var(--font-body);font-size:14px;line-height:22px;font-weight:400}
+.t-label{font-family:var(--font-body);font-size:14px;line-height:20px;font-weight:500}
+.t-tag{font-family:var(--font-mono);font-size:12px;line-height:16px;font-weight:500}

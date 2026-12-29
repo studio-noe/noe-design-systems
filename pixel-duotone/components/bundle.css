@@ -1,0 +1,133 @@
+/* Pixel Duotone: every colour comes from --ink and --tone. A surface picks which one is the ground. */
+
+.pd-surface,
+.pd-card {
+  --bg: var(--ink);
+  --fg: var(--tone);
+  --fg-muted: var(--tone-muted);
+  --line: var(--ink-line);
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body, "IBM Plex Sans KR", system-ui, sans-serif);
+  font-size: 16px;
+  line-height: 26px;
+  word-break: keep-all;
+}
+.pd-surface[data-surface="tone"],
+.pd-card[data-surface="tone"] {
+  --bg: var(--tone);
+  --fg: var(--ink);
+  --fg-muted: var(--ink-muted);
+  --line: var(--tone-line);
+}
+.pd-surface *,
+.pd-card * { box-sizing: border-box; }
+
+/* Square notch: four squares of the outer colour painted over the corners. No radius, no clip-path. */
+.pd-card,
+.pd-button {
+  --notch: var(--space-1, 4px);
+  --notch-fill: var(--bg);
+  background-image:
+    linear-gradient(var(--notch-fill), var(--notch-fill)),
+    linear-gradient(var(--notch-fill), var(--notch-fill)),
+    linear-gradient(var(--notch-fill), var(--notch-fill)),
+    linear-gradient(var(--notch-fill), var(--notch-fill));
+  background-size: var(--notch) var(--notch);
+  background-position: 0 0, 100% 0, 0 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Card: the opposite surface of its parent. With two colours, the parent ground equals the card's --fg. */
+.pd-card {
+  --notch: var(--space-2, 8px);
+  --notch-fill: var(--fg);
+  padding: var(--space-6, 24px);
+}
+
+.pd-display {
+  margin: 0;
+  font-family: var(--font-display, "Playfair Display", "Gowun Batang", Georgia, serif);
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.pd-display[data-size="xl"] { font-size: 96px; line-height: 0.95; }
+.pd-display[data-size="m"] { font-size: 40px; line-height: 1.1; letter-spacing: 0; }
+.pd-display[data-size="s"] { font-size: 28px; line-height: 1.2; letter-spacing: 0; }
+.pd-display em,
+.pd-display px-text[data-accent] { font-style: italic; }
+
+.pd-muted { color: var(--fg-muted); }
+.pd-rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+.pd-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 var(--space-2, 8px);
+  border: 1px solid var(--fg-muted);
+  background: transparent;
+  color: var(--fg);
+  font: 500 12px/16px var(--font-mono, "IBM Plex Mono", ui-monospace, monospace);
+  text-decoration: none;
+  cursor: pointer;
+}
+.pd-tag:hover { border-color: var(--fg); }
+.pd-tag[aria-current="true"],
+.pd-tag[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.pd-tag[data-plain] { border: 0; padding: 0; min-height: 0; color: var(--fg-muted); cursor: default; }
+
+.pd-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  min-height: 40px;
+  padding: 0 var(--space-4, 16px);
+  border: 0;
+  background-color: var(--fg);
+  color: var(--bg);
+  font: 500 14px/20px var(--font-body, "IBM Plex Sans KR", system-ui, sans-serif);
+  text-decoration: none;
+  cursor: pointer;
+}
+.pd-button::before { content: ""; width: 8px; height: 8px; background: currentColor; flex: none; }
+.pd-button:hover { background-color: var(--fg-muted); }
+.pd-button[data-variant="outline"] {
+  background-color: transparent;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--fg);
+}
+.pd-button[data-variant="outline"]:hover { background-color: var(--fg); color: var(--bg); }
+.pd-button:disabled { background-color: var(--fg-muted); color: var(--bg); cursor: not-allowed; box-shadow: none; }
+
+.pd-button:focus-visible,
+.pd-tag:focus-visible,
+.pd-field input:focus-visible,
+.pd-field textarea:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+.pd-field { display: grid; gap: var(--space-2, 8px); font: 500 14px/20px var(--font-body, "IBM Plex Sans KR", system-ui, sans-serif); }
+.pd-field input,
+.pd-field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border: 1px solid var(--fg-muted);
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  font: 400 16px/22px var(--font-body, "IBM Plex Sans KR", system-ui, sans-serif);
+}
+.pd-field input::placeholder,
+.pd-field textarea::placeholder { color: var(--fg-muted); opacity: 1; }
+.pd-field input:hover,
+.pd-field textarea:hover { border-color: var(--fg); }
+.pd-field [data-error] { font-weight: 400; }
+.pd-field [data-error]::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: var(--space-2, 8px); background: currentColor; }
+
+.pd-stat { display: grid; gap: var(--space-8, 32px); align-content: space-between; min-height: 176px; }
+.pd-stat p { margin: 0; font-size: 14px; line-height: 22px; max-width: 24ch; }
+.pd-stat .pd-display { font-size: 64px; }

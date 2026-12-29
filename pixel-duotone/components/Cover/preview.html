@@ -1,0 +1,29 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><script src="../bundle.js"></script><title>Cover</title>
+<style>
+body{margin:0}
+.cover{position:relative;width:960px;height:320px;overflow:hidden;background:var(--tone);color:var(--ink)}
+.cover svg{position:absolute;inset:0}
+.ink{fill:var(--ink)}.tone{fill:var(--tone)}.cell{rx:var(--radius-none)}
+.words{position:absolute;left:32px;bottom:32px;width:440px}
+.name{margin:0;font:700 96px/0.95 var(--font-display);letter-spacing:-0.01em}
+.tagline{margin:16px 0 0;font:400 14px/22px var(--font-body);color:var(--ink-muted)}
+</style></head>
+<body>
+<div class="cover">
+  <!--
+  blocks: ink slab 192x320 (6 x 10 cells of space-8) bleeding off the right edge, on a tone ground. The two identity colours, nothing else.
+  arrangement: one tall slab at x 768 with loose cells thinning out toward x 480.
+  pattern: checker cells at one spacing pitch. The system pixelates its type and joins its two surfaces with a dissolving edge of square cells.
+  scales: pitch and cell side space-8 (32px), corners radius-none, text inset space-8, tagline gap space-4.
+  -->
+  <svg width="960" height="320" viewBox="0 0 960 320" shape-rendering="crispEdges" aria-hidden="true"><rect class="ink cell" x="768" y="0" width="192" height="320"/><rect class="ink cell" x="544" y="32" width="32" height="32"/><rect class="ink cell" x="576" y="96" width="32" height="32"/><rect class="ink cell" x="576" y="128" width="32" height="32"/><rect class="ink cell" x="640" y="32" width="32" height="32"/><rect class="ink cell" x="640" y="128" width="32" height="32"/><rect class="ink cell" x="640" y="192" width="32" height="32"/><rect class="ink cell" x="672" y="32" width="32" height="32"/><rect class="ink cell" x="672" y="160" width="32" height="32"/><rect class="ink cell" x="704" y="0" width="32" height="32"/><rect class="ink cell" x="704" y="160" width="32" height="32"/><rect class="ink cell" x="704" y="192" width="32" height="32"/><rect class="ink cell" x="704" y="256" width="32" height="32"/><rect class="ink cell" x="704" y="288" width="32" height="32"/><rect class="ink cell" x="736" y="0" width="32" height="32"/><rect class="ink cell" x="736" y="32" width="32" height="32"/><rect class="ink cell" x="736" y="64" width="32" height="32"/><rect class="ink cell" x="736" y="96" width="32" height="32"/><rect class="ink cell" x="736" y="128" width="32" height="32"/><rect class="ink cell" x="736" y="160" width="32" height="32"/><rect class="ink cell" x="736" y="192" width="32" height="32"/><rect class="ink cell" x="736" y="256" width="32" height="32"/><rect class="ink cell" x="736" y="288" width="32" height="32"/><rect class="tone cell" x="768" y="0" width="32" height="32"/><rect class="tone cell" x="768" y="64" width="32" height="32"/><rect class="tone cell" x="768" y="160" width="32" height="32"/><rect class="tone cell" x="768" y="192" width="32" height="32"/><rect class="tone cell" x="768" y="256" width="32" height="32"/><rect class="tone cell" x="768" y="288" width="32" height="32"/></svg>
+  <div class="words">
+    <h1 class="name"><px-text grade="l">Pixel Duotone</px-text></h1>
+    <p class="tagline">제목 글자를 픽셀로 바꾸고 색은 두 가지만 쓰는 디자인 시스템.</p>
+  </div>
+</div>
+</body>
+</html>

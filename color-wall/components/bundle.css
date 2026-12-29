@@ -1,0 +1,106 @@
+/* color wall: a wall sets one background and the colours that sit on it. Components read the wall's variables only. */
+.cw-wall {
+  --bg: var(--paper); --fg: var(--ink); --accent: var(--tomato);
+  --muted: color-mix(in srgb, var(--fg) 75%, var(--bg));
+  --btn-bg: var(--ink); --btn-fg: var(--paper); --btn-shadow: var(--tomato);
+  --on-bg: var(--tomato); --on-fg: var(--paper);
+  background-color: var(--bg);
+  color: var(--fg);
+  font: 500 16px/24px var(--font-body, "Schibsted Grotesk", "Gothic A1", system-ui, sans-serif);
+  word-break: keep-all;
+}
+.cw-wall[data-wall="tomato"] { --bg: var(--tomato); --fg: var(--paper); --accent: var(--ink); --muted: var(--paper); --btn-shadow: var(--paper); --on-bg: var(--paper); --on-fg: var(--ink); }
+.cw-wall[data-wall="lilac"] { --bg: var(--lilac); --accent: var(--green); --btn-shadow: var(--paper); }
+.cw-wall[data-wall="mint"] { --bg: var(--mint); --accent: var(--green); --btn-shadow: var(--paper); }
+.cw-wall[data-wall="green"] { --bg: var(--green); --fg: var(--paper); --accent: var(--mint); --btn-bg: var(--paper); --btn-fg: var(--ink); --btn-shadow: var(--mint); }
+.cw-wall[data-wall="ink"] { --bg: var(--ink); --fg: var(--paper); --accent: var(--lilac); --btn-bg: var(--paper); --btn-fg: var(--ink); }
+.cw-wall * { box-sizing: border-box; }
+
+.cw-heading {
+  margin: 0;
+  font: 700 72px/0.95 var(--font-display, "League Spartan", "Gothic A1", system-ui, sans-serif);
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+  text-wrap: balance;
+}
+.cw-heading[data-size="xl"] { font-size: 120px; line-height: 0.9; }
+.cw-heading[data-size="m"] { font-size: 40px; line-height: 1; letter-spacing: -0.02em; }
+.cw-heading[data-size="s"] { font-size: 24px; line-height: 1.1; letter-spacing: -0.01em; }
+.cw-heading em { font-style: normal; color: var(--accent); }
+
+.cw-label { font: 600 12px/16px var(--font-body, "Schibsted Grotesk", "Gothic A1", system-ui, sans-serif); letter-spacing: 0.06em; text-transform: uppercase; }
+.cw-muted { color: var(--muted); }
+.cw-rule { margin: 0; border: 0; border-top: 2px solid var(--fg); }
+
+.cw-shape { display: inline-block; flex: none; width: var(--size, 64px); height: var(--size, 64px); background: var(--accent); }
+.cw-shape[data-shape="circle"] { border-radius: var(--radius-full, 9999px); }
+.cw-shape[data-shape="triangle"] { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.cw-shape[data-shape="half"] { height: calc(var(--size, 64px) / 2); border-radius: var(--radius-full, 9999px) var(--radius-full, 9999px) 0 0; }
+
+.cw-button {
+  appearance: none;
+  display: inline-flex; align-items: center; gap: var(--space-2, 8px);
+  min-height: 48px; padding: 0 var(--space-6, 24px);
+  border: 0;
+  background: var(--btn-bg); color: var(--btn-fg);
+  font: 700 19px/1 var(--font-display, "League Spartan", "Gothic A1", system-ui, sans-serif);
+  text-transform: lowercase; text-decoration: none;
+  box-shadow: var(--space-1, 4px) var(--space-1, 4px) 0 var(--btn-shadow);
+  cursor: pointer;
+}
+.cw-button:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--btn-shadow); }
+.cw-button[data-variant="outline"] { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 2px var(--fg); }
+.cw-button[data-variant="outline"]:hover { transform: none; background: var(--fg); color: var(--bg); }
+.cw-button:disabled { transform: none; background: var(--muted); color: var(--bg); box-shadow: none; cursor: not-allowed; }
+
+.cw-tabs { display: flex; flex-wrap: wrap; gap: var(--space-1, 4px); }
+.cw-tab {
+  appearance: none;
+  flex: 1 1 120px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2, 8px);
+  min-height: 44px; padding: 0 var(--space-3, 12px);
+  border: 0;
+  background: var(--btn-bg); color: var(--btn-fg);
+  font: 700 19px/1 var(--font-display, "League Spartan", "Gothic A1", system-ui, sans-serif);
+  text-transform: lowercase;
+  cursor: pointer;
+}
+.cw-tab::after { content: ""; width: 10px; height: 10px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.cw-tab[aria-selected="true"] { background: var(--on-bg); color: var(--on-fg); }
+.cw-tab[aria-selected="true"]::after { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+.cw-tag {
+  display: inline-flex; align-items: center;
+  min-height: 28px; padding: 0 var(--space-2, 8px);
+  border: 2px solid var(--fg);
+  font: 700 14px/1 var(--font-display, "League Spartan", "Gothic A1", system-ui, sans-serif);
+}
+
+.cw-step { display: flex; flex-direction: column; gap: var(--space-1, 4px); min-height: 220px; padding: var(--space-4, 16px); }
+.cw-step header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: auto; }
+.cw-step p { margin: 0; font-size: 14px; line-height: 20px; }
+
+.cw-stat { display: grid; gap: var(--space-2, 8px); padding-top: var(--space-3, 12px); border-top: 2px solid var(--fg); }
+.cw-stat strong { font: 700 48px/1 var(--font-display, "League Spartan", "Gothic A1", system-ui, sans-serif); letter-spacing: -0.02em; }
+.cw-stat p { margin: 0; font-size: 14px; line-height: 20px; max-width: 28ch; }
+
+.cw-accordion { border-top: 2px solid var(--fg); }
+.cw-accordion:last-of-type { border-bottom: 2px solid var(--fg); }
+.cw-accordion summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4, 16px); padding: var(--space-3, 12px) 0; font-weight: 600; list-style: none; cursor: pointer; }
+.cw-accordion summary::-webkit-details-marker { display: none; }
+.cw-accordion summary::after { content: ""; flex: none; width: 10px; height: 10px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.cw-accordion[open] summary::after { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.cw-accordion p { margin: 0; padding: 0 0 var(--space-4, 16px); max-width: 60ch; }
+
+.cw-field { display: grid; gap: var(--space-1, 4px); font: 700 19px/1.1 var(--font-display, "League Spartan", "Gothic A1", system-ui, sans-serif); text-transform: lowercase; }
+.cw-field input, .cw-field textarea {
+  width: 100%; min-height: 44px; padding: var(--space-2, 8px) 0;
+  border: 0; border-bottom: 2px solid var(--fg); border-radius: 0;
+  background: transparent; color: var(--fg);
+  font: 500 16px/24px var(--font-body, "Schibsted Grotesk", "Gothic A1", system-ui, sans-serif);
+}
+.cw-field input::placeholder, .cw-field textarea::placeholder { color: var(--muted); opacity: 1; }
+.cw-field [data-error] { display: flex; align-items: center; gap: var(--space-2, 8px); font: 500 14px/20px var(--font-body, "Schibsted Grotesk", "Gothic A1", system-ui, sans-serif); text-transform: none; }
+.cw-field [data-error]::before { content: ""; flex: none; width: 10px; height: 10px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+.cw-button:focus-visible { outline: 2px solid var(--fg); outline-offset: 6px; }
+.cw-tab:focus-visible, .cw-accordion summary:focus-visible, .cw-field input:focus-visible, .cw-field textarea:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }

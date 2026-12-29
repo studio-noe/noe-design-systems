@@ -1,0 +1,9 @@
+<!-- @dsCard group="Forms" height=80 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;600;800&family=League+Spartan:wght@700&family=Schibsted+Grotesk:wght@500;600&display=swap"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Field</title>
+<style>body{margin:0}.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.cols{display:grid;grid-template-columns:repeat(var(--n,3),1fr)}.pad{padding:24px;display:grid;gap:16px;align-content:start}</style></head>
+<body>
+<div class="cols" style="--n:3"><div class="cw-wall pad" data-wall="paper"><label class="cw-field">이름<input id="name-paper" type="text" placeholder="홍길동" autocomplete="off"></label><label class="cw-field">전화번호<input id="tel-paper" type="tel" value="010-1234" aria-invalid="true" aria-describedby="err-paper"><span id="err-paper" data-error>전화번호 뒷자리 4자리를 입력해 주세요.</span></label></div><div class="cw-wall pad" data-wall="tomato"><label class="cw-field">이름<input id="name-tomato" type="text" placeholder="홍길동" autocomplete="off"></label><label class="cw-field">전화번호<input id="tel-tomato" type="tel" value="010-1234" aria-invalid="true" aria-describedby="err-tomato"><span id="err-tomato" data-error>전화번호 뒷자리 4자리를 입력해 주세요.</span></label></div><div class="cw-wall pad" data-wall="green"><label class="cw-field">이름<input id="name-green" type="text" placeholder="홍길동" autocomplete="off"></label><label class="cw-field">전화번호<input id="tel-green" type="tel" value="010-1234" aria-invalid="true" aria-describedby="err-green"><span id="err-green" data-error>전화번호 뒷자리 4자리를 입력해 주세요.</span></label></div></div>
+</body>
+</html>

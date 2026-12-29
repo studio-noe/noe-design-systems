@@ -1,0 +1,30 @@
+/* color wall : tokens.json 에서 만든 파일. 고치려면 tokens.json 을 고치고 다시 만든다 */
+:root{
+  --font-display:"League Spartan", "Gothic A1", system-ui, sans-serif;
+  --font-body:"Schibsted Grotesk", "Gothic A1", system-ui, sans-serif;
+  --tomato:#d4351b;
+  --lilac:#cbbaf3;
+  --green:#0c4c3a;
+  --mint:#a5dfc0;
+  --paper:#f7f5fa;
+  --ink:#151416;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-6:24px;
+  --space-10:40px;
+  --space-16:64px;
+  --space-24:96px;
+  --radius-none:0;
+  --radius-full:9999px;
+}
+.t-display-xl{font-family:var(--font-display);font-size:120px;line-height:0.9;font-weight:700;letter-spacing:-0.03em}
+.t-display-l{font-family:var(--font-display);font-size:72px;line-height:0.95;font-weight:700;letter-spacing:-0.03em}
+.t-display-m{font-family:var(--font-display);font-size:40px;line-height:1;font-weight:700;letter-spacing:-0.02em}
+.t-display-s{font-family:var(--font-display);font-size:24px;line-height:1.1;font-weight:700;letter-spacing:-0.01em}
+.t-control{font-family:var(--font-display);font-size:19px;line-height:1;font-weight:700}
+.t-body{font-family:var(--font-body);font-size:16px;line-height:24px;font-weight:500}
+.t-body-strong{font-family:var(--font-body);font-size:16px;line-height:24px;font-weight:600}
+.t-body-s{font-family:var(--font-body);font-size:14px;line-height:20px;font-weight:500}
+.t-label{font-family:var(--font-body);font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.06em}

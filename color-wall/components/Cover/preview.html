@@ -1,0 +1,37 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;600;800&family=League+Spartan:wght@700&family=Schibsted+Grotesk:wght@500;600&display=swap"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Cover</title>
+<style>
+body{margin:0}
+.cover{position:relative;width:960px;height:320px;overflow:hidden;background:var(--paper);color:var(--ink)}
+.cover svg{position:absolute;inset:0}
+.tomato{fill:var(--tomato)}.lilac{fill:var(--lilac)}.green{fill:var(--green)}.mint{fill:var(--mint)}.paper{fill:var(--paper)}.ink{fill:var(--ink)}
+.sq{rx:var(--radius-none)}
+.words{position:absolute;left:40px;bottom:40px;width:400px}
+.name{margin:0;font:700 112px/0.9 var(--font-display);letter-spacing:-0.03em}
+.tagline{margin:16px 0 0;font:500 14px/20px var(--font-body);color:var(--ink)}
+</style></head>
+<body>
+<div class="cover">
+  <!--
+  blocks: four walls at full value, tomato 240x200, green 240x120, lilac 240x120, mint 240x200, flush from x 480 to the right edge on a paper ground.
+  arrangement: two columns of 240 with the split offset (200/120 against 120/200), so no two equal blocks sit side by side.
+  pattern: one primitive shape per wall in that wall's accent (triangle, square, circle, half circle). The system marks content with these four shapes and nothing else.
+  scales: text inset space-10 (40px), tagline gap space-4, block corners radius-none, circle and half circle from radius-full.
+  -->
+  <svg width="960" height="320" viewBox="0 0 960 320" shape-rendering="crispEdges" aria-hidden="true">
+    <rect class="tomato sq" x="480" y="0" width="240" height="200"/><rect class="green sq" x="480" y="200" width="240" height="120"/>
+    <rect class="lilac sq" x="720" y="0" width="240" height="120"/><rect class="mint sq" x="720" y="120" width="240" height="200"/>
+    <polygon class="paper" points="600,40 672,160 528,160" shape-rendering="geometricPrecision"/>
+    <rect class="ink sq" x="804" y="24" width="72" height="72"/>
+    <circle class="mint" cx="600" cy="260" r="36" shape-rendering="geometricPrecision"/>
+    <path class="tomato" d="M776 252 A64 64 0 0 1 904 252 Z" shape-rendering="geometricPrecision"/>
+  </svg>
+  <div class="words">
+    <h1 class="name">color wall</h1>
+    <p class="tagline">섹션마다 벽 색 하나를 정하고 기본 도형으로 내용을 구분하는 디자인 시스템.</p>
+  </div>
+</div>
+</body>
+</html>

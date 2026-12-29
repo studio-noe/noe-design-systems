@@ -1,0 +1,33 @@
+<!-- @dsCard group="Sample" height=620 page -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><script src="../bundle.js"></script><title>Sample</title>
+<style>
+body{margin:0;background:var(--ink)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,4vw,48px)}
+.top nav{display:flex;flex-wrap:wrap;gap:8px}
+.hero{padding:clamp(24px,5vw,56px) clamp(16px,4vw,48px) 0;display:grid;gap:24px}
+.hero .pd-display{font-size:clamp(48px,9vw,96px);line-height:.95}
+.hero p{margin:0;max-width:38ch}
+.hero px-edge{margin:24px calc(-1 * clamp(16px,4vw,48px)) 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;padding:32px clamp(16px,4vw,48px) 48px}
+@media (max-width:1000px){.hero{--grade-l:4px}}
+@media (max-width:640px){.hero{--grade-l:3px}}
+</style></head>
+<body>
+<div class="pd-surface" data-surface="tone">
+  <div class="top"><span class="pd-tag" data-plain>#sample</span><nav aria-label="섹션"><a class="pd-tag" href="#" aria-current="true">#about</a><a class="pd-tag" href="#">#menu</a><a class="pd-tag" href="#">#booking</a></nav><button class="pd-button" type="button">예약하기</button></div>
+  <div class="hero">
+    <h1 class="pd-display"><px-text grade="l">a table for two,</px-text> <px-text grade="l" data-accent>tonight</px-text></h1>
+    <p>날짜와 시간, 인원을 고르면 예약이 끝납니다. 예약 내용은 메일로 보내 드립니다.</p>
+    <div><button class="pd-button" type="button">예약하기</button> <button class="pd-button" data-variant="outline" type="button">메뉴 보기</button></div>
+    <px-edge rows="5" seed="4" style="color:var(--ink)"></px-edge>
+  </div>
+</div>
+<div class="pd-surface stats">
+  <div class="pd-card pd-stat" data-surface="tone"><p>오늘 남은 자리</p><div class="pd-display"><px-text grade="m">12석</px-text></div></div>
+  <div class="pd-card pd-stat" data-surface="tone"><p>예약에 걸리는 시간</p><div class="pd-display"><px-text grade="m">3분</px-text></div></div>
+  <div class="pd-card pd-stat" data-surface="tone"><p>예약을 바꿀 수 있는 기한</p><div class="pd-display"><px-text grade="m">1일</px-text></div></div>
+</div>
+</body>
+</html>

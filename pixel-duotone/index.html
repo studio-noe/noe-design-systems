@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffb3ad">
+<title>Pixel Duotone 디자인 시스템</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+  :root{--doc-bg:#f6f1f0;--panel:#ffffff;--panel-2:#efe8e7;--rule:#e2d9d8;--rule-2:#cfc4c3;--mute:#6b5f5e;--d-ink:#141414;--acc:var(--tone);--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--side:248px}
+
+  *{box-sizing:border-box}
+  html{scroll-padding-top:24px}
+  body{margin:0;background:var(--doc-bg);color:var(--d-ink);font-family:var(--font-body);word-break:keep-all;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  code,.mono{font-family:var(--mono);font-size:.86em}
+  :focus-visible{outline:2px solid var(--d-ink);outline-offset:2px}
+  .side{position:fixed;inset:0 auto 0 0;width:var(--side);border-right:1px solid var(--d-ink);background:var(--panel);padding:28px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:24px}
+  .side .home{font-size:13px;font-weight:500;color:var(--mute);text-decoration:none}
+  .side .id b{font-family:var(--font-display);font-weight:700;font-size:20px;display:block;margin-bottom:4px}
+  .side .id span{font-family:var(--mono);font-size:11px;color:var(--mute)}
+  .toc{display:flex;flex-direction:column;gap:1px;margin:0;padding:0;list-style:none}
+  .toc a{display:flex;gap:10px;padding:7px 10px;font-size:14px;font-weight:500;text-decoration:none;color:var(--mute)}
+  .toc a i{font-style:normal;font-family:var(--mono);font-size:11px;width:16px;padding-top:2px}
+  .toc a:hover{background:var(--panel-2);color:var(--d-ink)}
+  .toc a.on{background:var(--acc);color:var(--d-ink)}
+  .toc .sub a{padding:4px 10px 4px 36px;font-size:13px;font-weight:400}
+  .toc .sub a.on{background:none;color:var(--d-ink);font-weight:600}
+  main{margin-left:var(--side);padding:0 56px 120px;max-width:calc(var(--side) + 1080px)}
+  section.doc{padding-top:72px}
+  .sh{display:grid;grid-template-columns:52px 1fr;gap:0 8px;border-top:2px solid var(--d-ink);padding-top:14px;margin-bottom:28px}
+  .sh i{font-style:normal;font-family:var(--mono);font-size:13px;padding-top:9px;color:var(--mute)}
+  .sh h2{margin:0;font-family:var(--font-display);font-weight:700;font-size:32px;line-height:1.15}
+  .sh p{grid-column:2;margin:8px 0 0;color:var(--mute);line-height:1.65;max-width:64ch}
+  h3{font-size:12px;font-weight:600;letter-spacing:.1em;margin:40px 0 12px;color:var(--mute)}
+  .sh + h3{margin-top:0}
+  .note-t{margin:12px 0 0;font-size:14px;color:var(--mute);line-height:1.6;max-width:72ch}
+  section.hero-d{padding-top:0}
+  .cover{position:relative;height:620px;margin:0 -56px;overflow:hidden;border-bottom:1px solid var(--d-ink)}
+  .cover iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .hero-d .eyebrow{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:40px}
+  .hero-d h1{font-family:var(--font-display);font-weight:700;font-size:clamp(44px,7vw,96px);line-height:.95;margin:14px 0 18px;letter-spacing:-.02em}
+  .hero-d .lede{font-size:clamp(16px,1.6vw,19px);line-height:1.7;max-width:46ch;margin:0}
+  .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:36px 0 0;border:1px solid var(--d-ink);background:var(--panel)}
+  .meta div{padding:16px 18px;border-left:1px solid var(--rule)}
+  .meta div:first-child{border-left:0}
+  .meta dt{font-size:12px;color:var(--mute);margin-bottom:6px}
+  .meta dd{margin:0;font-weight:600;font-size:15px;overflow-wrap:anywhere}
+  .start{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+  .box{border:1px solid var(--rule-2);background:var(--panel);padding:20px}
+  .box h4{margin:0 0 12px;font-size:14px;font-weight:600}
+  pre{margin:0;background:var(--panel-2);border:1px solid var(--rule);padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.7}
+  .files{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+  .files li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--rule);font-size:14px}
+  .files li:first-child{border-top:0;padding-top:0}
+  .files li span{color:var(--mute);font-size:13px;text-align:right}
+  .rules{counter-reset:r;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule-2);border:1px solid var(--rule-2);margin:0;padding:0;list-style:none}
+  .rules li{background:var(--panel);padding:20px;counter-increment:r}
+  .rules li::before{content:counter(r,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--mute);display:block;margin-bottom:10px}
+  .rules b{display:block;font-weight:600;font-size:16px;margin-bottom:6px}
+  .rules span{font-size:14px;line-height:1.6;color:var(--mute)}
+  .warn{margin-top:16px;border:1px solid var(--d-ink);background:var(--panel);padding:18px 20px}
+  .warn h4{margin:0 0 8px;font-size:14px}
+  .warn ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
+  .tbl{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--rule-2);font-size:14px}
+  .tbl th{text-align:left;font-size:12px;font-weight:500;color:var(--mute);padding:12px 16px;border-bottom:1px solid var(--d-ink)}
+  .tbl td{padding:12px 16px;border-top:1px solid var(--rule);vertical-align:top;line-height:1.55}
+  .tbl tr:first-child td{border-top:0}
+  .tbl .name{font-weight:600;white-space:nowrap}
+  .tbl .use{color:var(--mute)}
+  .wrap{overflow-x:auto}
+  .chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .chip i{width:22px;height:22px;box-shadow:inset 0 0 0 1px var(--rule-2);flex:none}
+  .fams{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px}
+  .fams div{background:var(--panel);border:1px solid var(--rule-2);padding:20px;min-width:0}
+  .fams b{display:block;font-size:44px;line-height:1.15;margin-bottom:10px}
+  .fams code{color:var(--mute);font-size:11.5px;overflow-wrap:anywhere}
+  .scale{border:1px solid var(--rule-2);background:var(--panel);overflow:hidden}
+  .scale .ts{display:grid;grid-template-columns:220px minmax(0,1fr);border-top:1px solid var(--rule)}
+  .scale .ts:first-child{border-top:0}
+  .scale .ts > div:first-child{padding:16px 18px;border-right:1px solid var(--rule);font-size:13px;line-height:1.6}
+  .scale .ts b{display:block;font-size:14px;font-weight:600}
+  .scale .ts .mono{color:var(--mute);font-size:11.5px;display:block}
+  .scale .sample{padding:16px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;overflow:hidden}
+  .scale .sample p{margin:0;overflow-wrap:anywhere}
+  .scale .sample small{font-size:12.5px;color:var(--mute);line-height:1.5}
+  .bar-s{display:block;height:12px;background:var(--acc);box-shadow:inset 0 0 0 1px var(--d-ink)}
+  .btn{font:inherit;font-size:13px;font-weight:500;padding:8px 14px;border:1px solid var(--d-ink);background:var(--panel);color:var(--d-ink);cursor:pointer;white-space:nowrap}
+  .btn:hover{background:var(--panel-2)}
+  .btn[aria-pressed="true"]{background:var(--d-ink);color:var(--panel)}
+  .comp{background:var(--panel);border:1px solid var(--d-ink);overflow:hidden;margin-bottom:16px}
+  .comp header{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px;padding:18px 20px}
+  .comp header div{flex:1 1 320px}
+  .comp h4{margin:0 0 4px;font-size:17px;font-weight:600}
+  .comp header p{margin:0;font-size:14px;line-height:1.6;color:var(--mute)}
+  .comp nav{display:flex;gap:6px}
+  .comp nav a{font-size:12.5px;font-weight:500;padding:7px 12px;border:1px solid var(--d-ink);text-decoration:none;white-space:nowrap}
+  .comp nav a:hover{background:var(--acc)}
+  .canvas{border-top:1px solid var(--d-ink);overflow:hidden}
+  .canvas iframe{display:block;width:100%;border:0}
+  @media (max-width:1023px){
+    .side{inset:auto;position:sticky;top:0;width:auto;height:auto;flex-direction:row;align-items:center;gap:14px;padding:10px 16px;border-right:0;border-bottom:1px solid var(--d-ink);z-index:5;overflow:visible}
+    .side .home,.side .toc .sub,.side .id span{display:none}
+    .side .id b{font-size:15px;margin:0;white-space:nowrap}
+    .toc{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px;flex:1}
+    .toc a{white-space:nowrap;padding:6px 10px;font-size:13px}
+    .toc a i{display:none}
+    html{scroll-padding-top:64px}
+    main{margin-left:0;padding:0 20px 80px}
+    .cover{margin:0 -20px}
+  }
+  @media (max-width:760px){
+    section.doc{padding-top:56px}
+    .sh{grid-template-columns:36px 1fr}
+    .sh h2{font-size:26px}
+    .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .meta div:nth-child(3){border-left:0}
+    .meta div:nth-child(n+3){border-top:1px solid var(--rule)}
+    .start,.rules,.fams,.lab{grid-template-columns:minmax(0,1fr)}
+    .scale .ts{grid-template-columns:minmax(0,1fr)}
+    .scale .ts > div:first-child{border-right:0;border-bottom:1px dashed var(--rule)}
+  }
+  .themes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--d-ink);margin-bottom:16px}
+  .duo div{padding:20px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:13px}
+  .duo b{font-size:15px}
+  .lab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+  .lab-view{min-height:220px;padding:28px;display:flex;align-items:center;overflow:hidden}
+  .lab-ctl{background:var(--panel);border:1px solid var(--rule-2);padding:20px;display:grid;gap:14px;font-size:13px}
+  .lab-ctl label{display:grid;gap:6px;font-weight:600}
+  .lab-ctl input[type=text]{font:inherit;padding:8px 10px;border:1px solid var(--d-ink);border-radius:0;background:var(--panel)}
+  .lab-ctl input[type=range]{width:100%;accent-color:var(--d-ink)}
+  .lab-ctl output{font-family:var(--mono);font-weight:400;color:var(--mute)}
+
+</style>
+</head>
+<body>
+<aside class="side">
+  <a class="home" href="../">← 디자인 시스템 목록</a>
+  <div class="id"><b>Pixel Duotone</b><span>v1 / 2026.12</span></div>
+  <ul class="toc" id="toc"></ul>
+</aside>
+
+<main>
+  <section class="doc hero-d" id="overview">
+    <div class="cover"><iframe src="components/Sample/preview.html" title="Pixel Duotone 견본 화면"></iframe></div>
+    <div class="eyebrow">DESIGN SYSTEM / PIXEL DUOTONE</div>
+    <h1><px-text grade="l">Pixel Duotone</px-text></h1>
+    <p class="lede">제목 글자를 픽셀로 바꾸고, 색은 두 가지만 쓰는 디자인 시스템이다. 스튜디오 소개, 예약, 랜딩처럼 화면 수가 적은 웹페이지에 쓴다.</p>
+    <dl class="meta">
+      <div><dt>참고</dt><dd><a href="https://www.behance.net/gallery/259249681/lunoe-studio-website-for-design-studio">Behance / lunö studio</a></dd></div>
+      <div><dt>기준</dt><dd class="mono" id="m-ref"></dd></div>
+      <div><dt>글꼴</dt><dd>Playfair Display + Gowun Batang, IBM Plex Sans KR, IBM Plex Mono</dd></div>
+      <div><dt>구성</dt><dd id="m-count"></dd></div>
+    </dl>
+    <div class="start">
+      <div class="box">
+        <h4>쓰는 법</h4>
+<pre>&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;link rel="stylesheet" href="components/bundle.css"&gt;
+&lt;script src="components/bundle.js"&gt;&lt;/script&gt;
+
+&lt;html data-theme="rose"&gt;
+&lt;section class="pd-surface" data-surface="tone"&gt;
+  &lt;h1 class="pd-display" data-size="xl"&gt;
+    &lt;px-text grade="l"&gt;Pixel Duotone&lt;/px-text&gt;
+  &lt;/h1&gt;
+&lt;/section&gt;</pre>
+        <p class="note-t" style="font-size:13px">Google Fonts 넷(Playfair Display, Gowun Batang, IBM Plex Sans KR, IBM Plex Mono)을 먼저 불러온다. 테마는 <code>rose</code>, <code>cobalt</code>, <code>butter</code> 중 하나를 <code>data-theme</code>에 적는다.</p>
+      </div>
+      <div class="box">
+        <h4>파일</h4>
+        <ul class="files">
+          <li><a href="https://github.com/studio-noe/noe-design-systems/blob/main/pixel-duotone/README.md">README.md</a><span>원칙, 색, 글자, 쓰는 법</span></li>
+          <li><a href="tokens.json">tokens.json</a><span>토큰 원본</span></li>
+          <li><a href="tokens.css">tokens.css</a><span>CSS 변수</span></li>
+          <li><a href="components/bundle.css">components/bundle.css</a><span>컴포넌트 스타일</span></li>
+          <li><a href="components/bundle.js">components/bundle.js</a><span>px-text, px-edge 요소</span></li>
+          <li><a href="components/Cover/preview.html">components/Cover</a><span>표지</span></li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:40px">원칙</h3>
+    <ol class="rules">
+      <li><b>색은 두 가지다</b><span>모든 색은 ink와 tone, 그리고 둘을 정해진 비율로 섞은 네 값에서 나온다. 세 번째 색, 그라데이션, 그림자는 쓰지 않는다.</span></li>
+      <li><b>영역은 반전으로 나눈다</b><span>면은 ink 배경에 tone 글자이거나 그 반대다. 카드는 놓인 면과 반대 면으로 칠한다.</span></li>
+      <li><b>제목 글자는 픽셀로 바꾼다</b><span>40px 이상 제목과 수치는 px-text로 그린다. 본문, 라벨, 버튼 글자는 바꾸지 않는다.</span></li>
+      <li><b>모서리는 직각이다</b><span>radius는 0이다. 버튼과 카드는 모서리에 정사각형 홈을 낸다.</span></li>
+      <li><b>치수는 4px 단위다</b><span>여백, 홈, 픽셀 한 칸 크기를 spacing과 pixel 토큰에서 고른다.</span></li>
+      <li><b>상태 색이 없다</b><span>오류와 성공을 색으로 구분하지 않는다. 8px 정사각형 표시와 문장으로 알린다.</span></li>
+    </ol>
+    <div class="warn">
+      <h4>출처와 범위</h4>
+      <ul>
+        <li>Behance의 lunö studio 웹사이트 프로젝트를 참고해 새로 만든 시스템이다. 그 프로젝트의 코드를 옮긴 것이 아니다.</li>
+        <li>참고한 것 : 픽셀로 낮춘 제목 글자, 두 색으로 줄인 팔레트.</li>
+        <li>Rose 테마의 두 값(<code>#141414</code>, <code>#ffb3ad</code>)은 그 프로젝트의 브랜드북 이미지에 적힌 색상 값이다. Cobalt와 Butter는 이 시스템에서 정했다.</li>
+        <li>참고 화면은 픽셀화된 글꼴 파일(Redaction 35)을 쓴다. 이 시스템은 글꼴 파일 대신 캔버스로 글자를 낮춘다.</li>
+        <li>참고 화면의 로고, 일러스트, 문구는 가져오지 않았다.</li>
+        <li>들어 있지 않은 것 : 아이콘 세트, 모션, 달력이나 시간 선택 같은 예약 전용 컴포넌트, 모바일 내비게이션.</li>
+        <li>px-text의 글자는 화면 낭독기가 읽는다. 마우스로 선택하거나 복사할 수는 없다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="doc" id="color">
+    <div class="sh"><i>01</i><h2>색</h2><p>테마는 ink와 tone 두 색의 짝이다. 나머지 네 값은 둘을 정해진 비율로 섞어 만든다. 아래 버튼을 누르면 이 페이지와 미리보기의 테마가 함께 바뀐다.</p></div>
+    <div class="themes" id="themes"></div>
+    <div class="duo" id="duo"></div>
+    <div class="wrap"><table class="tbl" id="colors"></table></div>
+    <h3>대비</h3>
+    <div class="wrap"><table class="tbl" id="contrast"></table></div>
+    <p class="note-t">ink-line과 tone-line은 대비가 낮다. 구분선에만 쓰고 글자와 컨트롤 테두리에는 쓰지 않는다.</p>
+  </section>
+  <section class="doc" id="type">
+    <div class="sh"><i>02</i><h2>글자</h2><p>display는 제목과 수치, body는 본문과 버튼, mono는 # 태그에 쓴다. 세 글꼴 모두 Google Fonts에서 불러온다.</p></div>
+    <div class="fams" id="fams"></div>
+    <div id="scale"></div>
+  </section>
+  <section class="doc" id="pixel">
+    <div class="sh"><i>03</i><h2>픽셀 글자</h2><p>px-text는 화면에 적용된 글꼴로 글자를 그린 뒤 정사각형 칸으로 낮춘다. 글꼴 파일을 바꾸지 않으므로 한글과 영문에 같은 방식으로 적용된다.</p></div>
+    <div class="lab">
+      <div class="pd-surface lab-view"><div class="pd-display" id="lab-out" style="font-size:72px"><px-text id="lab-px" grade="4">예약 12건</px-text></div></div>
+      <div class="lab-ctl">
+        <label>글자<input type="text" id="lab-text" value="예약 12건" maxlength="24"></label>
+        <label>글자 크기 <output id="lab-so">72px</output><input type="range" id="lab-size" min="28" max="120" value="72"></label>
+        <label>한 칸 <output id="lab-go">4px</output><input type="range" id="lab-grade" min="1" max="12" value="4"></label>
+        <p class="note-t" style="margin:0;font-size:12.5px" id="lab-note"></p>
+      </div>
+    </div>
+    <h3>크기와 grade</h3>
+    <div class="wrap"><table class="tbl" id="grades"></table></div>
+    <h3>그리는 순서</h3>
+    <div class="wrap"><table class="tbl" id="steps"></table></div>
+  </section>
+  <section class="doc" id="shape">
+    <div class="sh"><i>04</i><h2>모양과 간격</h2><p>radius 토큰은 0 하나다. 버튼은 4px, 카드는 8px 정사각형 홈을 모서리에 낸다. 간격은 4px의 배수다.</p></div>
+    <h3>모서리</h3>
+    <div class="wrap"><table class="tbl" id="radius"></table></div>
+    <h3>픽셀 한 칸</h3>
+    <div class="wrap"><table class="tbl" id="pixel-t"></table></div>
+    <h3>간격</h3>
+    <div class="wrap"><table class="tbl" id="spacing"></table></div>
+    <p class="note-t">움직임은 정의하지 않았다. px-text와 px-edge는 정지 화면으로 그려진다.</p>
+  </section>
+
+  <section class="doc" id="components">
+    <div class="sh"><i>05</i><h2>컴포넌트</h2><p>컴포넌트는 토큰을 직접 읽지 않고 면이 넘기는 --bg, --fg, --fg-muted, --line을 읽는다. 각 README에 쓰는 법이 있다.</p></div>
+    <div id="comps"></div>
+  </section>
+</main>
+
+<script src="components/bundle.js"></script>
+<script>
+const GH = 'https://github.com/studio-noe/noe-design-systems/blob/main/pixel-duotone/';
+const COMPS = [["Pixel", [["PixelText", 470, "글자를 정사각형 칸으로 바꿔 그리는 px-text 요소. 제목과 수치에만 쓴다."], ["PixelEdge", 300, "두 면이 만나는 경계에 정사각형 칸을 흩어 그리는 px-edge 요소."]]], ["Layout", [["Surface", 260, "배경과 글자색을 한 쌍으로 정하는 면."]]], ["Actions", [["Button", 170, "면의 글자색으로 채운 버튼. 8px 정사각형 표시와 4px 모서리 홈이 있다."], ["Tag", 130, "모노 글자 12px 태그. 내비게이션 항목과 섹션 라벨로 쓴다."]]], ["Data", [["StatCard", 260, "수치 하나와 설명 한 줄을 담는 카드. 놓인 면과 반대 면으로 칠한다."]]], ["Forms", [["Field", 260, "라벨과 한 줄 입력 칸. 배경 없이 1px 테두리를 쓴다."]]]];
+const SECS = [["overview", "개요"], ["color", "색"], ["type", "글자"], ["pixel", "픽셀 글자"], ["shape", "모양과 간격"], ["components", "컴포넌트"]];
+const SAMPLE_STYLE = (g, s) => '';
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const rows = (cols, list, f) => `<thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${list.map(f).join('')}</tbody>`;
+const chip = (v, label) => `<span class="chip"><i style="background:${v}"></i><code>${label}</code></span>`;
+const plain = (id, fam) => $(id).innerHTML = rows(['토큰', '값', '', '쓰는 곳'], fam.tokens,
+  x => `<tr><td class="name"><code>${x.name}</code></td><td><code>${x.value}</code></td><td style="width:72px">${/^\d+px$/.test(x.value) && parseInt(x.value) <= 64 ? `<span class="bar-s" style="width:${x.value}"></span>` : ''}</td><td class="use">${x.usage}</td></tr>`);
+const scale = t => $('scale').innerHTML = t.type.groups.map(g => `<h3>${g.name}</h3><div class="scale">${g.styles.map(s =>
+  `<div class="ts"><div><b>${s.name}</b><span class="mono">${s.fontSize} / ${s.lineHeight} / ${s.fontWeight}${s.letterSpacing ? ' / ' + s.letterSpacing : ''}</span></div>
+    <div class="sample"><p style="font-family:var(--font-${g.family});font-size:min(${s.fontSize}, 9vw);line-height:${s.lineHeight};font-weight:${s.fontWeight};font-style:${s.fontStyle || 'normal'};letter-spacing:${s.letterSpacing || 'normal'}${SAMPLE_STYLE(g, s)}">${s.sample || '다람쥐 헌 쳇바퀴에 타고파 Aa 0123'}</p><small>${s.usage}</small></div></div>`).join('')}</div>`).join('');
+const count = t => { const n = Object.values(t).filter(v => v && v.tokens).reduce((a, v) => a + v.tokens.length, 0) + t.type.groups.reduce((a, g) => a + g.styles.length, 0);
+  $('m-ref').textContent = t.meta.ref; $('m-count').textContent = `토큰 ${n}개, 컴포넌트 ${COMPS.flatMap(g => g[1]).length}개`; };
+$('comps').innerHTML = COMPS.map(([g, list]) => `<h3>${g}</h3>` + list.map(([n, h, d]) => `
+  <article class="comp" id="c-${n}"><header><div><h4>${n}</h4><p>${d}</p></div>
+    <nav><a href="components/${n}/preview.html">미리보기 열기</a><a href="${GH}components/${n}/README.md">README</a></nav></header>
+    <div class="canvas"><iframe src="components/${n}/preview.html" style="height:${h}px" data-h="${h}" title="${n}" loading="lazy"></iframe></div></article>`).join('')).join('');
+/* 미리보기 높이는 PC 기준이다. 불러온 뒤 내용 높이에 맞춘다 */
+const fit = f => { const d = f.contentDocument; if (!d) return; d.fonts.ready.then(() => { f.style.height = d.body.scrollHeight + 'px'; }); };
+const frames = document.querySelectorAll('.canvas iframe');
+frames.forEach(f => f.addEventListener('load', () => fit(f)));
+let rw = innerWidth; addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; frames.forEach(fit); });
+const toc = $('toc');
+toc.innerHTML = SECS.map(([id, ko], i) => `<li><a href="#${id}"><i>${pad(i)}</i>${ko}</a></li>`).join('') +
+  `<li class="sub">${COMPS.flatMap(g => g[1]).map(([n]) => `<a href="#c-${n}">${n}</a>`).join('')}</li>`;
+const watch = (targets, links) => { const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+  links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-30% 0px -65% 0px' }); targets.forEach(t => io.observe(t)); };
+watch(document.querySelectorAll('section.doc'), [...toc.querySelectorAll(':scope > li > a')]);
+watch(document.querySelectorAll('.comp'), [...toc.querySelectorAll('.sub a')]);
+
+
+const CR = { rose: ['10.79:1', '5.16:1', '5.53:1'], cobalt: ['10.36:1', '5.01:1', '5.39:1'], butter: ['12.71:1', '5.93:1', '6.05:1'] };
+fetch('tokens.json').then(r => r.json()).then(t => {
+  count(t); scale(t); plain('radius', t.radius); plain('spacing', t.spacing); plain('pixel-t', t.pixel);
+  const cur = () => document.documentElement.dataset.theme || t.color.themes[0].id;
+  const paint = () => { const th = cur(), v = n => t.color.tokens.find(x => x.name === n).value[th];
+    $('themes').innerHTML = t.color.themes.map(x => `<button class="btn" type="button" data-th="${x.id}" aria-pressed="${x.id === th}">${x.name}</button>`).join('');
+    $('duo').innerHTML = [['ink', 'tone'], ['tone', 'ink'], ['ink', 'tone-muted']].map(([bg, fg]) => `<div style="background:${v(bg)};color:${v(fg)}"><b>${fg}</b><span>${v(fg)} / 배경 ${bg} ${v(bg)}</span></div>`).join('');
+    $('colors').innerHTML = rows(['토큰', '값', '쓰는 곳'], t.color.tokens, c => `<tr><td class="name">${chip(c.value[th], c.name)}</td><td><code>${c.value[th]}</code></td><td class="use">${c.usage}</td></tr>`); };
+  paint();
+  $('themes').onclick = e => { const b = e.target.closest('[data-th]'); if (!b) return; document.documentElement.dataset.theme = b.dataset.th;
+    document.querySelectorAll('iframe').forEach(f => { try { f.contentDocument.documentElement.dataset.theme = b.dataset.th; } catch (err) {} }); paint(); };
+  $('contrast').innerHTML = rows(['테마', 'tone / ink', 'tone-muted / ink', 'ink-muted / tone'], t.color.themes, x => `<tr><td class="name">${x.name}</td>${CR[x.id].map(c => `<td><code>${c}</code></td>`).join('')}</tr>`);
+  $('fams').innerHTML = Object.entries(t.type.families).map(([k, v]) => `<div><b style="font-family:var(--font-${k})">Aa 가나 12</b><span style="font-weight:600">${k}</span><br><code>${v}</code></div>`).join('');
+});
+$('grades').innerHTML = rows(['글자 크기', 'grade', '한 칸', '글자 높이의 칸 수'], [['96px (display-xl)', 'l', '6px', '16'], ['64px (display-l)', 'm', '4px', '16'], ['40px (display-m)', 's', '2px', '20'], ['28px (display-s) 이하', '쓰지 않음', '', '']],
+  r => `<tr><td class="name">${r[0]}</td><td><code>${r[1]}</code></td><td><code>${r[2]}</code></td><td>${r[3]}</td></tr>`);
+$('steps').innerHTML = rows(['순서', '하는 일'], [['1', '요소의 글꼴, 크기, 굵기, 이탤릭, 색을 CSS에서 읽는다.'], ['2', '낱말마다 캔버스를 만들고 글자를 원래 크기로 그린다.'], ['3', '그 그림을 한 칸 크기 배율로 줄인다.'], ['4', '투명도 40 초과인 칸만 남겨 1비트로 만들고 글자색으로 칠한다.'], ['5', '줄인 캔버스를 원래 크기로 늘려 표시한다. image-rendering: pixelated.'], ['6', '창 크기, 글꼴 로드, html의 속성이 바뀌면 다시 그린다.']],
+  r => `<tr><td class="name">${r[0]}</td><td>${r[1]}</td></tr>`);
+/* 늦게 불러온 미리보기에도 지금 테마를 넘긴다 */
+document.querySelectorAll('iframe').forEach(f => f.addEventListener('load', () => { const th = document.documentElement.dataset.theme; if (th) try { f.contentDocument.documentElement.dataset.theme = th; } catch (err) {} }));
+const lab = () => { const s = +$('lab-size').value, g = +$('lab-grade').value; $('lab-so').textContent = s + 'px'; $('lab-go').textContent = g + 'px';
+  $('lab-out').style.fontSize = s + 'px'; $('lab-px').textContent = $('lab-text').value || ' '; $('lab-px').setAttribute('grade', g);
+  $('lab-note').textContent = `글자 높이가 ${(s / g).toFixed(1)}칸이다. ` + (s / g < 16 ? '16칸보다 적어 획이 끊어질 수 있다.' : '16칸 이상이다.'); requestAnimationFrame(() => $('lab-px').draw && $('lab-px').draw()); };
+$('lab-size').oninput = $('lab-grade').oninput = $('lab-text').oninput = lab; lab();
+
+</script>
+</body>
+</html>

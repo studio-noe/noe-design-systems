@@ -1,0 +1,25 @@
+<!-- @dsCard group="Sample" height=620 page -->
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;600;800&family=League+Spartan:wght@700&family=Schibsted+Grotesk:wght@500;600&display=swap"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><title>Sample</title>
+<style>
+body{margin:0;background:var(--paper)}
+.hero{position:relative;overflow:hidden;padding:24px clamp(16px,4vw,40px) clamp(32px,5vw,56px);display:grid;gap:24px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.hero .cw-heading{font-size:clamp(56px,11vw,120px);line-height:.9;max-width:9em}
+.hero p{margin:0;max-width:36ch;font-weight:600}
+.hero .shapes{position:absolute;right:clamp(16px,4vw,40px);bottom:0;display:flex;align-items:flex-end;gap:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;padding:8px}
+@media (max-width:700px){.hero .shapes{position:static}}
+</style></head>
+<body>
+<section class="cw-wall hero" data-wall="tomato">
+  <div class="top"><span class="cw-label">sample / booking</span><span class="cw-label">2026.12</span></div>
+  <h1 class="cw-heading">pick a day, <em>book it</em></h1>
+  <p>날짜와 시간을 고르면 예약이 끝납니다. 방문 3일 전까지 바꿀 수 있습니다.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:16px"><button class="cw-button" type="button">예약하기</button><button class="cw-button" data-variant="outline" type="button">가격 보기</button></div>
+  <div class="shapes" aria-hidden="true"><span class="cw-shape" data-shape="half" style="--size:120px;background:var(--paper)"></span><span class="cw-shape" data-shape="triangle" style="--size:96px"></span><span class="cw-shape" data-shape="circle" style="--size:64px;background:var(--lilac)"></span></div>
+</section>
+<div class="steps"><article class="cw-wall cw-step" data-wall="tomato"><header><span class="cw-label">01</span><span class="cw-shape" data-shape="triangle" aria-hidden="true"></span></header><h3 class="cw-heading" data-size="s">pick</h3><p>방문할 날짜를 고른다.</p></article><article class="cw-wall cw-step" data-wall="lilac"><header><span class="cw-label">02</span><span class="cw-shape" aria-hidden="true"></span></header><h3 class="cw-heading" data-size="s">book</h3><p>비어 있는 시간을 예약한다.</p></article><article class="cw-wall cw-step" data-wall="green"><header><span class="cw-label">03</span><span class="cw-shape" data-shape="circle" aria-hidden="true"></span></header><h3 class="cw-heading" data-size="s">visit</h3><p>예약한 시간에 방문한다.</p></article><article class="cw-wall cw-step" data-wall="mint"><header><span class="cw-label">04</span><span class="cw-shape" data-shape="half" aria-hidden="true"></span></header><h3 class="cw-heading" data-size="s">keep</h3><p>방문 기록을 메일로 받는다.</p></article></div>
+</body>
+</html>
